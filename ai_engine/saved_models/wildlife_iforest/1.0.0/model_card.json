@@ -1,0 +1,119 @@
+{
+  "model_name": "wildlife_iforest",
+  "model_version": "1.0.0",
+  "pipeline_version": "1.0.0",
+  "created_utc": "2026-12-19T19:07:43Z",
+  "algorithm": {
+    "name": "IsolationForest",
+    "library": "scikit-learn 1.10.0",
+    "params": {
+      "n_estimators": 300,
+      "max_samples": 256,
+      "random_state": 42
+    }
+  },
+  "task": "unsupervised anomaly detection on animal movement windows (no anomaly or fire labels used)",
+  "output": "anomaly_score = -IsolationForest.score_samples (higher = more unusual); NOT a probability. score_percentile = rank among out-of-fold training scores. classification: normal < p95 <= unusual < p99 <= anomalous.",
+  "features": [
+    "log_speed_now",
+    "log_speed_mean_3h",
+    "log_speed_max_3h",
+    "straightness_3h",
+    "log_net_disp_3h",
+    "log_dist_centroid_24h",
+    "log_range_ratio_24h",
+    "log_speed_ratio_24h",
+    "hour_sin",
+    "hour_cos"
+  ],
+  "feature_window": {
+    "grid_minutes": 30,
+    "window_steps": 6,
+    "context_steps": 48,
+    "max_gap_minutes": 120
+  },
+  "training_data": {
+    "source": "kruger",
+    "file": "ThermochronTracking Elephants Kruger 2007.csv",
+    "sha256": "21a3306571de0a1f25e335c8235be2f5b3f24fb7e44ea8a80087d14a4c554a5d",
+    "column_mapping": {
+      "animal_id": "individual-local-identifier",
+      "timestamp": "timestamp",
+      "lat": "location-lat",
+      "lon": "location-long",
+      "species": "individual-taxon-canonical-name",
+      "observation_id": "event-id",
+      "visible": "visible",
+      "temperature": "external-temperature"
+    },
+    "mapping_warnings": [],
+    "cleaning": {
+      "input_rows": 283688,
+      "clean_rows": 283688,
+      "status_counts": {
+        "ok": 283688
+      },
+      "individuals": 14,
+      "species": [
+        "Loxodonta africana"
+      ],
+      "scorable_windows": 285766,
+      "grid_windows": 426360
+    },
+    "species": [
+      "Loxodonta africana"
+    ]
+  },
+  "split": {
+    "strategy": "individual",
+    "seed": 42,
+    "train_individuals": [
+      "AM105",
+      "AM107",
+      "AM108",
+      "AM239",
+      "AM253",
+      "AM306",
+      "AM308",
+      "AM91",
+      "AM93",
+      "AM99"
+    ],
+    "test_individuals": [
+      "AM110",
+      "AM254",
+      "AM255",
+      "AM307"
+    ],
+    "train_windows": 193340,
+    "test_windows": 92426
+  },
+  "thresholds": {
+    "unusual": 0.5551714178806894,
+    "anomalous": 0.6092556994907062
+  },
+  "out_of_fold_windows": 193340,
+  "species_reference": {
+    "Loxodonta africana": 193340,
+    "__global__": 193340
+  },
+  "timing_seconds": {
+    "total": 10.7,
+    "final_fit": 1.12
+  },
+  "environment": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0"
+  },
+  "evaluation": "see ai_engine/reports/evaluation_<version>.json (run ai_engine.evaluation.evaluate)",
+  "limitations": [
+    "Learns what movement looked like in the training animals; flags departures from it. It cannot say why an animal moved unusually (fire, predators, people, weather, water, mating) and never indicates a fire.",
+    "No ground-truth anomaly labels exist; thresholds are percentiles, so ~5% / ~1% of normal-looking windows are flagged by design.",
+    "Trained on the species/region listed under training_data; other species are scaled on their own data (self reference) or on the training statistics (global reference, low trust)."
+  ],
+  "artifact_file": "model.joblib",
+  "artifact_sha256": "ae35fa049407f0af73633f000379672e9f3ff084b73469963fd87da85e5d2855",
+  "artifact_bytes": 1195550
+}

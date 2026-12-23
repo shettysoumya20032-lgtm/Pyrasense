@@ -1,0 +1,375 @@
+{
+ "generated_from": [
+  {
+   "file": "ai_engine/saved_models/wildlife_iforest/1.0.0/model_card.json",
+   "sha256": "e74f20f65ece885dd65d906ed9fac27c708633d91f26ad55fa6d53f1890556d0"
+  },
+  {
+   "file": "ai_engine/reports/evaluation_1.0.0.json",
+   "sha256": "66935aa0ce3731ba03cdef4e1d3fa4e428de69555ae8da81d18eacac0ee2f84c"
+  },
+  {
+   "file": "ai_engine/reports/model_comparison.json",
+   "sha256": "0191a1573ba06ce7283fe61fce330b58880d7f989ed20f818d607e4b95ef5ab9"
+  },
+  {
+   "file": "ai_engine/saved_models/wildlife_iforest/adapt-kruger-1.0.0/model_card.json",
+   "sha256": "697d4fa939447512e6a27fbf444e2984d40c77818430efca544f42727a4ad598"
+  }
+ ],
+ "model": {
+  "model_name": "wildlife_iforest",
+  "model_version": "1.0.0",
+  "created_utc": "2026-12-19T19:07:43Z",
+  "task": "unsupervised anomaly detection on animal movement windows (no anomaly or fire labels used)",
+  "output": "anomaly_score = -IsolationForest.score_samples (higher = more unusual); NOT a probability. score_percentile = rank among out-of-fold training scores. classification: normal < p95 <= unusual < p99 <= anomalous.",
+  "features": [
+   "log_speed_now",
+   "log_speed_mean_3h",
+   "log_speed_max_3h",
+   "straightness_3h",
+   "log_net_disp_3h",
+   "log_dist_centroid_24h",
+   "log_range_ratio_24h",
+   "log_speed_ratio_24h",
+   "hour_sin",
+   "hour_cos"
+  ],
+  "feature_window": {
+   "grid_minutes": 30,
+   "window_steps": 6,
+   "context_steps": 48,
+   "max_gap_minutes": 120
+  },
+  "thresholds": {
+   "unusual": 0.5551714178806894,
+   "anomalous": 0.6092556994907062
+  },
+  "limitations": [
+   "Learns what movement looked like in the training animals; flags departures from it. It cannot say why an animal moved unusually (fire, predators, people, weather, water, mating) and never indicates a fire.",
+   "No ground-truth anomaly labels exist; thresholds are percentiles, so ~5% / ~1% of normal-looking windows are flagged by design.",
+   "Trained on the species/region listed under training_data; other species are scaled on their own data (self reference) or on the training statistics (global reference, low trust)."
+  ],
+  "artifact_sha256": "ae35fa049407f0af73633f000379672e9f3ff084b73469963fd87da85e5d2855",
+  "artifact_bytes": 1195550,
+  "algorithm": {
+   "name": "IsolationForest",
+   "library": "scikit-learn 1.10.0",
+   "params": {
+    "n_estimators": 300,
+    "max_samples": 256,
+    "random_state": 42
+   }
+  },
+  "training": {
+   "source": "kruger",
+   "file": "ThermochronTracking Elephants Kruger 2007.csv",
+   "sha256": "21a3306571de0a1f25e335c8235be2f5b3f24fb7e44ea8a80087d14a4c554a5d",
+   "rows": 283688,
+   "individuals": 14,
+   "species": [
+    "Loxodonta africana"
+   ],
+   "doi": "10.5441/001/1.403h24q5",
+   "licence": "CC0 1.0",
+   "licence_source": "ai_engine/DATASETS.md"
+  },
+  "split": {
+   "strategy": "individual",
+   "train_individuals": [
+    "AM105",
+    "AM107",
+    "AM108",
+    "AM239",
+    "AM253",
+    "AM306",
+    "AM308",
+    "AM91",
+    "AM93",
+    "AM99"
+   ],
+   "test_individuals": [
+    "AM110",
+    "AM254",
+    "AM255",
+    "AM307"
+   ],
+   "train_windows": 193340,
+   "test_windows": 92426
+  }
+ },
+ "heldout": {
+  "what": "alert rates on real tracks of animals never seen in training (no labels: not a false-positive rate)",
+  "windows": 92426,
+  "classification_counts": {
+   "normal": 88128,
+   "unusual": 3408,
+   "anomalous": 890
+  },
+  "unusual_or_above_rate": 0.0465,
+  "anomalous_rate": 0.0096,
+  "expected_if_no_shift": {
+   "unusual_or_above": 0.05,
+   "anomalous": 0.01
+  },
+  "per_animal_unusual_or_above_rate": {
+   "AM110": 0.0471,
+   "AM254": 0.0447,
+   "AM255": 0.0451,
+   "AM307": 0.05
+  },
+  "pattern_counts_non_normal": {
+   "unusual_feature_combination": 3515,
+   "range_departure": 628,
+   "unusual_activity_for_time_of_day": 79,
+   "rapid_directed_movement": 72,
+   "erratic_fast_movement": 4
+  },
+  "inference_us_per_window_with_explanations": 25.3
+ },
+ "injection": {
+  "what": "SYNTHETIC anomalies injected into real held-out tracks. Measures sensitivity to these defined patterns; it is not real-world accuracy.",
+  "events": 549,
+  "labels": "window positive if its 3 h window overlaps an event; next 24 h ignored; all else negative (negatives are real data and may contain real anomalies)",
+  "overall": {
+   "n": 71398,
+   "positives": 5500,
+   "base_rate": 0.077,
+   "roc_auc": 0.8697,
+   "pr_auc": 0.3942,
+   "unusual": {
+    "threshold": 0.55517,
+    "precision": 0.4447,
+    "recall": 0.4416,
+    "f1": 0.4432,
+    "false_positive_rate": 0.046
+   },
+   "anomalous": {
+    "threshold": 0.60926,
+    "precision": 0.5573,
+    "recall": 0.1449,
+    "f1": 0.23,
+    "false_positive_rate": 0.0096
+   }
+  },
+  "per_kind": {
+   "erratic": {
+    "roc_auc": 0.8244,
+    "pr_auc": 0.0921,
+    "base_rate": 0.0192,
+    "recall_unusual": 0.3524,
+    "precision_unusual": 0.1304
+   },
+   "flight_moderate": {
+    "roc_auc": 0.8641,
+    "pr_auc": 0.1175,
+    "base_rate": 0.0233,
+    "recall_unusual": 0.3556,
+    "precision_unusual": 0.1554
+   },
+   "flight_strong": {
+    "roc_auc": 0.9403,
+    "pr_auc": 0.3996,
+    "base_rate": 0.0199,
+    "recall_unusual": 0.7661,
+    "precision_unusual": 0.2526
+   },
+   "night_movement": {
+    "roc_auc": 0.8491,
+    "pr_auc": 0.0846,
+    "base_rate": 0.0194,
+    "recall_unusual": 0.3003,
+    "precision_unusual": 0.1142
+   }
+  },
+  "kinds": {
+   "flight_strong": {
+    "k": 3.0,
+    "hours": 2.0,
+    "mode": "directed",
+    "night": false
+   },
+   "flight_moderate": {
+    "k": 1.5,
+    "hours": 3.0,
+    "mode": "directed",
+    "night": false
+   },
+   "erratic": {
+    "k": 2.0,
+    "hours": 2.0,
+    "mode": "erratic",
+    "night": false
+   },
+   "night_movement": {
+    "k": 1.5,
+    "hours": 2.0,
+    "mode": "directed",
+    "night": true
+   }
+  }
+ },
+ "comparison": {
+  "what": "algorithm comparison on synthetic anomalies injected into real held-out-fold tracks (training animals only; test animals untouched). Sensitivity ranking, not real-world accuracy.",
+  "folds": 5,
+  "notes": {
+   "local_outlier_factor": "fitted on a 20,000-window random subsample",
+   "one_class_svm": "fitted on a 5,000-window random subsample (kernel cost)",
+   "robust_gaussian": "EllipticEnvelope (Minimum Covariance Determinant), 20,000-window subsample",
+   "robust_z_max_baseline": "no learning beyond species median/IQR: max |robust z| over features"
+  },
+  "methods": {
+   "isolation_forest": {
+    "roc_auc_mean": 0.8901,
+    "roc_auc_sd": 0.0076,
+    "pr_auc_mean": 0.4785,
+    "pr_auc_sd": 0.0382,
+    "score_us_per_window_mean": 16.81
+   },
+   "local_outlier_factor": {
+    "roc_auc_mean": 0.8911,
+    "roc_auc_sd": 0.02,
+    "pr_auc_mean": 0.4853,
+    "pr_auc_sd": 0.073,
+    "score_us_per_window_mean": 45.96
+   },
+   "one_class_svm": {
+    "roc_auc_mean": 0.8549,
+    "roc_auc_sd": 0.0148,
+    "pr_auc_mean": 0.4339,
+    "pr_auc_sd": 0.0337,
+    "score_us_per_window_mean": 13.0
+   },
+   "robust_gaussian": {
+    "roc_auc_mean": 0.839,
+    "roc_auc_sd": 0.0159,
+    "pr_auc_mean": 0.2163,
+    "pr_auc_sd": 0.0238,
+    "score_us_per_window_mean": 0.08
+   },
+   "robust_z_max_baseline": {
+    "roc_auc_mean": 0.799,
+    "roc_auc_sd": 0.0176,
+    "pr_auc_mean": 0.2009,
+    "pr_auc_sd": 0.01,
+    "score_us_per_window_mean": 0.06
+   }
+  }
+ },
+ "firms": {
+  "what": "Correlational check against REAL satellite fire detections (NASA FIRMS MODIS C6.1, confidence >= 30). Not labels: elephants may ignore or approach fires; many Kruger fires are prescribed burns; MODIS sees ~4 overpasses/day at 1 km.",
+  "fire_detections_used": 2788,
+  "note": "same pipeline/hyperparameters, 7 folds of 2 animals; thresholds = pooled out-of-fold p95/p99",
+  "by_distance_24h": [
+   {
+    "distance_km": "0-2",
+    "windows": 66,
+    "unusual_or_above_rate": 0.0909,
+    "unusual_rate_ci95": [
+     0.0423,
+     0.1845
+    ],
+    "anomalous_rate": 0.0303,
+    "anomalous_rate_ci95": [
+     0.0083,
+     0.1039
+    ]
+   },
+   {
+    "distance_km": "2-5",
+    "windows": 561,
+    "unusual_or_above_rate": 0.0321,
+    "unusual_rate_ci95": [
+     0.0204,
+     0.0501
+    ],
+    "anomalous_rate": 0.0018,
+    "anomalous_rate_ci95": [
+     0.0003,
+     0.01
+    ]
+   },
+   {
+    "distance_km": "5-10",
+    "windows": 2068,
+    "unusual_or_above_rate": 0.0358,
+    "unusual_rate_ci95": [
+     0.0286,
+     0.0447
+    ],
+    "anomalous_rate": 0.0077,
+    "anomalous_rate_ci95": [
+     0.0048,
+     0.0125
+    ]
+   },
+   {
+    "distance_km": "10-20",
+    "windows": 5721,
+    "unusual_or_above_rate": 0.0549,
+    "unusual_rate_ci95": [
+     0.0493,
+     0.0611
+    ],
+    "anomalous_rate": 0.0128,
+    "anomalous_rate_ci95": [
+     0.0102,
+     0.016
+    ]
+   },
+   {
+    "distance_km": "20-none within 20 / no fire",
+    "windows": 277350,
+    "unusual_or_above_rate": 0.05,
+    "unusual_rate_ci95": [
+     0.0492,
+     0.0509
+    ],
+    "anomalous_rate": 0.01,
+    "anomalous_rate_ci95": [
+     0.0096,
+     0.0103
+    ]
+   }
+  ],
+  "mann_whitney_near_gt_far": {
+   "U": 84615246.0,
+   "p_value": 0.8775607353220569,
+   "n_near": 627,
+   "n_far": 277350,
+   "median_score_near": 0.45872,
+   "median_score_far": 0.4602
+  },
+  "near_definition": "fire within 5 km",
+  "far_definition": "no fire within 20 km",
+  "month_matched": {
+   "near_minus_far": -0.0104,
+   "months_used": 4,
+   "note": "same-month comparison removes seasonal confounding"
+  }
+ },
+ "adapted": {
+  "model_version": "adapt-kruger-1.0.0",
+  "task": "unsupervised anomaly detection on animal movement windows (no anomaly or fire labels used); domain-adapted from a base model",
+  "method": [
+   "feature alignment: species reference statistics re-fitted on target training windows",
+   "forest augmentation: 300 new trees grown on target windows next to the 300 unchanged base trees (scikit-learn warm_start)",
+   "threshold recalibration: p95/p99 of out-of-fold target scores"
+  ],
+  "split": {
+   "strategy": "chronological",
+   "train_individuals": [
+    "AM110",
+    "AM254",
+    "AM255",
+    "AM307"
+   ],
+   "test_individuals": "last 30% of each track"
+  },
+  "note": "Adaptation tested with Kruger elephants standing in for local data; no Nilgiris tracks were available (ai_engine/DATASETS.md)."
+ },
+ "status": {
+  "serving": "Python backend (FastAPI /api/v1/ml/wildlife/*), per ai_engine/README.md",
+  "simulation": "Not wired into the simulation engine. Wildlife anomaly scores in the simulation and the demo database are seeded (model_name demo_seed)."
+ }
+}

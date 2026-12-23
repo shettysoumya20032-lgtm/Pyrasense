@@ -1,0 +1,4263 @@
+{
+  "model": "wildlife_iforest 2.1.0",
+  "data": "multi-dataset: 17 populations from 17 public GPS datasets",
+  "data_matches_training_file": true,
+  "A_heldout_real": {
+    "what": "alert rates on real tracks of animals never seen in training, in every population (no labels: not a false-positive rate)",
+    "test_individuals": [
+      "black_bears_connecticut:5_3",
+      "black_bears_connecticut:C_0",
+      "black_bears_connecticut:E_0",
+      "black_bears_connecticut:E_8",
+      "black_bears_connecticut:Percent_3",
+      "buffalo_kruger:Mvubu",
+      "buffalo_kruger:Pepper",
+      "cougars_coyotes_utah_idaho:IdCoy_P2_2",
+      "cougars_coyotes_utah_idaho:IdCoy_P2_5",
+      "cougars_coyotes_utah_idaho:IdCoy_P2_6",
+      "cougars_coyotes_utah_idaho:IdCoy_P4_1",
+      "elk_banff:GR196",
+      "elk_banff:YL2",
+      "elk_banff:YL72",
+      "elk_banff:YL79",
+      "elk_banff:YL80",
+      "elk_banff:YL90",
+      "elk_banff:YL91",
+      "elk_banff:YL96",
+      "jackals_etosha:CM33",
+      "jackals_etosha:CM40",
+      "jackals_etosha:CM47",
+      "jackals_etosha:CM62",
+      "jackals_etosha:CM69",
+      "jackals_etosha:CM95",
+      "jaguars_pantanal:Alice",
+      "jaguars_pantanal:Linda",
+      "jaguars_pantanal:Milagre",
+      "kruger_elephants:AM110",
+      "kruger_elephants:AM254",
+      "kruger_elephants:AM255",
+      "kruger_elephants:AM307",
+      "tapirs_brazil:CE_15_KURUKA",
+      "tapirs_brazil:CE_17_ARNO",
+      "tapirs_brazil:CE_22_ZEFA",
+      "tapirs_brazil:PA_15_MORENA",
+      "tapirs_brazil:PA_20_SY",
+      "tapirs_brazil:PA_47_MORENINHO",
+      "tapirs_brazil:PA_51_MUCCI",
+      "tapirs_brazil:PA_52_WIE",
+      "tapirs_brazil:PA_61_DOINHO",
+      "tapirs_brazil:PA_74_LAURO",
+      "tapirs_brazil:PA_86_CUZINHO",
+      "whitetail_deer_florida:83",
+      "whitetail_deer_florida:87",
+      "whitetail_deer_florida:88",
+      "whitetail_deer_florida:91",
+      "whitetail_deer_virginia:41465",
+      "whitetail_deer_virginia:41467",
+      "whitetail_deer_virginia:41612",
+      "whitetail_deer_virginia:41622",
+      "whitetail_deer_virginia:41623",
+      "whitetail_deer_virginia:41627",
+      "whitetail_deer_virginia:46251",
+      "whitetail_deer_virginia:46257",
+      "wild_pigs_florida:5",
+      "wild_pigs_florida:6",
+      "wild_pigs_oklahoma:Y047",
+      "wild_pigs_oklahoma:Y061",
+      "wild_pigs_oklahoma:Y072",
+      "wild_pigs_oklahoma:Y082",
+      "wild_pigs_south_carolina:F20",
+      "wild_pigs_south_carolina:F28",
+      "wild_pigs_south_carolina:M12",
+      "wild_pigs_south_carolina:M18",
+      "wildebeest_kenya:Kiranto",
+      "wildebeest_kenya:Koyiaki",
+      "wildebeest_kenya:Ledama",
+      "wildebeest_kenya:NeMpaash",
+      "wildebeest_kenya:Nesimei",
+      "wildebeest_kenya:Nkoko",
+      "wildebeest_kenya:Noontare",
+      "wildebeest_kenya:Ntishya",
+      "wildebeest_kenya:Taletian",
+      "wolves_alberta_bc:B080",
+      "wolves_alberta_bc:B082",
+      "wolves_alberta_bc:J031",
+      "wolves_alberta_bc:J040",
+      "wolves_alberta_bc:J107",
+      "wolves_alberta_bc:J110",
+      "wolves_alberta_bc:J119",
+      "wolves_alberta_bc:J120",
+      "wolves_alberta_bc:J121",
+      "wolves_alberta_bc:K030",
+      "wolves_alberta_bc:W116",
+      "wolves_alberta_bc:W119",
+      "wolves_alberta_bc:W127",
+      "wolves_alberta_bc:W131",
+      "wolves_alberta_bc:W135",
+      "wolves_yellowstone:1105M",
+      "wolves_yellowstone:1203F",
+      "wolves_yellowstone:1235F",
+      "wolves_yellowstone:1239F"
+    ],
+    "windows": 821585,
+    "unusual_or_above_rate": 0.05,
+    "unusual_or_above_ci95": [
+      0.0495,
+      0.0505
+    ],
+    "anomalous_rate": 0.01,
+    "anomalous_ci95": [
+      0.0098,
+      0.0102
+    ],
+    "macro_average_over_populations": {
+      "unusual_or_above_rate": 0.05,
+      "anomalous_rate": 0.01
+    },
+    "expected_if_no_shift": {
+      "unusual_or_above": 0.05,
+      "anomalous": 0.01
+    },
+    "classification_counts": {
+      "normal": 780497,
+      "unusual": 32864,
+      "anomalous": 8224
+    },
+    "per_population": {
+      "kruger_elephants": {
+        "species": "Loxodonta africana",
+        "split": "individual",
+        "test_animals": 4,
+        "median_fix_interval_min": 30.0,
+        "reference_used": [
+          "self"
+        ],
+        "windows": 92426,
+        "unusual_or_above_rate": 0.05,
+        "unusual_or_above_ci95": [
+          0.0486,
+          0.0514
+        ],
+        "anomalous_rate": 0.01,
+        "anomalous_ci95": [
+          0.0094,
+          0.0107
+        ],
+        "pattern_counts_non_normal": {
+          "unusual_feature_combination": 3441,
+          "range_departure": 908,
+          "rapid_directed_movement": 195,
+          "unusual_activity_for_time_of_day": 74,
+          "erratic_fast_movement": 4
+        },
+        "trained_reference_path": {
+          "windows": 92426,
+          "unusual_or_above_rate": 0.0264,
+          "unusual_or_above_ci95": [
+            0.0254,
+            0.0275
+          ],
+          "anomalous_rate": 0.004,
+          "anomalous_ci95": [
+            0.0037,
+            0.0045
+          ]
+        }
+      },
+      "black_bears_connecticut": {
+        "species": "Ursus americanus",
+        "split": "individual",
+        "test_animals": 5,
+        "median_fix_interval_min": 60.0,
+        "reference_used": [
+          "self"
+        ],
+        "windows": 37498,
+        "unusual_or_above_rate": 0.05,
+        "unusual_or_above_ci95": [
+          0.0478,
+          0.0523
+        ],
+        "anomalous_rate": 0.01,
+        "anomalous_ci95": [
+          0.009,
+          0.0111
+        ],
+        "pattern_counts_non_normal": {
+          "rapid_directed_movement": 883,
+          "unusual_feature_combination": 537,
+          "range_departure": 201,
+          "unusual_activity_for_time_of_day": 160,
+          "erratic_fast_movement": 94
+        },
+        "trained_reference_path": {
+          "windows": 37498,
+          "unusual_or_above_rate": 0.0449,
+          "unusual_or_above_ci95": [
+            0.0428,
+            0.047
+          ],
+          "anomalous_rate": 0.0096,
+          "anomalous_ci95": [
+            0.0087,
+            0.0107
+          ]
+        }
+      },
+      "buffalo_kruger": {
+        "species": "Syncerus caffer",
+        "split": "individual",
+        "test_animals": 2,
+        "median_fix_interval_min": 60.0,
+        "reference_used": [
+          "self"
+        ],
+        "windows": 11873,
+        "unusual_or_above_rate": 0.05,
+        "unusual_or_above_ci95": [
+          0.0463,
+          0.0541
+        ],
+        "anomalous_rate": 0.01,
+        "anomalous_ci95": [
+          0.0084,
+          0.012
+        ],
+        "pattern_counts_non_normal": {
+          "unusual_feature_combination": 346,
+          "range_departure": 200,
+          "rapid_directed_movement": 24,
+          "unusual_activity_for_time_of_day": 24
+        },
+        "trained_reference_path": {
+          "windows": 11873,
+          "unusual_or_above_rate": 0.0681,
+          "unusual_or_above_ci95": [
+            0.0637,
+            0.0727
+          ],
+          "anomalous_rate": 0.014,
+          "anomalous_ci95": [
+            0.012,
+            0.0163
+          ]
+        }
+      },
+      "cougars_coyotes_utah_idaho": {
+        "species": "Canis latrans",
+        "split": "individual",
+        "test_animals": 4,
+        "median_fix_interval_min": 5.0,
+        "reference_used": [
+          "self"
+        ],
+        "windows": 7331,
+        "unusual_or_above_rate": 0.0501,
+        "unusual_or_above_ci95": [
+          0.0453,
+          0.0553
+        ],
+        "anomalous_rate": 0.0101,
+        "anomalous_ci95": [
+          0.008,
+          0.0127
+        ],
+        "pattern_counts_non_normal": {
+          "unusual_feature_combination": 349,
+          "range_departure": 18
+        },
+        "trained_reference_path": {
+          "windows": 7331,
+          "unusual_or_above_rate": 0.0288,
+          "unusual_or_above_ci95": [
+            0.0252,
+            0.0329
+          ],
+          "anomalous_rate": 0.0016,
+          "anomalous_ci95": [
+            0.0009,
+            0.0029
+          ]
+        }
+      },
+      "elephants_kenya_ste": {
+        "species": "Loxodonta africana",
+        "split": "chronological",
+        "test_animals": 2,
+        "median_fix_interval_min": 60.0,
+        "reference_used": [
+          "self"
+        ],
+        "windows": 13261,
+        "unusual_or_above_rate": 0.0501,
+        "unusual_or_above_ci95": [
+          0.0465,
+          0.0539
+        ],
+        "anomalous_rate": 0.01,
+        "anomalous_ci95": [
+          0.0085,
+          0.0119
+        ],
+        "pattern_counts_non_normal": {
+          "unusual_feature_combination": 317,
+          "range_departure": 174,
+          "rapid_directed_movement": 152,
+          "unusual_activity_for_time_of_day": 21
+        },
+        "trained_reference_path": {
+          "windows": 13261,
+          "unusual_or_above_rate": 0.0719,
+          "unusual_or_above_ci95": [
+            0.0676,
+            0.0764
+          ],
+          "anomalous_rate": 0.0169,
+          "anomalous_ci95": [
+            0.0148,
+            0.0192
+          ]
+        }
+      },
+      "elk_banff": {
+        "species": "Cervus elaphus",
+        "split": "individual",
+        "test_animals": 8,
+        "median_fix_interval_min": 60.0,
+        "reference_used": [
+          "self"
+        ],
+        "windows": 40472,
+        "unusual_or_above_rate": 0.05,
+        "unusual_or_above_ci95": [
+          0.0479,
+          0.0522
+        ],
+        "anomalous_rate": 0.01,
+        "anomalous_ci95": [
+          0.0091,
+          0.011
+        ],
+        "pattern_counts_non_normal": {
+          "unusual_feature_combination": 1207,
+          "range_departure": 482,
+          "rapid_directed_movement": 267,
+          "unusual_activity_for_time_of_day": 60,
+          "erratic_fast_movement": 8
+        },
+        "trained_reference_path": {
+          "windows": 40472,
+          "unusual_or_above_rate": 0.0467,
+          "unusual_or_above_ci95": [
+            0.0447,
+            0.0488
+          ],
+          "anomalous_rate": 0.0093,
+          "anomalous_ci95": [
+            0.0084,
+            0.0103
+          ]
+        }
+      },
+      "jackals_etosha": {
+        "species": "Canis mesomelas",
+        "split": "individual",
+        "test_animals": 6,
+        "median_fix_interval_min": 60.0,
+        "reference_used": [
+          "self"
+        ],
+        "windows": 65445,
+        "unusual_or_above_rate": 0.05,
+        "unusual_or_above_ci95": [
+          0.0484,
+          0.0517
+        ],
+        "anomalous_rate": 0.01,
+        "anomalous_ci95": [
+          0.0093,
+          0.0108
+        ],
+        "pattern_counts_non_normal": {
+          "range_departure": 2146,
+          "unusual_feature_combination": 1127
+        },
+        "trained_reference_path": {
+          "windows": 65445,
+          "unusual_or_above_rate": 0.0602,
+          "unusual_or_above_ci95": [
+            0.0584,
+            0.062
+          ],
+          "anomalous_rate": 0.0141,
+          "anomalous_ci95": [
+            0.0132,
+            0.015
+          ]
+        }
+      },
+      "jaguars_pantanal": {
+        "species": "Panthera onca",
+        "split": "individual",
+        "test_animals": 3,
+        "median_fix_interval_min": 60.0,
+        "reference_used": [
+          "self"
+        ],
+        "windows": 10992,
+        "unusual_or_above_rate": 0.05,
+        "unusual_or_above_ci95": [
+          0.0461,
+          0.0543
+        ],
+        "anomalous_rate": 0.01,
+        "anomalous_ci95": [
+          0.0083,
+          0.012
+        ],
+        "pattern_counts_non_normal": {
+          "range_departure": 225,
+          "unusual_feature_combination": 163,
+          "rapid_directed_movement": 118,
+          "unusual_activity_for_time_of_day": 37,
+          "erratic_fast_movement": 7
+        },
+        "trained_reference_path": {
+          "windows": 10992,
+          "unusual_or_above_rate": 0.0654,
+          "unusual_or_above_ci95": [
+            0.0609,
+            0.0702
+          ],
+          "anomalous_rate": 0.0142,
+          "anomalous_ci95": [
+            0.0121,
+            0.0166
+          ]
+        }
+      },
+      "tapirs_brazil": {
+        "species": "Tapirus terrestris",
+        "split": "individual",
+        "test_animals": 11,
+        "median_fix_interval_min": 60.0,
+        "reference_used": [
+          "self"
+        ],
+        "windows": 76759,
+        "unusual_or_above_rate": 0.05,
+        "unusual_or_above_ci95": [
+          0.0485,
+          0.0516
+        ],
+        "anomalous_rate": 0.01,
+        "anomalous_ci95": [
+          0.0093,
+          0.0107
+        ],
+        "pattern_counts_non_normal": {
+          "unusual_feature_combination": 3192,
+          "range_departure": 639,
+          "unusual_activity_for_time_of_day": 7
+        },
+        "trained_reference_path": {
+          "windows": 76759,
+          "unusual_or_above_rate": 0.0343,
+          "unusual_or_above_ci95": [
+            0.033,
+            0.0356
+          ],
+          "anomalous_rate": 0.0063,
+          "anomalous_ci95": [
+            0.0058,
+            0.0069
+          ]
+        }
+      },
+      "whitetail_deer_florida": {
+        "species": "Odocoileus virginianus",
+        "split": "individual",
+        "test_animals": 4,
+        "median_fix_interval_min": 10.0,
+        "reference_used": [
+          "self"
+        ],
+        "windows": 3804,
+        "unusual_or_above_rate": 0.0502,
+        "unusual_or_above_ci95": [
+          0.0437,
+          0.0576
+        ],
+        "anomalous_rate": 0.0103,
+        "anomalous_ci95": [
+          0.0075,
+          0.014
+        ],
+        "pattern_counts_non_normal": {
+          "unusual_feature_combination": 139,
+          "range_departure": 42,
+          "unusual_activity_for_time_of_day": 8,
+          "erratic_fast_movement": 2
+        },
+        "trained_reference_path": {
+          "windows": 3804,
+          "unusual_or_above_rate": 0.158,
+          "unusual_or_above_ci95": [
+            0.1467,
+            0.1699
+          ],
+          "anomalous_rate": 0.0371,
+          "anomalous_ci95": [
+            0.0315,
+            0.0436
+          ]
+        }
+      },
+      "whitetail_deer_virginia": {
+        "species": "Odocoileus virginianus",
+        "split": "individual",
+        "test_animals": 8,
+        "median_fix_interval_min": 60.0,
+        "reference_used": [
+          "self"
+        ],
+        "windows": 316772,
+        "unusual_or_above_rate": 0.05,
+        "unusual_or_above_ci95": [
+          0.0492,
+          0.0508
+        ],
+        "anomalous_rate": 0.01,
+        "anomalous_ci95": [
+          0.0097,
+          0.0104
+        ],
+        "pattern_counts_non_normal": {
+          "unusual_feature_combination": 8198,
+          "range_departure": 3318,
+          "rapid_directed_movement": 2855,
+          "erratic_fast_movement": 802,
+          "unusual_activity_for_time_of_day": 666
+        },
+        "trained_reference_path": {
+          "windows": 316772,
+          "unusual_or_above_rate": 0.0382,
+          "unusual_or_above_ci95": [
+            0.0376,
+            0.0389
+          ],
+          "anomalous_rate": 0.0087,
+          "anomalous_ci95": [
+            0.0084,
+            0.009
+          ]
+        }
+      },
+      "wild_pigs_florida": {
+        "species": "Sus scrofa",
+        "split": "individual",
+        "test_animals": 2,
+        "median_fix_interval_min": 30.0,
+        "reference_used": [
+          "self"
+        ],
+        "windows": 25267,
+        "unusual_or_above_rate": 0.05,
+        "unusual_or_above_ci95": [
+          0.0474,
+          0.0528
+        ],
+        "anomalous_rate": 0.01,
+        "anomalous_ci95": [
+          0.0089,
+          0.0113
+        ],
+        "pattern_counts_non_normal": {
+          "unusual_feature_combination": 716,
+          "range_departure": 548
+        },
+        "trained_reference_path": {
+          "windows": 25267,
+          "unusual_or_above_rate": 0.042,
+          "unusual_or_above_ci95": [
+            0.0395,
+            0.0445
+          ],
+          "anomalous_rate": 0.0081,
+          "anomalous_ci95": [
+            0.0071,
+            0.0093
+          ]
+        }
+      },
+      "wild_pigs_oklahoma": {
+        "species": "Sus scrofa",
+        "split": "individual",
+        "test_animals": 4,
+        "median_fix_interval_min": 60.0,
+        "reference_used": [
+          "self"
+        ],
+        "windows": 7978,
+        "unusual_or_above_rate": 0.05,
+        "unusual_or_above_ci95": [
+          0.0454,
+          0.055
+        ],
+        "anomalous_rate": 0.01,
+        "anomalous_ci95": [
+          0.0081,
+          0.0125
+        ],
+        "pattern_counts_non_normal": {
+          "unusual_feature_combination": 307,
+          "range_departure": 92
+        },
+        "trained_reference_path": {
+          "windows": 7978,
+          "unusual_or_above_rate": 0.032,
+          "unusual_or_above_ci95": [
+            0.0283,
+            0.0361
+          ],
+          "anomalous_rate": 0.0029,
+          "anomalous_ci95": [
+            0.0019,
+            0.0043
+          ]
+        }
+      },
+      "wild_pigs_south_carolina": {
+        "species": "Sus scrofa",
+        "split": "individual",
+        "test_animals": 4,
+        "median_fix_interval_min": 60.3,
+        "reference_used": [
+          "self"
+        ],
+        "windows": 4751,
+        "unusual_or_above_rate": 0.0501,
+        "unusual_or_above_ci95": [
+          0.0442,
+          0.0567
+        ],
+        "anomalous_rate": 0.0101,
+        "anomalous_ci95": [
+          0.0076,
+          0.0134
+        ],
+        "pattern_counts_non_normal": {
+          "unusual_feature_combination": 160,
+          "range_departure": 78
+        },
+        "trained_reference_path": {
+          "windows": 4751,
+          "unusual_or_above_rate": 0.0112,
+          "unusual_or_above_ci95": [
+            0.0085,
+            0.0146
+          ],
+          "anomalous_rate": 0.0006,
+          "anomalous_ci95": [
+            0.0002,
+            0.0019
+          ]
+        }
+      },
+      "wildebeest_kenya": {
+        "species": "Connochaetes taurinus",
+        "split": "individual",
+        "test_animals": 9,
+        "median_fix_interval_min": 60.0,
+        "reference_used": [
+          "self"
+        ],
+        "windows": 77604,
+        "unusual_or_above_rate": 0.05,
+        "unusual_or_above_ci95": [
+          0.0485,
+          0.0516
+        ],
+        "anomalous_rate": 0.01,
+        "anomalous_ci95": [
+          0.0093,
+          0.0107
+        ],
+        "pattern_counts_non_normal": {
+          "rapid_directed_movement": 1596,
+          "range_departure": 1186,
+          "unusual_feature_combination": 771,
+          "erratic_fast_movement": 165,
+          "unusual_activity_for_time_of_day": 163
+        },
+        "trained_reference_path": {
+          "windows": 77604,
+          "unusual_or_above_rate": 0.0236,
+          "unusual_or_above_ci95": [
+            0.0226,
+            0.0247
+          ],
+          "anomalous_rate": 0.0041,
+          "anomalous_ci95": [
+            0.0037,
+            0.0046
+          ]
+        }
+      },
+      "wolves_alberta_bc": {
+        "species": "Canis lupus",
+        "split": "individual",
+        "test_animals": 15,
+        "median_fix_interval_min": 61.0,
+        "reference_used": [
+          "self"
+        ],
+        "windows": 22945,
+        "unusual_or_above_rate": 0.05,
+        "unusual_or_above_ci95": [
+          0.0473,
+          0.0529
+        ],
+        "anomalous_rate": 0.01,
+        "anomalous_ci95": [
+          0.0088,
+          0.0114
+        ],
+        "pattern_counts_non_normal": {
+          "unusual_feature_combination": 696,
+          "range_departure": 452
+        },
+        "trained_reference_path": {
+          "windows": 22945,
+          "unusual_or_above_rate": 0.049,
+          "unusual_or_above_ci95": [
+            0.0463,
+            0.0519
+          ],
+          "anomalous_rate": 0.0106,
+          "anomalous_ci95": [
+            0.0093,
+            0.012
+          ]
+        }
+      },
+      "wolves_yellowstone": {
+        "species": "Canis lupus",
+        "split": "individual",
+        "test_animals": 4,
+        "median_fix_interval_min": 60.0,
+        "reference_used": [
+          "self"
+        ],
+        "windows": 6407,
+        "unusual_or_above_rate": 0.0501,
+        "unusual_or_above_ci95": [
+          0.045,
+          0.0557
+        ],
+        "anomalous_rate": 0.0101,
+        "anomalous_ci95": [
+          0.008,
+          0.0129
+        ],
+        "pattern_counts_non_normal": {
+          "range_departure": 175,
+          "unusual_feature_combination": 146
+        },
+        "trained_reference_path": {
+          "windows": 6407,
+          "unusual_or_above_rate": 0.0737,
+          "unusual_or_above_ci95": [
+            0.0675,
+            0.0803
+          ],
+          "anomalous_rate": 0.0162,
+          "anomalous_ci95": [
+            0.0134,
+            0.0196
+          ]
+        }
+      }
+    },
+    "calibration_note": "This model classifies each species against its own scores when the input has at least 500 scorable windows of it, so the rates above are about 5% / 1% by design. trained_reference_path scores the same held-out animals against the TRAINED species' statistics and stored training scores instead (what happens to small inputs): those rates test whether that calibration transfers to unseen animals.",
+    "trained_reference_path": {
+      "windows": 821585,
+      "unusual_or_above_rate": 0.0399,
+      "unusual_or_above_ci95": [
+        0.0395,
+        0.0403
+      ],
+      "anomalous_rate": 0.0084,
+      "anomalous_ci95": [
+        0.0082,
+        0.0086
+      ],
+      "per_population_range_unusual_or_above": [
+        0.0112,
+        0.158
+      ]
+    }
+  },
+  "B_synthetic_injection": {
+    "what": "SYNTHETIC anomalies injected into real held-out tracks of every population. Measures sensitivity to these defined patterns; it is not real-world accuracy.",
+    "kinds": {
+      "flight_strong": {
+        "k": 3.0,
+        "hours": 2.0,
+        "mode": "directed",
+        "night": false
+      },
+      "flight_moderate": {
+        "k": 1.5,
+        "hours": 3.0,
+        "mode": "directed",
+        "night": false
+      },
+      "erratic": {
+        "k": 2.0,
+        "hours": 2.0,
+        "mode": "erratic",
+        "night": false
+      },
+      "night_movement": {
+        "k": 1.5,
+        "hours": 2.0,
+        "mode": "directed",
+        "night": true
+      }
+    },
+    "settings": "event needs >= 2 fixes; speeds relative to each animal's own 95th-percentile step speed at its own fix interval; at most 40 animals per population",
+    "labels": "window positive if its 3 h window overlaps an event; next 24 h ignored; all else negative (negatives are real data and may contain real anomalies)",
+    "overall": {
+      "n": 638503,
+      "positives": 48064,
+      "base_rate": 0.0753,
+      "roc_auc": 0.8718,
+      "pr_auc": 0.4362,
+      "unusual": {
+        "threshold": 95.0,
+        "precision": 0.5221,
+        "recall": 0.3952,
+        "f1": 0.4499,
+        "false_positive_rate": 0.0295,
+        "confusion_matrix": {
+          "tp": 18996,
+          "fp": 17390,
+          "fn": 29068,
+          "tn": 573049
+        }
+      },
+      "anomalous": {
+        "threshold": 99.0,
+        "precision": 0.6916,
+        "recall": 0.1121,
+        "f1": 0.193,
+        "false_positive_rate": 0.0041,
+        "confusion_matrix": {
+          "tp": 5390,
+          "fp": 2404,
+          "fn": 42674,
+          "tn": 588035
+        }
+      }
+    },
+    "per_kind": {
+      "erratic": {
+        "n": 601917,
+        "positives": 11478,
+        "base_rate": 0.0191,
+        "roc_auc": 0.843,
+        "pr_auc": 0.1152,
+        "unusual": {
+          "threshold": 95.0,
+          "precision": 0.17,
+          "recall": 0.3102,
+          "f1": 0.2196,
+          "false_positive_rate": 0.0295,
+          "confusion_matrix": {
+            "tp": 3561,
+            "fp": 17390,
+            "fn": 7917,
+            "tn": 573049
+          }
+        },
+        "anomalous": {
+          "threshold": 99.0,
+          "precision": 0.1423,
+          "recall": 0.0348,
+          "f1": 0.0559,
+          "false_positive_rate": 0.0041,
+          "confusion_matrix": {
+            "tp": 399,
+            "fp": 2404,
+            "fn": 11079,
+            "tn": 588035
+          }
+        }
+      },
+      "flight_moderate": {
+        "n": 604171,
+        "positives": 13732,
+        "base_rate": 0.0227,
+        "roc_auc": 0.8694,
+        "pr_auc": 0.162,
+        "unusual": {
+          "threshold": 95.0,
+          "precision": 0.2207,
+          "recall": 0.3587,
+          "f1": 0.2733,
+          "false_positive_rate": 0.0295,
+          "confusion_matrix": {
+            "tp": 4925,
+            "fp": 17390,
+            "fn": 8807,
+            "tn": 573049
+          }
+        },
+        "anomalous": {
+          "threshold": 99.0,
+          "precision": 0.2192,
+          "recall": 0.0492,
+          "f1": 0.0803,
+          "false_positive_rate": 0.0041,
+          "confusion_matrix": {
+            "tp": 675,
+            "fp": 2404,
+            "fn": 13057,
+            "tn": 588035
+          }
+        }
+      },
+      "flight_strong": {
+        "n": 602188,
+        "positives": 11749,
+        "base_rate": 0.0195,
+        "roc_auc": 0.9515,
+        "pr_auc": 0.4536,
+        "unusual": {
+          "threshold": 95.0,
+          "precision": 0.325,
+          "recall": 0.7126,
+          "f1": 0.4464,
+          "false_positive_rate": 0.0295,
+          "confusion_matrix": {
+            "tp": 8372,
+            "fp": 17390,
+            "fn": 3377,
+            "tn": 573049
+          }
+        },
+        "anomalous": {
+          "threshold": 99.0,
+          "precision": 0.6326,
+          "recall": 0.3523,
+          "f1": 0.4525,
+          "false_positive_rate": 0.0041,
+          "confusion_matrix": {
+            "tp": 4139,
+            "fp": 2404,
+            "fn": 7610,
+            "tn": 588035
+          }
+        }
+      },
+      "night_movement": {
+        "n": 601544,
+        "positives": 11105,
+        "base_rate": 0.0185,
+        "roc_auc": 0.82,
+        "pr_auc": 0.0762,
+        "unusual": {
+          "threshold": 95.0,
+          "precision": 0.1095,
+          "recall": 0.1925,
+          "f1": 0.1396,
+          "false_positive_rate": 0.0295,
+          "confusion_matrix": {
+            "tp": 2138,
+            "fp": 17390,
+            "fn": 8967,
+            "tn": 573049
+          }
+        },
+        "anomalous": {
+          "threshold": 99.0,
+          "precision": 0.0686,
+          "recall": 0.0159,
+          "f1": 0.0259,
+          "false_positive_rate": 0.0041,
+          "confusion_matrix": {
+            "tp": 177,
+            "fp": 2404,
+            "fn": 10928,
+            "tn": 588035
+          }
+        }
+      }
+    },
+    "macro_roc_auc_over_populations": 0.8712,
+    "per_population": {
+      "kruger_elephants": {
+        "overall": {
+          "n": 68581,
+          "positives": 6140,
+          "base_rate": 0.0895,
+          "roc_auc": 0.8427,
+          "pr_auc": 0.4073,
+          "unusual": {
+            "threshold": 95.0,
+            "precision": 0.4992,
+            "recall": 0.3173,
+            "f1": 0.388,
+            "false_positive_rate": 0.0313,
+            "confusion_matrix": {
+              "tp": 1948,
+              "fp": 1954,
+              "fn": 4192,
+              "tn": 60487
+            }
+          },
+          "anomalous": {
+            "threshold": 99.0,
+            "precision": 0.6853,
+            "recall": 0.094,
+            "f1": 0.1653,
+            "false_positive_rate": 0.0042,
+            "confusion_matrix": {
+              "tp": 577,
+              "fp": 265,
+              "fn": 5563,
+              "tn": 62176
+            }
+          }
+        },
+        "per_kind": {
+          "erratic": {
+            "n": 63935,
+            "positives": 1494,
+            "base_rate": 0.0234,
+            "roc_auc": 0.8436,
+            "pr_auc": 0.1646,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.2268,
+              "recall": 0.3835,
+              "f1": 0.285,
+              "false_positive_rate": 0.0313,
+              "confusion_matrix": {
+                "tp": 573,
+                "fp": 1954,
+                "fn": 921,
+                "tn": 60487
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.2407,
+              "recall": 0.0562,
+              "f1": 0.0912,
+              "false_positive_rate": 0.0042,
+              "confusion_matrix": {
+                "tp": 84,
+                "fp": 265,
+                "fn": 1410,
+                "tn": 62176
+              }
+            }
+          },
+          "flight_moderate": {
+            "n": 64209,
+            "positives": 1768,
+            "base_rate": 0.0275,
+            "roc_auc": 0.8244,
+            "pr_auc": 0.1054,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.1445,
+              "recall": 0.1867,
+              "f1": 0.1629,
+              "false_positive_rate": 0.0313,
+              "confusion_matrix": {
+                "tp": 330,
+                "fp": 1954,
+                "fn": 1438,
+                "tn": 60487
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.1196,
+              "recall": 0.0204,
+              "f1": 0.0348,
+              "false_positive_rate": 0.0042,
+              "confusion_matrix": {
+                "tp": 36,
+                "fp": 265,
+                "fn": 1732,
+                "tn": 62176
+              }
+            }
+          },
+          "flight_strong": {
+            "n": 63902,
+            "positives": 1461,
+            "base_rate": 0.0229,
+            "roc_auc": 0.9312,
+            "pr_auc": 0.4347,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.3199,
+              "recall": 0.629,
+              "f1": 0.4241,
+              "false_positive_rate": 0.0313,
+              "confusion_matrix": {
+                "tp": 919,
+                "fp": 1954,
+                "fn": 542,
+                "tn": 60487
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.6252,
+              "recall": 0.3025,
+              "f1": 0.4077,
+              "false_positive_rate": 0.0042,
+              "confusion_matrix": {
+                "tp": 442,
+                "fp": 265,
+                "fn": 1019,
+                "tn": 62176
+              }
+            }
+          },
+          "night_movement": {
+            "n": 63858,
+            "positives": 1417,
+            "base_rate": 0.0222,
+            "roc_auc": 0.7734,
+            "pr_auc": 0.0587,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.0606,
+              "recall": 0.0889,
+              "f1": 0.0721,
+              "false_positive_rate": 0.0313,
+              "confusion_matrix": {
+                "tp": 126,
+                "fp": 1954,
+                "fn": 1291,
+                "tn": 60487
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.0536,
+              "recall": 0.0106,
+              "f1": 0.0177,
+              "false_positive_rate": 0.0042,
+              "confusion_matrix": {
+                "tp": 15,
+                "fp": 265,
+                "fn": 1402,
+                "tn": 62176
+              }
+            }
+          }
+        }
+      },
+      "black_bears_connecticut": {
+        "overall": {
+          "n": 30640,
+          "positives": 2094,
+          "base_rate": 0.0683,
+          "roc_auc": 0.888,
+          "pr_auc": 0.4544,
+          "unusual": {
+            "threshold": 95.0,
+            "precision": 0.5051,
+            "recall": 0.4226,
+            "f1": 0.4602,
+            "false_positive_rate": 0.0304,
+            "confusion_matrix": {
+              "tp": 885,
+              "fp": 867,
+              "fn": 1209,
+              "tn": 27679
+            }
+          },
+          "anomalous": {
+            "threshold": 99.0,
+            "precision": 0.6829,
+            "recall": 0.1203,
+            "f1": 0.2046,
+            "false_positive_rate": 0.0041,
+            "confusion_matrix": {
+              "tp": 252,
+              "fp": 117,
+              "fn": 1842,
+              "tn": 28429
+            }
+          }
+        },
+        "per_kind": {
+          "erratic": {
+            "n": 29068,
+            "positives": 522,
+            "base_rate": 0.018,
+            "roc_auc": 0.844,
+            "pr_auc": 0.106,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.1339,
+              "recall": 0.2567,
+              "f1": 0.176,
+              "false_positive_rate": 0.0304,
+              "confusion_matrix": {
+                "tp": 134,
+                "fp": 867,
+                "fn": 388,
+                "tn": 27679
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.1583,
+              "recall": 0.0421,
+              "f1": 0.0666,
+              "false_positive_rate": 0.0041,
+              "confusion_matrix": {
+                "tp": 22,
+                "fp": 117,
+                "fn": 500,
+                "tn": 28429
+              }
+            }
+          },
+          "flight_moderate": {
+            "n": 29145,
+            "positives": 599,
+            "base_rate": 0.0206,
+            "roc_auc": 0.8921,
+            "pr_auc": 0.2109,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.228,
+              "recall": 0.4274,
+              "f1": 0.2973,
+              "false_positive_rate": 0.0304,
+              "confusion_matrix": {
+                "tp": 256,
+                "fp": 867,
+                "fn": 343,
+                "tn": 27679
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.3427,
+              "recall": 0.1018,
+              "f1": 0.157,
+              "false_positive_rate": 0.0041,
+              "confusion_matrix": {
+                "tp": 61,
+                "fp": 117,
+                "fn": 538,
+                "tn": 28429
+              }
+            }
+          },
+          "flight_strong": {
+            "n": 29052,
+            "positives": 506,
+            "base_rate": 0.0174,
+            "roc_auc": 0.9412,
+            "pr_auc": 0.3992,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.2876,
+              "recall": 0.6917,
+              "f1": 0.4063,
+              "false_positive_rate": 0.0304,
+              "confusion_matrix": {
+                "tp": 350,
+                "fp": 867,
+                "fn": 156,
+                "tn": 27679
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.5585,
+              "recall": 0.2925,
+              "f1": 0.3839,
+              "false_positive_rate": 0.0041,
+              "confusion_matrix": {
+                "tp": 148,
+                "fp": 117,
+                "fn": 358,
+                "tn": 28429
+              }
+            }
+          },
+          "night_movement": {
+            "n": 29013,
+            "positives": 467,
+            "base_rate": 0.0161,
+            "roc_auc": 0.8743,
+            "pr_auc": 0.1107,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.1433,
+              "recall": 0.3105,
+              "f1": 0.1961,
+              "false_positive_rate": 0.0304,
+              "confusion_matrix": {
+                "tp": 145,
+                "fp": 867,
+                "fn": 322,
+                "tn": 27679
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.1522,
+              "recall": 0.045,
+              "f1": 0.0694,
+              "false_positive_rate": 0.0041,
+              "confusion_matrix": {
+                "tp": 21,
+                "fp": 117,
+                "fn": 446,
+                "tn": 28429
+              }
+            }
+          }
+        }
+      },
+      "buffalo_kruger": {
+        "overall": {
+          "n": 9031,
+          "positives": 743,
+          "base_rate": 0.0823,
+          "roc_auc": 0.8601,
+          "pr_auc": 0.4296,
+          "unusual": {
+            "threshold": 95.0,
+            "precision": 0.5047,
+            "recall": 0.358,
+            "f1": 0.4189,
+            "false_positive_rate": 0.0315,
+            "confusion_matrix": {
+              "tp": 266,
+              "fp": 261,
+              "fn": 477,
+              "tn": 8027
+            }
+          },
+          "anomalous": {
+            "threshold": 99.0,
+            "precision": 0.6491,
+            "recall": 0.0996,
+            "f1": 0.1727,
+            "false_positive_rate": 0.0048,
+            "confusion_matrix": {
+              "tp": 74,
+              "fp": 40,
+              "fn": 669,
+              "tn": 8248
+            }
+          }
+        },
+        "per_kind": {
+          "erratic": {
+            "n": 8465,
+            "positives": 177,
+            "base_rate": 0.0209,
+            "roc_auc": 0.8309,
+            "pr_auc": 0.1458,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.1792,
+              "recall": 0.322,
+              "f1": 0.2303,
+              "false_positive_rate": 0.0315,
+              "confusion_matrix": {
+                "tp": 57,
+                "fp": 261,
+                "fn": 120,
+                "tn": 8027
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.2727,
+              "recall": 0.0847,
+              "f1": 0.1293,
+              "false_positive_rate": 0.0048,
+              "confusion_matrix": {
+                "tp": 15,
+                "fp": 40,
+                "fn": 162,
+                "tn": 8248
+              }
+            }
+          },
+          "flight_moderate": {
+            "n": 8491,
+            "positives": 203,
+            "base_rate": 0.0239,
+            "roc_auc": 0.8581,
+            "pr_auc": 0.1409,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.1944,
+              "recall": 0.3103,
+              "f1": 0.2391,
+              "false_positive_rate": 0.0315,
+              "confusion_matrix": {
+                "tp": 63,
+                "fp": 261,
+                "fn": 140,
+                "tn": 8027
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.2,
+              "recall": 0.0493,
+              "f1": 0.0791,
+              "false_positive_rate": 0.0048,
+              "confusion_matrix": {
+                "tp": 10,
+                "fp": 40,
+                "fn": 193,
+                "tn": 8248
+              }
+            }
+          },
+          "flight_strong": {
+            "n": 8481,
+            "positives": 193,
+            "base_rate": 0.0228,
+            "roc_auc": 0.9391,
+            "pr_auc": 0.4539,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.3273,
+              "recall": 0.658,
+              "f1": 0.4372,
+              "false_positive_rate": 0.0315,
+              "confusion_matrix": {
+                "tp": 127,
+                "fp": 261,
+                "fn": 66,
+                "tn": 8027
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.5455,
+              "recall": 0.2487,
+              "f1": 0.3416,
+              "false_positive_rate": 0.0048,
+              "confusion_matrix": {
+                "tp": 48,
+                "fp": 40,
+                "fn": 145,
+                "tn": 8248
+              }
+            }
+          },
+          "night_movement": {
+            "n": 8458,
+            "positives": 170,
+            "base_rate": 0.0201,
+            "roc_auc": 0.8032,
+            "pr_auc": 0.0634,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.0679,
+              "recall": 0.1118,
+              "f1": 0.0844,
+              "false_positive_rate": 0.0315,
+              "confusion_matrix": {
+                "tp": 19,
+                "fp": 261,
+                "fn": 151,
+                "tn": 8027
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.0244,
+              "recall": 0.0059,
+              "f1": 0.0095,
+              "false_positive_rate": 0.0048,
+              "confusion_matrix": {
+                "tp": 1,
+                "fp": 40,
+                "fn": 169,
+                "tn": 8248
+              }
+            }
+          }
+        }
+      },
+      "cougars_coyotes_utah_idaho": {
+        "overall": {
+          "n": 5384,
+          "positives": 487,
+          "base_rate": 0.0905,
+          "roc_auc": 0.8392,
+          "pr_auc": 0.5482,
+          "unusual": {
+            "threshold": 95.0,
+            "precision": 0.7915,
+            "recall": 0.3429,
+            "f1": 0.4785,
+            "false_positive_rate": 0.009,
+            "confusion_matrix": {
+              "tp": 167,
+              "fp": 44,
+              "fn": 320,
+              "tn": 4853
+            }
+          },
+          "anomalous": {
+            "threshold": 99.0,
+            "precision": 1.0,
+            "recall": 0.1129,
+            "f1": 0.203,
+            "false_positive_rate": 0.0,
+            "confusion_matrix": {
+              "tp": 55,
+              "fp": 0,
+              "fn": 432,
+              "tn": 4897
+            }
+          }
+        },
+        "per_kind": {
+          "erratic": {
+            "n": 5007,
+            "positives": 110,
+            "base_rate": 0.022,
+            "roc_auc": 0.5583,
+            "pr_auc": 0.0236,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.0222,
+              "recall": 0.0091,
+              "f1": 0.0129,
+              "false_positive_rate": 0.009,
+              "confusion_matrix": {
+                "tp": 1,
+                "fp": 44,
+                "fn": 109,
+                "tn": 4853
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_positive_rate": 0.0,
+              "confusion_matrix": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 110,
+                "tn": 4897
+              }
+            }
+          },
+          "flight_moderate": {
+            "n": 5034,
+            "positives": 137,
+            "base_rate": 0.0272,
+            "roc_auc": 0.9199,
+            "pr_auc": 0.4389,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.5319,
+              "recall": 0.365,
+              "f1": 0.4329,
+              "false_positive_rate": 0.009,
+              "confusion_matrix": {
+                "tp": 50,
+                "fp": 44,
+                "fn": 87,
+                "tn": 4853
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 1.0,
+              "recall": 0.0438,
+              "f1": 0.0839,
+              "false_positive_rate": 0.0,
+              "confusion_matrix": {
+                "tp": 6,
+                "fp": 0,
+                "fn": 131,
+                "tn": 4897
+              }
+            }
+          },
+          "flight_strong": {
+            "n": 5027,
+            "positives": 130,
+            "base_rate": 0.0259,
+            "roc_auc": 0.9789,
+            "pr_auc": 0.814,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.6901,
+              "recall": 0.7538,
+              "f1": 0.7206,
+              "false_positive_rate": 0.009,
+              "confusion_matrix": {
+                "tp": 98,
+                "fp": 44,
+                "fn": 32,
+                "tn": 4853
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 1.0,
+              "recall": 0.3769,
+              "f1": 0.5475,
+              "false_positive_rate": 0.0,
+              "confusion_matrix": {
+                "tp": 49,
+                "fp": 0,
+                "fn": 81,
+                "tn": 4897
+              }
+            }
+          },
+          "night_movement": {
+            "n": 5007,
+            "positives": 110,
+            "base_rate": 0.022,
+            "roc_auc": 0.8545,
+            "pr_auc": 0.1948,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.2903,
+              "recall": 0.1636,
+              "f1": 0.2093,
+              "false_positive_rate": 0.009,
+              "confusion_matrix": {
+                "tp": 18,
+                "fp": 44,
+                "fn": 92,
+                "tn": 4853
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_positive_rate": 0.0,
+              "confusion_matrix": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 110,
+                "tn": 4897
+              }
+            }
+          }
+        }
+      },
+      "elephants_kenya_ste": {
+        "overall": {
+          "n": 9691,
+          "positives": 890,
+          "base_rate": 0.0918,
+          "roc_auc": 0.924,
+          "pr_auc": 0.6504,
+          "unusual": {
+            "threshold": 95.0,
+            "precision": 0.6929,
+            "recall": 0.4742,
+            "f1": 0.563,
+            "false_positive_rate": 0.0212,
+            "confusion_matrix": {
+              "tp": 422,
+              "fp": 187,
+              "fn": 468,
+              "tn": 8614
+            }
+          },
+          "anomalous": {
+            "threshold": 99.0,
+            "precision": 0.9091,
+            "recall": 0.1348,
+            "f1": 0.2348,
+            "false_positive_rate": 0.0014,
+            "confusion_matrix": {
+              "tp": 120,
+              "fp": 12,
+              "fn": 770,
+              "tn": 8789
+            }
+          }
+        },
+        "per_kind": {
+          "erratic": {
+            "n": 9011,
+            "positives": 210,
+            "base_rate": 0.0233,
+            "roc_auc": 0.9252,
+            "pr_auc": 0.4244,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.3828,
+              "recall": 0.5524,
+              "f1": 0.4522,
+              "false_positive_rate": 0.0212,
+              "confusion_matrix": {
+                "tp": 116,
+                "fp": 187,
+                "fn": 94,
+                "tn": 8614
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.6471,
+              "recall": 0.1048,
+              "f1": 0.1803,
+              "false_positive_rate": 0.0014,
+              "confusion_matrix": {
+                "tp": 22,
+                "fp": 12,
+                "fn": 188,
+                "tn": 8789
+              }
+            }
+          },
+          "flight_moderate": {
+            "n": 9041,
+            "positives": 240,
+            "base_rate": 0.0265,
+            "roc_auc": 0.9105,
+            "pr_auc": 0.2789,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.31,
+              "recall": 0.35,
+              "f1": 0.3288,
+              "false_positive_rate": 0.0212,
+              "confusion_matrix": {
+                "tp": 84,
+                "fp": 187,
+                "fn": 156,
+                "tn": 8614
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.52,
+              "recall": 0.0542,
+              "f1": 0.0981,
+              "false_positive_rate": 0.0014,
+              "confusion_matrix": {
+                "tp": 13,
+                "fp": 12,
+                "fn": 227,
+                "tn": 8789
+              }
+            }
+          },
+          "flight_strong": {
+            "n": 9021,
+            "positives": 220,
+            "base_rate": 0.0244,
+            "roc_auc": 0.9553,
+            "pr_auc": 0.6702,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.4532,
+              "recall": 0.7045,
+              "f1": 0.5516,
+              "false_positive_rate": 0.0212,
+              "confusion_matrix": {
+                "tp": 155,
+                "fp": 187,
+                "fn": 65,
+                "tn": 8614
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.871,
+              "recall": 0.3682,
+              "f1": 0.5176,
+              "false_positive_rate": 0.0014,
+              "confusion_matrix": {
+                "tp": 81,
+                "fp": 12,
+                "fn": 139,
+                "tn": 8789
+              }
+            }
+          },
+          "night_movement": {
+            "n": 9021,
+            "positives": 220,
+            "base_rate": 0.0244,
+            "roc_auc": 0.9065,
+            "pr_auc": 0.2056,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.2638,
+              "recall": 0.3045,
+              "f1": 0.2827,
+              "false_positive_rate": 0.0212,
+              "confusion_matrix": {
+                "tp": 67,
+                "fp": 187,
+                "fn": 153,
+                "tn": 8614
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.25,
+              "recall": 0.0182,
+              "f1": 0.0339,
+              "false_positive_rate": 0.0014,
+              "confusion_matrix": {
+                "tp": 4,
+                "fp": 12,
+                "fn": 216,
+                "tn": 8789
+              }
+            }
+          }
+        }
+      },
+      "elk_banff": {
+        "overall": {
+          "n": 33385,
+          "positives": 1904,
+          "base_rate": 0.057,
+          "roc_auc": 0.8666,
+          "pr_auc": 0.3437,
+          "unusual": {
+            "threshold": 95.0,
+            "precision": 0.4082,
+            "recall": 0.3902,
+            "f1": 0.399,
+            "false_positive_rate": 0.0342,
+            "confusion_matrix": {
+              "tp": 743,
+              "fp": 1077,
+              "fn": 1161,
+              "tn": 30404
+            }
+          },
+          "anomalous": {
+            "threshold": 99.0,
+            "precision": 0.5632,
+            "recall": 0.1124,
+            "f1": 0.1874,
+            "false_positive_rate": 0.0053,
+            "confusion_matrix": {
+              "tp": 214,
+              "fp": 166,
+              "fn": 1690,
+              "tn": 31315
+            }
+          }
+        },
+        "per_kind": {
+          "erratic": {
+            "n": 31898,
+            "positives": 417,
+            "base_rate": 0.0131,
+            "roc_auc": 0.815,
+            "pr_auc": 0.0697,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.0942,
+              "recall": 0.2686,
+              "f1": 0.1395,
+              "false_positive_rate": 0.0342,
+              "confusion_matrix": {
+                "tp": 112,
+                "fp": 1077,
+                "fn": 305,
+                "tn": 30404
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.0621,
+              "recall": 0.0264,
+              "f1": 0.037,
+              "false_positive_rate": 0.0053,
+              "confusion_matrix": {
+                "tp": 11,
+                "fp": 166,
+                "fn": 406,
+                "tn": 31315
+              }
+            }
+          },
+          "flight_moderate": {
+            "n": 32034,
+            "positives": 553,
+            "base_rate": 0.0173,
+            "roc_auc": 0.8797,
+            "pr_auc": 0.1223,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.1645,
+              "recall": 0.3834,
+              "f1": 0.2302,
+              "false_positive_rate": 0.0342,
+              "confusion_matrix": {
+                "tp": 212,
+                "fp": 1077,
+                "fn": 341,
+                "tn": 30404
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.1263,
+              "recall": 0.0434,
+              "f1": 0.0646,
+              "false_positive_rate": 0.0053,
+              "confusion_matrix": {
+                "tp": 24,
+                "fp": 166,
+                "fn": 529,
+                "tn": 31315
+              }
+            }
+          },
+          "flight_strong": {
+            "n": 31965,
+            "positives": 484,
+            "base_rate": 0.0151,
+            "roc_auc": 0.9452,
+            "pr_auc": 0.3501,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.2474,
+              "recall": 0.7314,
+              "f1": 0.3697,
+              "false_positive_rate": 0.0342,
+              "confusion_matrix": {
+                "tp": 354,
+                "fp": 1077,
+                "fn": 130,
+                "tn": 30404
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.5174,
+              "recall": 0.3678,
+              "f1": 0.43,
+              "false_positive_rate": 0.0053,
+              "confusion_matrix": {
+                "tp": 178,
+                "fp": 166,
+                "fn": 306,
+                "tn": 31315
+              }
+            }
+          },
+          "night_movement": {
+            "n": 31931,
+            "positives": 450,
+            "base_rate": 0.0141,
+            "roc_auc": 0.8138,
+            "pr_auc": 0.0481,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.0569,
+              "recall": 0.1444,
+              "f1": 0.0817,
+              "false_positive_rate": 0.0342,
+              "confusion_matrix": {
+                "tp": 65,
+                "fp": 1077,
+                "fn": 385,
+                "tn": 30404
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.006,
+              "recall": 0.0022,
+              "f1": 0.0032,
+              "false_positive_rate": 0.0053,
+              "confusion_matrix": {
+                "tp": 1,
+                "fp": 166,
+                "fn": 449,
+                "tn": 31315
+              }
+            }
+          }
+        }
+      },
+      "jackals_etosha": {
+        "overall": {
+          "n": 49244,
+          "positives": 4604,
+          "base_rate": 0.0935,
+          "roc_auc": 0.8543,
+          "pr_auc": 0.5335,
+          "unusual": {
+            "threshold": 95.0,
+            "precision": 0.6481,
+            "recall": 0.3868,
+            "f1": 0.4845,
+            "false_positive_rate": 0.0217,
+            "confusion_matrix": {
+              "tp": 1781,
+              "fp": 967,
+              "fn": 2823,
+              "tn": 43673
+            }
+          },
+          "anomalous": {
+            "threshold": 99.0,
+            "precision": 0.8949,
+            "recall": 0.1221,
+            "f1": 0.2148,
+            "false_positive_rate": 0.0015,
+            "confusion_matrix": {
+              "tp": 562,
+              "fp": 66,
+              "fn": 4042,
+              "tn": 44574
+            }
+          }
+        },
+        "per_kind": {
+          "erratic": {
+            "n": 45753,
+            "positives": 1113,
+            "base_rate": 0.0243,
+            "roc_auc": 0.8007,
+            "pr_auc": 0.1064,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.1685,
+              "recall": 0.1761,
+              "f1": 0.1722,
+              "false_positive_rate": 0.0217,
+              "confusion_matrix": {
+                "tp": 196,
+                "fp": 967,
+                "fn": 917,
+                "tn": 43673
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.2235,
+              "recall": 0.0171,
+              "f1": 0.0317,
+              "false_positive_rate": 0.0015,
+              "confusion_matrix": {
+                "tp": 19,
+                "fp": 66,
+                "fn": 1094,
+                "tn": 44574
+              }
+            }
+          },
+          "flight_moderate": {
+            "n": 45907,
+            "positives": 1267,
+            "base_rate": 0.0276,
+            "roc_auc": 0.8621,
+            "pr_auc": 0.2979,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.334,
+              "recall": 0.3828,
+              "f1": 0.3567,
+              "false_positive_rate": 0.0217,
+              "confusion_matrix": {
+                "tp": 485,
+                "fp": 967,
+                "fn": 782,
+                "tn": 43673
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.6207,
+              "recall": 0.0852,
+              "f1": 0.1499,
+              "false_positive_rate": 0.0015,
+              "confusion_matrix": {
+                "tp": 108,
+                "fp": 66,
+                "fn": 1159,
+                "tn": 44574
+              }
+            }
+          },
+          "flight_strong": {
+            "n": 45769,
+            "positives": 1129,
+            "base_rate": 0.0247,
+            "roc_auc": 0.933,
+            "pr_auc": 0.6489,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.4625,
+              "recall": 0.7369,
+              "f1": 0.5683,
+              "false_positive_rate": 0.0217,
+              "confusion_matrix": {
+                "tp": 832,
+                "fp": 967,
+                "fn": 297,
+                "tn": 43673
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.8568,
+              "recall": 0.3499,
+              "f1": 0.4969,
+              "false_positive_rate": 0.0015,
+              "confusion_matrix": {
+                "tp": 395,
+                "fp": 66,
+                "fn": 734,
+                "tn": 44574
+              }
+            }
+          },
+          "night_movement": {
+            "n": 45735,
+            "positives": 1095,
+            "base_rate": 0.0239,
+            "roc_auc": 0.8186,
+            "pr_auc": 0.1532,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.217,
+              "recall": 0.2447,
+              "f1": 0.23,
+              "false_positive_rate": 0.0217,
+              "confusion_matrix": {
+                "tp": 268,
+                "fp": 967,
+                "fn": 827,
+                "tn": 43673
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.3774,
+              "recall": 0.0365,
+              "f1": 0.0666,
+              "false_positive_rate": 0.0015,
+              "confusion_matrix": {
+                "tp": 40,
+                "fp": 66,
+                "fn": 1055,
+                "tn": 44574
+              }
+            }
+          }
+        }
+      },
+      "jaguars_pantanal": {
+        "overall": {
+          "n": 8314,
+          "positives": 676,
+          "base_rate": 0.0813,
+          "roc_auc": 0.8963,
+          "pr_auc": 0.5038,
+          "unusual": {
+            "threshold": 95.0,
+            "precision": 0.5619,
+            "recall": 0.4231,
+            "f1": 0.4827,
+            "false_positive_rate": 0.0292,
+            "confusion_matrix": {
+              "tp": 286,
+              "fp": 223,
+              "fn": 390,
+              "tn": 7415
+            }
+          },
+          "anomalous": {
+            "threshold": 99.0,
+            "precision": 0.7593,
+            "recall": 0.1213,
+            "f1": 0.2092,
+            "false_positive_rate": 0.0034,
+            "confusion_matrix": {
+              "tp": 82,
+              "fp": 26,
+              "fn": 594,
+              "tn": 7612
+            }
+          }
+        },
+        "per_kind": {
+          "erratic": {
+            "n": 7818,
+            "positives": 180,
+            "base_rate": 0.023,
+            "roc_auc": 0.8493,
+            "pr_auc": 0.1319,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.1679,
+              "recall": 0.25,
+              "f1": 0.2009,
+              "false_positive_rate": 0.0292,
+              "confusion_matrix": {
+                "tp": 45,
+                "fp": 223,
+                "fn": 135,
+                "tn": 7415
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.2353,
+              "recall": 0.0444,
+              "f1": 0.0748,
+              "false_positive_rate": 0.0034,
+              "confusion_matrix": {
+                "tp": 8,
+                "fp": 26,
+                "fn": 172,
+                "tn": 7612
+              }
+            }
+          },
+          "flight_moderate": {
+            "n": 7817,
+            "positives": 179,
+            "base_rate": 0.0229,
+            "roc_auc": 0.89,
+            "pr_auc": 0.1721,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.2092,
+              "recall": 0.3296,
+              "f1": 0.256,
+              "false_positive_rate": 0.0292,
+              "confusion_matrix": {
+                "tp": 59,
+                "fp": 223,
+                "fn": 120,
+                "tn": 7415
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.2778,
+              "recall": 0.0559,
+              "f1": 0.093,
+              "false_positive_rate": 0.0034,
+              "confusion_matrix": {
+                "tp": 10,
+                "fp": 26,
+                "fn": 169,
+                "tn": 7612
+              }
+            }
+          },
+          "flight_strong": {
+            "n": 7818,
+            "positives": 180,
+            "base_rate": 0.023,
+            "roc_auc": 0.9563,
+            "pr_auc": 0.4806,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.361,
+              "recall": 0.7,
+              "f1": 0.4764,
+              "false_positive_rate": 0.0292,
+              "confusion_matrix": {
+                "tp": 126,
+                "fp": 223,
+                "fn": 54,
+                "tn": 7415
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.6623,
+              "recall": 0.2833,
+              "f1": 0.3969,
+              "false_positive_rate": 0.0034,
+              "confusion_matrix": {
+                "tp": 51,
+                "fp": 26,
+                "fn": 129,
+                "tn": 7612
+              }
+            }
+          },
+          "night_movement": {
+            "n": 7775,
+            "positives": 137,
+            "base_rate": 0.0176,
+            "roc_auc": 0.8872,
+            "pr_auc": 0.1775,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.2007,
+              "recall": 0.4088,
+              "f1": 0.2692,
+              "false_positive_rate": 0.0292,
+              "confusion_matrix": {
+                "tp": 56,
+                "fp": 223,
+                "fn": 81,
+                "tn": 7415
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.3333,
+              "recall": 0.0949,
+              "f1": 0.1477,
+              "false_positive_rate": 0.0034,
+              "confusion_matrix": {
+                "tp": 13,
+                "fp": 26,
+                "fn": 124,
+                "tn": 7612
+              }
+            }
+          }
+        }
+      },
+      "tapirs_brazil": {
+        "overall": {
+          "n": 59775,
+          "positives": 4727,
+          "base_rate": 0.0791,
+          "roc_auc": 0.8194,
+          "pr_auc": 0.4153,
+          "unusual": {
+            "threshold": 95.0,
+            "precision": 0.5155,
+            "recall": 0.3133,
+            "f1": 0.3897,
+            "false_positive_rate": 0.0253,
+            "confusion_matrix": {
+              "tp": 1481,
+              "fp": 1392,
+              "fn": 3246,
+              "tn": 53656
+            }
+          },
+          "anomalous": {
+            "threshold": 99.0,
+            "precision": 0.841,
+            "recall": 0.1197,
+            "f1": 0.2096,
+            "false_positive_rate": 0.0019,
+            "confusion_matrix": {
+              "tp": 566,
+              "fp": 107,
+              "fn": 4161,
+              "tn": 54941
+            }
+          }
+        },
+        "per_kind": {
+          "erratic": {
+            "n": 56187,
+            "positives": 1139,
+            "base_rate": 0.0203,
+            "roc_auc": 0.7322,
+            "pr_auc": 0.0608,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.0979,
+              "recall": 0.1326,
+              "f1": 0.1126,
+              "false_positive_rate": 0.0253,
+              "confusion_matrix": {
+                "tp": 151,
+                "fp": 1392,
+                "fn": 988,
+                "tn": 53656
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.1641,
+              "recall": 0.0184,
+              "f1": 0.0331,
+              "false_positive_rate": 0.0019,
+              "confusion_matrix": {
+                "tp": 21,
+                "fp": 107,
+                "fn": 1118,
+                "tn": 54941
+              }
+            }
+          },
+          "flight_moderate": {
+            "n": 56420,
+            "positives": 1372,
+            "base_rate": 0.0243,
+            "roc_auc": 0.8337,
+            "pr_auc": 0.1455,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.1982,
+              "recall": 0.2507,
+              "f1": 0.2214,
+              "false_positive_rate": 0.0253,
+              "confusion_matrix": {
+                "tp": 344,
+                "fp": 1392,
+                "fn": 1028,
+                "tn": 53656
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.2914,
+              "recall": 0.0321,
+              "f1": 0.0578,
+              "false_positive_rate": 0.0019,
+              "confusion_matrix": {
+                "tp": 44,
+                "fp": 107,
+                "fn": 1328,
+                "tn": 54941
+              }
+            }
+          },
+          "flight_strong": {
+            "n": 56191,
+            "positives": 1143,
+            "base_rate": 0.0203,
+            "roc_auc": 0.9418,
+            "pr_auc": 0.6092,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.3687,
+              "recall": 0.7113,
+              "f1": 0.4857,
+              "false_positive_rate": 0.0253,
+              "confusion_matrix": {
+                "tp": 813,
+                "fp": 1392,
+                "fn": 330,
+                "tn": 53656
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.811,
+              "recall": 0.4016,
+              "f1": 0.5372,
+              "false_positive_rate": 0.0019,
+              "confusion_matrix": {
+                "tp": 459,
+                "fp": 107,
+                "fn": 684,
+                "tn": 54941
+              }
+            }
+          },
+          "night_movement": {
+            "n": 56121,
+            "positives": 1073,
+            "base_rate": 0.0191,
+            "roc_auc": 0.7633,
+            "pr_auc": 0.0765,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.1105,
+              "recall": 0.1612,
+              "f1": 0.1312,
+              "false_positive_rate": 0.0253,
+              "confusion_matrix": {
+                "tp": 173,
+                "fp": 1392,
+                "fn": 900,
+                "tn": 53656
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.2819,
+              "recall": 0.0391,
+              "f1": 0.0687,
+              "false_positive_rate": 0.0019,
+              "confusion_matrix": {
+                "tp": 42,
+                "fp": 107,
+                "fn": 1031,
+                "tn": 54941
+              }
+            }
+          }
+        }
+      },
+      "whitetail_deer_florida": {
+        "overall": {
+          "n": 2828,
+          "positives": 254,
+          "base_rate": 0.0898,
+          "roc_auc": 0.9243,
+          "pr_auc": 0.7977,
+          "unusual": {
+            "threshold": 95.0,
+            "precision": 0.9167,
+            "recall": 0.6063,
+            "f1": 0.7299,
+            "false_positive_rate": 0.0054,
+            "confusion_matrix": {
+              "tp": 154,
+              "fp": 14,
+              "fn": 100,
+              "tn": 2560
+            }
+          },
+          "anomalous": {
+            "threshold": 99.0,
+            "precision": 1.0,
+            "recall": 0.1535,
+            "f1": 0.2662,
+            "false_positive_rate": 0.0,
+            "confusion_matrix": {
+              "tp": 39,
+              "fp": 0,
+              "fn": 215,
+              "tn": 2574
+            }
+          }
+        },
+        "per_kind": {
+          "erratic": {
+            "n": 2624,
+            "positives": 50,
+            "base_rate": 0.0191,
+            "roc_auc": 0.8446,
+            "pr_auc": 0.2204,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.4167,
+              "recall": 0.2,
+              "f1": 0.2703,
+              "false_positive_rate": 0.0054,
+              "confusion_matrix": {
+                "tp": 10,
+                "fp": 14,
+                "fn": 40,
+                "tn": 2560
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_positive_rate": 0.0,
+              "confusion_matrix": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 50,
+                "tn": 2574
+              }
+            }
+          },
+          "flight_moderate": {
+            "n": 2658,
+            "positives": 84,
+            "base_rate": 0.0316,
+            "roc_auc": 0.9303,
+            "pr_auc": 0.7281,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.7941,
+              "recall": 0.6429,
+              "f1": 0.7105,
+              "false_positive_rate": 0.0054,
+              "confusion_matrix": {
+                "tp": 54,
+                "fp": 14,
+                "fn": 30,
+                "tn": 2560
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 1.0,
+              "recall": 0.0357,
+              "f1": 0.069,
+              "false_positive_rate": 0.0,
+              "confusion_matrix": {
+                "tp": 3,
+                "fp": 0,
+                "fn": 81,
+                "tn": 2574
+              }
+            }
+          },
+          "flight_strong": {
+            "n": 2654,
+            "positives": 80,
+            "base_rate": 0.0301,
+            "roc_auc": 0.9731,
+            "pr_auc": 0.9016,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.8313,
+              "recall": 0.8625,
+              "f1": 0.8466,
+              "false_positive_rate": 0.0054,
+              "confusion_matrix": {
+                "tp": 69,
+                "fp": 14,
+                "fn": 11,
+                "tn": 2560
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 1.0,
+              "recall": 0.4375,
+              "f1": 0.6087,
+              "false_positive_rate": 0.0,
+              "confusion_matrix": {
+                "tp": 35,
+                "fp": 0,
+                "fn": 45,
+                "tn": 2574
+              }
+            }
+          },
+          "night_movement": {
+            "n": 2614,
+            "positives": 40,
+            "base_rate": 0.0153,
+            "roc_auc": 0.9136,
+            "pr_auc": 0.5651,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.6,
+              "recall": 0.525,
+              "f1": 0.56,
+              "false_positive_rate": 0.0054,
+              "confusion_matrix": {
+                "tp": 21,
+                "fp": 14,
+                "fn": 19,
+                "tn": 2560
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 1.0,
+              "recall": 0.025,
+              "f1": 0.0488,
+              "false_positive_rate": 0.0,
+              "confusion_matrix": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 39,
+                "tn": 2574
+              }
+            }
+          }
+        }
+      },
+      "whitetail_deer_virginia": {
+        "overall": {
+          "n": 232120,
+          "positives": 21245,
+          "base_rate": 0.0915,
+          "roc_auc": 0.9032,
+          "pr_auc": 0.5379,
+          "unusual": {
+            "threshold": 95.0,
+            "precision": 0.638,
+            "recall": 0.4277,
+            "f1": 0.5121,
+            "false_positive_rate": 0.0244,
+            "confusion_matrix": {
+              "tp": 9086,
+              "fp": 5155,
+              "fn": 12159,
+              "tn": 205720
+            }
+          },
+          "anomalous": {
+            "threshold": 99.0,
+            "precision": 0.7563,
+            "recall": 0.1071,
+            "f1": 0.1876,
+            "false_positive_rate": 0.0035,
+            "confusion_matrix": {
+              "tp": 2275,
+              "fp": 733,
+              "fn": 18970,
+              "tn": 210142
+            }
+          }
+        },
+        "per_kind": {
+          "erratic": {
+            "n": 215934,
+            "positives": 5059,
+            "base_rate": 0.0234,
+            "roc_auc": 0.8965,
+            "pr_auc": 0.1908,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.2662,
+              "recall": 0.3696,
+              "f1": 0.3095,
+              "false_positive_rate": 0.0244,
+              "confusion_matrix": {
+                "tp": 1870,
+                "fp": 5155,
+                "fn": 3189,
+                "tn": 205720
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.1699,
+              "recall": 0.0297,
+              "f1": 0.0505,
+              "false_positive_rate": 0.0035,
+              "confusion_matrix": {
+                "tp": 150,
+                "fp": 733,
+                "fn": 4909,
+                "tn": 210142
+              }
+            }
+          },
+          "flight_moderate": {
+            "n": 216947,
+            "positives": 6072,
+            "base_rate": 0.028,
+            "roc_auc": 0.8934,
+            "pr_auc": 0.2433,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.3249,
+              "recall": 0.4086,
+              "f1": 0.362,
+              "false_positive_rate": 0.0244,
+              "confusion_matrix": {
+                "tp": 2481,
+                "fp": 5155,
+                "fn": 3591,
+                "tn": 205720
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.2618,
+              "recall": 0.0428,
+              "f1": 0.0736,
+              "false_positive_rate": 0.0035,
+              "confusion_matrix": {
+                "tp": 260,
+                "fp": 733,
+                "fn": 5812,
+                "tn": 210142
+              }
+            }
+          },
+          "flight_strong": {
+            "n": 215972,
+            "positives": 5097,
+            "base_rate": 0.0236,
+            "roc_auc": 0.9717,
+            "pr_auc": 0.5216,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.4225,
+              "recall": 0.7398,
+              "f1": 0.5378,
+              "false_positive_rate": 0.0244,
+              "confusion_matrix": {
+                "tp": 3771,
+                "fp": 5155,
+                "fn": 1326,
+                "tn": 205720
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.7146,
+              "recall": 0.36,
+              "f1": 0.4788,
+              "false_positive_rate": 0.0035,
+              "confusion_matrix": {
+                "tp": 1835,
+                "fp": 733,
+                "fn": 3262,
+                "tn": 210142
+              }
+            }
+          },
+          "night_movement": {
+            "n": 215892,
+            "positives": 5017,
+            "base_rate": 0.0232,
+            "roc_auc": 0.8519,
+            "pr_auc": 0.1132,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.1575,
+              "recall": 0.1921,
+              "f1": 0.1731,
+              "false_positive_rate": 0.0244,
+              "confusion_matrix": {
+                "tp": 964,
+                "fp": 5155,
+                "fn": 4053,
+                "tn": 205720
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.0393,
+              "recall": 0.006,
+              "f1": 0.0104,
+              "false_positive_rate": 0.0035,
+              "confusion_matrix": {
+                "tp": 30,
+                "fp": 733,
+                "fn": 4987,
+                "tn": 210142
+              }
+            }
+          }
+        }
+      },
+      "wild_pigs_florida": {
+        "overall": {
+          "n": 18500,
+          "positives": 1708,
+          "base_rate": 0.0923,
+          "roc_auc": 0.9044,
+          "pr_auc": 0.6605,
+          "unusual": {
+            "threshold": 95.0,
+            "precision": 0.7167,
+            "recall": 0.4947,
+            "f1": 0.5854,
+            "false_positive_rate": 0.0199,
+            "confusion_matrix": {
+              "tp": 845,
+              "fp": 334,
+              "fn": 863,
+              "tn": 16458
+            }
+          },
+          "anomalous": {
+            "threshold": 99.0,
+            "precision": 0.9365,
+            "recall": 0.1382,
+            "f1": 0.2408,
+            "false_positive_rate": 0.001,
+            "confusion_matrix": {
+              "tp": 236,
+              "fp": 16,
+              "fn": 1472,
+              "tn": 16776
+            }
+          }
+        },
+        "per_kind": {
+          "erratic": {
+            "n": 17202,
+            "positives": 410,
+            "base_rate": 0.0238,
+            "roc_auc": 0.8232,
+            "pr_auc": 0.1539,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.2339,
+              "recall": 0.2488,
+              "f1": 0.2411,
+              "false_positive_rate": 0.0199,
+              "confusion_matrix": {
+                "tp": 102,
+                "fp": 334,
+                "fn": 308,
+                "tn": 16458
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.1579,
+              "recall": 0.0073,
+              "f1": 0.014,
+              "false_positive_rate": 0.001,
+              "confusion_matrix": {
+                "tp": 3,
+                "fp": 16,
+                "fn": 407,
+                "tn": 16776
+              }
+            }
+          },
+          "flight_moderate": {
+            "n": 17284,
+            "positives": 492,
+            "base_rate": 0.0285,
+            "roc_auc": 0.9258,
+            "pr_auc": 0.4786,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.4433,
+              "recall": 0.5407,
+              "f1": 0.4872,
+              "false_positive_rate": 0.0199,
+              "confusion_matrix": {
+                "tp": 266,
+                "fp": 334,
+                "fn": 226,
+                "tn": 16458
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.7612,
+              "recall": 0.1037,
+              "f1": 0.1825,
+              "false_positive_rate": 0.001,
+              "confusion_matrix": {
+                "tp": 51,
+                "fp": 16,
+                "fn": 441,
+                "tn": 16776
+              }
+            }
+          },
+          "flight_strong": {
+            "n": 17198,
+            "positives": 406,
+            "base_rate": 0.0236,
+            "roc_auc": 0.9639,
+            "pr_auc": 0.7569,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.4916,
+              "recall": 0.7956,
+              "f1": 0.6077,
+              "false_positive_rate": 0.0199,
+              "confusion_matrix": {
+                "tp": 323,
+                "fp": 334,
+                "fn": 83,
+                "tn": 16458
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.9179,
+              "recall": 0.4409,
+              "f1": 0.5957,
+              "false_positive_rate": 0.001,
+              "confusion_matrix": {
+                "tp": 179,
+                "fp": 16,
+                "fn": 227,
+                "tn": 16776
+              }
+            }
+          },
+          "night_movement": {
+            "n": 17192,
+            "positives": 400,
+            "base_rate": 0.0233,
+            "roc_auc": 0.9011,
+            "pr_auc": 0.2442,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.3156,
+              "recall": 0.385,
+              "f1": 0.3468,
+              "false_positive_rate": 0.0199,
+              "confusion_matrix": {
+                "tp": 154,
+                "fp": 334,
+                "fn": 246,
+                "tn": 16458
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.1579,
+              "recall": 0.0075,
+              "f1": 0.0143,
+              "false_positive_rate": 0.001,
+              "confusion_matrix": {
+                "tp": 3,
+                "fp": 16,
+                "fn": 397,
+                "tn": 16776
+              }
+            }
+          }
+        }
+      },
+      "wild_pigs_oklahoma": {
+        "overall": {
+          "n": 5841,
+          "positives": 613,
+          "base_rate": 0.1049,
+          "roc_auc": 0.8724,
+          "pr_auc": 0.5777,
+          "unusual": {
+            "threshold": 95.0,
+            "precision": 0.6639,
+            "recall": 0.3964,
+            "f1": 0.4964,
+            "false_positive_rate": 0.0235,
+            "confusion_matrix": {
+              "tp": 243,
+              "fp": 123,
+              "fn": 370,
+              "tn": 5105
+            }
+          },
+          "anomalous": {
+            "threshold": 99.0,
+            "precision": 0.962,
+            "recall": 0.124,
+            "f1": 0.2197,
+            "false_positive_rate": 0.0006,
+            "confusion_matrix": {
+              "tp": 76,
+              "fp": 3,
+              "fn": 537,
+              "tn": 5225
+            }
+          }
+        },
+        "per_kind": {
+          "erratic": {
+            "n": 5378,
+            "positives": 150,
+            "base_rate": 0.0279,
+            "roc_auc": 0.8517,
+            "pr_auc": 0.2144,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.236,
+              "recall": 0.2533,
+              "f1": 0.2444,
+              "false_positive_rate": 0.0235,
+              "confusion_matrix": {
+                "tp": 38,
+                "fp": 123,
+                "fn": 112,
+                "tn": 5105
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.7,
+              "recall": 0.0467,
+              "f1": 0.0875,
+              "false_positive_rate": 0.0006,
+              "confusion_matrix": {
+                "tp": 7,
+                "fp": 3,
+                "fn": 143,
+                "tn": 5225
+              }
+            }
+          },
+          "flight_moderate": {
+            "n": 5391,
+            "positives": 163,
+            "base_rate": 0.0302,
+            "roc_auc": 0.8917,
+            "pr_auc": 0.3462,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.3627,
+              "recall": 0.4294,
+              "f1": 0.3933,
+              "false_positive_rate": 0.0235,
+              "confusion_matrix": {
+                "tp": 70,
+                "fp": 123,
+                "fn": 93,
+                "tn": 5105
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.7,
+              "recall": 0.0429,
+              "f1": 0.0809,
+              "false_positive_rate": 0.0006,
+              "confusion_matrix": {
+                "tp": 7,
+                "fp": 3,
+                "fn": 156,
+                "tn": 5225
+              }
+            }
+          },
+          "flight_strong": {
+            "n": 5398,
+            "positives": 170,
+            "base_rate": 0.0315,
+            "roc_auc": 0.9568,
+            "pr_auc": 0.6628,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.4744,
+              "recall": 0.6529,
+              "f1": 0.5495,
+              "false_positive_rate": 0.0235,
+              "confusion_matrix": {
+                "tp": 111,
+                "fp": 123,
+                "fn": 59,
+                "tn": 5105
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.9531,
+              "recall": 0.3588,
+              "f1": 0.5214,
+              "false_positive_rate": 0.0006,
+              "confusion_matrix": {
+                "tp": 61,
+                "fp": 3,
+                "fn": 109,
+                "tn": 5225
+              }
+            }
+          },
+          "night_movement": {
+            "n": 5358,
+            "positives": 130,
+            "base_rate": 0.0243,
+            "roc_auc": 0.7615,
+            "pr_auc": 0.106,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.1633,
+              "recall": 0.1846,
+              "f1": 0.1733,
+              "false_positive_rate": 0.0235,
+              "confusion_matrix": {
+                "tp": 24,
+                "fp": 123,
+                "fn": 106,
+                "tn": 5105
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.25,
+              "recall": 0.0077,
+              "f1": 0.0149,
+              "false_positive_rate": 0.0006,
+              "confusion_matrix": {
+                "tp": 1,
+                "fp": 3,
+                "fn": 129,
+                "tn": 5225
+              }
+            }
+          }
+        }
+      },
+      "wild_pigs_south_carolina": {
+        "overall": {
+          "n": 4047,
+          "positives": 243,
+          "base_rate": 0.06,
+          "roc_auc": 0.898,
+          "pr_auc": 0.5735,
+          "unusual": {
+            "threshold": 95.0,
+            "precision": 0.5752,
+            "recall": 0.535,
+            "f1": 0.5544,
+            "false_positive_rate": 0.0252,
+            "confusion_matrix": {
+              "tp": 130,
+              "fp": 96,
+              "fn": 113,
+              "tn": 3708
+            }
+          },
+          "anomalous": {
+            "threshold": 99.0,
+            "precision": 0.875,
+            "recall": 0.1728,
+            "f1": 0.2887,
+            "false_positive_rate": 0.0016,
+            "confusion_matrix": {
+              "tp": 42,
+              "fp": 6,
+              "fn": 201,
+              "tn": 3798
+            }
+          }
+        },
+        "per_kind": {
+          "erratic": {
+            "n": 3863,
+            "positives": 59,
+            "base_rate": 0.0153,
+            "roc_auc": 0.8872,
+            "pr_auc": 0.1919,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.2131,
+              "recall": 0.4407,
+              "f1": 0.2873,
+              "false_positive_rate": 0.0252,
+              "confusion_matrix": {
+                "tp": 26,
+                "fp": 96,
+                "fn": 33,
+                "tn": 3708
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.25,
+              "recall": 0.0339,
+              "f1": 0.0597,
+              "false_positive_rate": 0.0016,
+              "confusion_matrix": {
+                "tp": 2,
+                "fp": 6,
+                "fn": 57,
+                "tn": 3798
+              }
+            }
+          },
+          "flight_moderate": {
+            "n": 3868,
+            "positives": 64,
+            "base_rate": 0.0165,
+            "roc_auc": 0.9276,
+            "pr_auc": 0.2639,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.2782,
+              "recall": 0.5781,
+              "f1": 0.3756,
+              "false_positive_rate": 0.0252,
+              "confusion_matrix": {
+                "tp": 37,
+                "fp": 96,
+                "fn": 27,
+                "tn": 3708
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.1429,
+              "recall": 0.0156,
+              "f1": 0.0282,
+              "false_positive_rate": 0.0016,
+              "confusion_matrix": {
+                "tp": 1,
+                "fp": 6,
+                "fn": 63,
+                "tn": 3798
+              }
+            }
+          },
+          "flight_strong": {
+            "n": 3874,
+            "positives": 70,
+            "base_rate": 0.0181,
+            "roc_auc": 0.985,
+            "pr_auc": 0.762,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.3766,
+              "recall": 0.8286,
+              "f1": 0.5179,
+              "false_positive_rate": 0.0252,
+              "confusion_matrix": {
+                "tp": 58,
+                "fp": 96,
+                "fn": 12,
+                "tn": 3708
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.8667,
+              "recall": 0.5571,
+              "f1": 0.6783,
+              "false_positive_rate": 0.0016,
+              "confusion_matrix": {
+                "tp": 39,
+                "fp": 6,
+                "fn": 31,
+                "tn": 3798
+              }
+            }
+          },
+          "night_movement": {
+            "n": 3854,
+            "positives": 50,
+            "base_rate": 0.013,
+            "roc_auc": 0.7511,
+            "pr_auc": 0.0493,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.0857,
+              "recall": 0.18,
+              "f1": 0.1161,
+              "false_positive_rate": 0.0252,
+              "confusion_matrix": {
+                "tp": 9,
+                "fp": 96,
+                "fn": 41,
+                "tn": 3708
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_positive_rate": 0.0016,
+              "confusion_matrix": {
+                "tp": 0,
+                "fp": 6,
+                "fn": 50,
+                "tn": 3798
+              }
+            }
+          }
+        }
+      },
+      "wildebeest_kenya": {
+        "overall": {
+          "n": 77210,
+          "positives": 193,
+          "base_rate": 0.0025,
+          "roc_auc": 0.9465,
+          "pr_auc": 0.0505,
+          "unusual": {
+            "threshold": 95.0,
+            "precision": 0.0365,
+            "recall": 0.7306,
+            "f1": 0.0695,
+            "false_positive_rate": 0.0484,
+            "confusion_matrix": {
+              "tp": 141,
+              "fp": 3724,
+              "fn": 52,
+              "tn": 73293
+            }
+          },
+          "anomalous": {
+            "threshold": 99.0,
+            "precision": 0.0788,
+            "recall": 0.3161,
+            "f1": 0.1262,
+            "false_positive_rate": 0.0093,
+            "confusion_matrix": {
+              "tp": 61,
+              "fp": 713,
+              "fn": 132,
+              "tn": 76304
+            }
+          }
+        },
+        "per_kind": {
+          "erratic": {
+            "n": 77076,
+            "positives": 59,
+            "base_rate": 0.0008,
+            "roc_auc": 0.9243,
+            "pr_auc": 0.0123,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.0109,
+              "recall": 0.6949,
+              "f1": 0.0214,
+              "false_positive_rate": 0.0484,
+              "confusion_matrix": {
+                "tp": 41,
+                "fp": 3724,
+                "fn": 18,
+                "tn": 73293
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.0193,
+              "recall": 0.2373,
+              "f1": 0.0356,
+              "false_positive_rate": 0.0093,
+              "confusion_matrix": {
+                "tp": 14,
+                "fp": 713,
+                "fn": 45,
+                "tn": 76304
+              }
+            }
+          },
+          "flight_moderate": {
+            "n": 77089,
+            "positives": 72,
+            "base_rate": 0.0009,
+            "roc_auc": 0.9491,
+            "pr_auc": 0.0153,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.013,
+              "recall": 0.6806,
+              "f1": 0.0255,
+              "false_positive_rate": 0.0484,
+              "confusion_matrix": {
+                "tp": 49,
+                "fp": 3724,
+                "fn": 23,
+                "tn": 73293
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.0233,
+              "recall": 0.2361,
+              "f1": 0.0424,
+              "false_positive_rate": 0.0093,
+              "confusion_matrix": {
+                "tp": 17,
+                "fp": 713,
+                "fn": 55,
+                "tn": 76304
+              }
+            }
+          },
+          "flight_strong": {
+            "n": 77079,
+            "positives": 62,
+            "base_rate": 0.0008,
+            "roc_auc": 0.9647,
+            "pr_auc": 0.0312,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.0135,
+              "recall": 0.8226,
+              "f1": 0.0266,
+              "false_positive_rate": 0.0484,
+              "confusion_matrix": {
+                "tp": 51,
+                "fp": 3724,
+                "fn": 11,
+                "tn": 73293
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.0404,
+              "recall": 0.4839,
+              "f1": 0.0745,
+              "false_positive_rate": 0.0093,
+              "confusion_matrix": {
+                "tp": 30,
+                "fp": 713,
+                "fn": 32,
+                "tn": 76304
+              }
+            }
+          }
+        }
+      },
+      "wolves_alberta_bc": {
+        "overall": {
+          "n": 19255,
+          "positives": 1099,
+          "base_rate": 0.0571,
+          "roc_auc": 0.7621,
+          "pr_auc": 0.2451,
+          "unusual": {
+            "threshold": 95.0,
+            "precision": 0.2746,
+            "recall": 0.2739,
+            "f1": 0.2743,
+            "false_positive_rate": 0.0438,
+            "confusion_matrix": {
+              "tp": 301,
+              "fp": 795,
+              "fn": 798,
+              "tn": 17361
+            }
+          },
+          "anomalous": {
+            "threshold": 99.0,
+            "precision": 0.5328,
+            "recall": 0.111,
+            "f1": 0.1837,
+            "false_positive_rate": 0.0059,
+            "confusion_matrix": {
+              "tp": 122,
+              "fp": 107,
+              "fn": 977,
+              "tn": 18049
+            }
+          }
+        },
+        "per_kind": {
+          "erratic": {
+            "n": 18395,
+            "positives": 239,
+            "base_rate": 0.013,
+            "roc_auc": 0.7319,
+            "pr_auc": 0.0559,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.0723,
+              "recall": 0.2594,
+              "f1": 0.1131,
+              "false_positive_rate": 0.0438,
+              "confusion_matrix": {
+                "tp": 62,
+                "fp": 795,
+                "fn": 177,
+                "tn": 17361
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.1157,
+              "recall": 0.0586,
+              "f1": 0.0778,
+              "false_positive_rate": 0.0059,
+              "confusion_matrix": {
+                "tp": 14,
+                "fp": 107,
+                "fn": 225,
+                "tn": 18049
+              }
+            }
+          },
+          "flight_moderate": {
+            "n": 18479,
+            "positives": 323,
+            "base_rate": 0.0175,
+            "roc_auc": 0.7788,
+            "pr_auc": 0.0727,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.082,
+              "recall": 0.2198,
+              "f1": 0.1194,
+              "false_positive_rate": 0.0438,
+              "confusion_matrix": {
+                "tp": 71,
+                "fp": 795,
+                "fn": 252,
+                "tn": 17361
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.1832,
+              "recall": 0.0743,
+              "f1": 0.1057,
+              "false_positive_rate": 0.0059,
+              "confusion_matrix": {
+                "tp": 24,
+                "fp": 107,
+                "fn": 299,
+                "tn": 18049
+              }
+            }
+          },
+          "flight_strong": {
+            "n": 18454,
+            "positives": 298,
+            "base_rate": 0.0161,
+            "roc_auc": 0.8802,
+            "pr_auc": 0.2811,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.1578,
+              "recall": 0.5,
+              "f1": 0.2399,
+              "false_positive_rate": 0.0438,
+              "confusion_matrix": {
+                "tp": 149,
+                "fp": 795,
+                "fn": 149,
+                "tn": 17361
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.4247,
+              "recall": 0.2651,
+              "f1": 0.3264,
+              "false_positive_rate": 0.0059,
+              "confusion_matrix": {
+                "tp": 79,
+                "fp": 107,
+                "fn": 219,
+                "tn": 18049
+              }
+            }
+          },
+          "night_movement": {
+            "n": 18395,
+            "positives": 239,
+            "base_rate": 0.013,
+            "roc_auc": 0.6224,
+            "pr_auc": 0.02,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.0233,
+              "recall": 0.0795,
+              "f1": 0.0361,
+              "false_positive_rate": 0.0438,
+              "confusion_matrix": {
+                "tp": 19,
+                "fp": 795,
+                "fn": 220,
+                "tn": 17361
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.0446,
+              "recall": 0.0209,
+              "f1": 0.0285,
+              "false_positive_rate": 0.0059,
+              "confusion_matrix": {
+                "tp": 5,
+                "fp": 107,
+                "fn": 234,
+                "tn": 18049
+              }
+            }
+          }
+        }
+      },
+      "wolves_yellowstone": {
+        "overall": {
+          "n": 4657,
+          "positives": 444,
+          "base_rate": 0.0953,
+          "roc_auc": 0.8089,
+          "pr_auc": 0.3358,
+          "unusual": {
+            "threshold": 95.0,
+            "precision": 0.398,
+            "recall": 0.2635,
+            "f1": 0.3171,
+            "false_positive_rate": 0.042,
+            "confusion_matrix": {
+              "tp": 117,
+              "fp": 177,
+              "fn": 327,
+              "tn": 4036
+            }
+          },
+          "anomalous": {
+            "threshold": 99.0,
+            "precision": 0.5781,
+            "recall": 0.0833,
+            "f1": 0.1457,
+            "false_positive_rate": 0.0064,
+            "confusion_matrix": {
+              "tp": 37,
+              "fp": 27,
+              "fn": 407,
+              "tn": 4186
+            }
+          }
+        },
+        "per_kind": {
+          "erratic": {
+            "n": 4303,
+            "positives": 90,
+            "base_rate": 0.0209,
+            "roc_auc": 0.8297,
+            "pr_auc": 0.1347,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.1324,
+              "recall": 0.3,
+              "f1": 0.1837,
+              "false_positive_rate": 0.042,
+              "confusion_matrix": {
+                "tp": 27,
+                "fp": 177,
+                "fn": 63,
+                "tn": 4036
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.2059,
+              "recall": 0.0778,
+              "f1": 0.1129,
+              "false_positive_rate": 0.0064,
+              "confusion_matrix": {
+                "tp": 7,
+                "fp": 27,
+                "fn": 83,
+                "tn": 4186
+              }
+            }
+          },
+          "flight_moderate": {
+            "n": 4357,
+            "positives": 144,
+            "base_rate": 0.0331,
+            "roc_auc": 0.7631,
+            "pr_auc": 0.0751,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.0733,
+              "recall": 0.0972,
+              "f1": 0.0836,
+              "false_positive_rate": 0.042,
+              "confusion_matrix": {
+                "tp": 14,
+                "fp": 177,
+                "fn": 130,
+                "tn": 4036
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_positive_rate": 0.0064,
+              "confusion_matrix": {
+                "tp": 0,
+                "fp": 27,
+                "fn": 144,
+                "tn": 4186
+              }
+            }
+          },
+          "flight_strong": {
+            "n": 4333,
+            "positives": 120,
+            "base_rate": 0.0277,
+            "roc_auc": 0.9079,
+            "pr_auc": 0.3649,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.2716,
+              "recall": 0.55,
+              "f1": 0.3636,
+              "false_positive_rate": 0.042,
+              "confusion_matrix": {
+                "tp": 66,
+                "fp": 177,
+                "fn": 54,
+                "tn": 4036
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.5263,
+              "recall": 0.25,
+              "f1": 0.339,
+              "false_positive_rate": 0.0064,
+              "confusion_matrix": {
+                "tp": 30,
+                "fp": 27,
+                "fn": 90,
+                "tn": 4186
+              }
+            }
+          },
+          "night_movement": {
+            "n": 4303,
+            "positives": 90,
+            "base_rate": 0.0209,
+            "roc_auc": 0.7292,
+            "pr_auc": 0.0435,
+            "unusual": {
+              "threshold": 95.0,
+              "precision": 0.0535,
+              "recall": 0.1111,
+              "f1": 0.0722,
+              "false_positive_rate": 0.042,
+              "confusion_matrix": {
+                "tp": 10,
+                "fp": 177,
+                "fn": 80,
+                "tn": 4036
+              }
+            },
+            "anomalous": {
+              "threshold": 99.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_positive_rate": 0.0064,
+              "confusion_matrix": {
+                "tp": 0,
+                "fp": 27,
+                "fn": 90,
+                "tn": 4186
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "C_firms_weak_validation": {
+    "what": "Correlational check against REAL satellite fire detections (NASA FIRMS MODIS C6.1, confidence >= 30), Kruger elephants only. Not labels: elephants may ignore or approach fires; many Kruger fires are prescribed burns; MODIS sees ~4 overpasses/day at 1 km.",
+    "fire_detections_used": 2788,
+    "bbox": [
+      -25.626,
+      -23.729,
+      30.813,
+      32.254
+    ],
+    "saved_model_on_test_animals": {
+      "lookback_24h": {
+        "by_distance": [
+          {
+            "distance_km": "0-2",
+            "windows": 60,
+            "unusual_or_above_rate": 0.05,
+            "unusual_rate_ci95": [
+              0.0171,
+              0.137
+            ],
+            "anomalous_rate": 0.0,
+            "anomalous_rate_ci95": [
+              -0.0,
+              0.0602
+            ]
+          },
+          {
+            "distance_km": "2-5",
+            "windows": 197,
+            "unusual_or_above_rate": 0.0102,
+            "unusual_rate_ci95": [
+              0.0028,
+              0.0363
+            ],
+            "anomalous_rate": 0.0,
+            "anomalous_rate_ci95": [
+              0.0,
+              0.0191
+            ]
+          },
+          {
+            "distance_km": "5-10",
+            "windows": 508,
+            "unusual_or_above_rate": 0.0157,
+            "unusual_rate_ci95": [
+              0.008,
+              0.0308
+            ],
+            "anomalous_rate": 0.002,
+            "anomalous_rate_ci95": [
+              0.0003,
+              0.0111
+            ]
+          },
+          {
+            "distance_km": "10-20",
+            "windows": 1781,
+            "unusual_or_above_rate": 0.0354,
+            "unusual_rate_ci95": [
+              0.0277,
+              0.045
+            ],
+            "anomalous_rate": 0.0039,
+            "anomalous_rate_ci95": [
+              0.0019,
+              0.0081
+            ]
+          },
+          {
+            "distance_km": "20-none within 20 / no fire",
+            "windows": 89880,
+            "unusual_or_above_rate": 0.0506,
+            "unusual_rate_ci95": [
+              0.0492,
+              0.052
+            ],
+            "anomalous_rate": 0.0102,
+            "anomalous_rate_ci95": [
+              0.0096,
+              0.0109
+            ]
+          }
+        ],
+        "near_definition": "fire within 5 km",
+        "far_definition": "no fire within 20 km",
+        "mann_whitney_near_gt_far": {
+          "U": 11919536.0,
+          "p_value": 0.18722907884149192,
+          "n_near": 257,
+          "n_far": 89880,
+          "median_score_near": 55.10138,
+          "median_score_far": 50.05788
+        },
+        "month_matched_unusual_rate_difference": {
+          "near_minus_far": -0.0254,
+          "months_used": 3,
+          "note": "same-month comparison removes seasonal confounding"
+        }
+      },
+      "lookback_48h": {
+        "by_distance": [
+          {
+            "distance_km": "0-2",
+            "windows": 136,
+            "unusual_or_above_rate": 0.0588,
+            "unusual_rate_ci95": [
+              0.0301,
+              0.1118
+            ],
+            "anomalous_rate": 0.0,
+            "anomalous_rate_ci95": [
+              0.0,
+              0.0275
+            ]
+          },
+          {
+            "distance_km": "2-5",
+            "windows": 374,
+            "unusual_or_above_rate": 0.0241,
+            "unusual_rate_ci95": [
+              0.0127,
+              0.0451
+            ],
+            "anomalous_rate": 0.0053,
+            "anomalous_rate_ci95": [
+              0.0015,
+              0.0193
+            ]
+          },
+          {
+            "distance_km": "5-10",
+            "windows": 681,
+            "unusual_or_above_rate": 0.025,
+            "unusual_rate_ci95": [
+              0.0156,
+              0.0396
+            ],
+            "anomalous_rate": 0.0015,
+            "anomalous_rate_ci95": [
+              0.0003,
+              0.0083
+            ]
+          },
+          {
+            "distance_km": "10-20",
+            "windows": 3002,
+            "unusual_or_above_rate": 0.0396,
+            "unusual_rate_ci95": [
+              0.0332,
+              0.0472
+            ],
+            "anomalous_rate": 0.0043,
+            "anomalous_rate_ci95": [
+              0.0025,
+              0.0074
+            ]
+          },
+          {
+            "distance_km": "20-none within 20 / no fire",
+            "windows": 88233,
+            "unusual_or_above_rate": 0.0506,
+            "unusual_rate_ci95": [
+              0.0492,
+              0.0521
+            ],
+            "anomalous_rate": 0.0103,
+            "anomalous_rate_ci95": [
+              0.0097,
+              0.011
+            ]
+          }
+        ],
+        "near_definition": "fire within 5 km",
+        "far_definition": "no fire within 20 km",
+        "mann_whitney_near_gt_far": {
+          "U": 23386853.0,
+          "p_value": 0.06198017440444054,
+          "n_near": 510,
+          "n_far": 88233,
+          "median_score_near": 54.77842,
+          "median_score_far": 50.09846
+        },
+        "month_matched_unusual_rate_difference": {
+          "near_minus_far": -0.0216,
+          "months_used": 4,
+          "note": "same-month comparison removes seasonal confounding"
+        }
+      }
+    },
+    "out_of_fold_all_animals": {
+      "note": "7 folds of 2 elephants; each fold's forest also saw every other population's training animals; thresholds = pooled out-of-fold p95/p99",
+      "lookback_24h": {
+        "by_distance": [
+          {
+            "distance_km": "0-2",
+            "windows": 66,
+            "unusual_or_above_rate": 0.0909,
+            "unusual_rate_ci95": [
+              0.0423,
+              0.1845
+            ],
+            "anomalous_rate": 0.0152,
+            "anomalous_rate_ci95": [
+              0.0027,
+              0.081
+            ]
+          },
+          {
+            "distance_km": "2-5",
+            "windows": 561,
+            "unusual_or_above_rate": 0.0463,
+            "unusual_rate_ci95": [
+              0.0318,
+              0.067
+            ],
+            "anomalous_rate": 0.0071,
+            "anomalous_rate_ci95": [
+              0.0028,
+              0.0182
+            ]
+          },
+          {
+            "distance_km": "5-10",
+            "windows": 2068,
+            "unusual_or_above_rate": 0.0368,
+            "unusual_rate_ci95": [
+              0.0295,
+              0.0458
+            ],
+            "anomalous_rate": 0.0097,
+            "anomalous_rate_ci95": [
+              0.0063,
+              0.0149
+            ]
+          },
+          {
+            "distance_km": "10-20",
+            "windows": 5721,
+            "unusual_or_above_rate": 0.0489,
+            "unusual_rate_ci95": [
+              0.0436,
+              0.0548
+            ],
+            "anomalous_rate": 0.011,
+            "anomalous_rate_ci95": [
+              0.0086,
+              0.0141
+            ]
+          },
+          {
+            "distance_km": "20-none within 20 / no fire",
+            "windows": 277350,
+            "unusual_or_above_rate": 0.0501,
+            "unusual_rate_ci95": [
+              0.0493,
+              0.0509
+            ],
+            "anomalous_rate": 0.01,
+            "anomalous_rate_ci95": [
+              0.0096,
+              0.0104
+            ]
+          }
+        ],
+        "near_definition": "fire within 5 km",
+        "far_definition": "no fire within 20 km",
+        "mann_whitney_near_gt_far": {
+          "U": 85548832.0,
+          "p_value": 0.7573270912437807,
+          "n_near": 627,
+          "n_far": 277350,
+          "median_score_near": 0.49139,
+          "median_score_far": 0.49132
+        },
+        "month_matched_unusual_rate_difference": {
+          "near_minus_far": 0.0054,
+          "months_used": 4,
+          "note": "same-month comparison removes seasonal confounding"
+        }
+      },
+      "lookback_48h": {
+        "by_distance": [
+          {
+            "distance_km": "0-2",
+            "windows": 160,
+            "unusual_or_above_rate": 0.0688,
+            "unusual_rate_ci95": [
+              0.0388,
+              0.1189
+            ],
+            "anomalous_rate": 0.0063,
+            "anomalous_rate_ci95": [
+              0.0011,
+              0.0345
+            ]
+          },
+          {
+            "distance_km": "2-5",
+            "windows": 1112,
+            "unusual_or_above_rate": 0.0423,
+            "unusual_rate_ci95": [
+              0.0319,
+              0.0558
+            ],
+            "anomalous_rate": 0.0117,
+            "anomalous_rate_ci95": [
+              0.0068,
+              0.0199
+            ]
+          },
+          {
+            "distance_km": "5-10",
+            "windows": 3078,
+            "unusual_or_above_rate": 0.0455,
+            "unusual_rate_ci95": [
+              0.0387,
+              0.0534
+            ],
+            "anomalous_rate": 0.0101,
+            "anomalous_rate_ci95": [
+              0.0071,
+              0.0143
+            ]
+          },
+          {
+            "distance_km": "10-20",
+            "windows": 9055,
+            "unusual_or_above_rate": 0.0489,
+            "unusual_rate_ci95": [
+              0.0447,
+              0.0536
+            ],
+            "anomalous_rate": 0.0118,
+            "anomalous_rate_ci95": [
+              0.0098,
+              0.0143
+            ]
+          },
+          {
+            "distance_km": "20-none within 20 / no fire",
+            "windows": 272361,
+            "unusual_or_above_rate": 0.0501,
+            "unusual_rate_ci95": [
+              0.0493,
+              0.0509
+            ],
+            "anomalous_rate": 0.0099,
+            "anomalous_rate_ci95": [
+              0.0096,
+              0.0103
+            ]
+          }
+        ],
+        "near_definition": "fire within 5 km",
+        "far_definition": "no fire within 20 km",
+        "mann_whitney_near_gt_far": {
+          "U": 168128513.0,
+          "p_value": 0.9650108280112134,
+          "n_near": 1272,
+          "n_far": 272361,
+          "median_score_near": 0.48944,
+          "median_score_far": 0.49133
+        },
+        "month_matched_unusual_rate_difference": {
+          "near_minus_far": -0.0054,
+          "months_used": 8,
+          "note": "same-month comparison removes seasonal confounding"
+        }
+      }
+    }
+  },
+  "D_compare_with_1_0_0": {
+    "what": "the released single-dataset model and this model on the SAME 4 held-out Kruger elephants and the SAME synthetic events (v1 injection settings)",
+    "1.0.0": {
+      "windows": 92426,
+      "unusual_or_above_rate": 0.0465,
+      "unusual_or_above_ci95": [
+        0.0452,
+        0.0479
+      ],
+      "anomalous_rate": 0.0096,
+      "anomalous_ci95": [
+        0.009,
+        0.0103
+      ],
+      "synthetic_roc_auc": 0.8697,
+      "synthetic_pr_auc": 0.3942,
+      "synthetic_recall_at_unusual": 0.4416,
+      "synthetic_precision_at_unusual": 0.4447,
+      "per_kind_roc_auc": {
+        "erratic": 0.8244,
+        "flight_moderate": 0.8641,
+        "flight_strong": 0.9403,
+        "night_movement": 0.8491
+      }
+    },
+    "2.1.0": {
+      "windows": 92426,
+      "unusual_or_above_rate": 0.05,
+      "unusual_or_above_ci95": [
+        0.0486,
+        0.0514
+      ],
+      "anomalous_rate": 0.01,
+      "anomalous_ci95": [
+        0.0094,
+        0.0107
+      ],
+      "synthetic_roc_auc": 0.8481,
+      "synthetic_pr_auc": 0.384,
+      "synthetic_recall_at_unusual": 0.3358,
+      "synthetic_precision_at_unusual": 0.4687,
+      "per_kind_roc_auc": {
+        "erratic": 0.8426,
+        "flight_moderate": 0.8299,
+        "flight_strong": 0.9283,
+        "night_movement": 0.7931
+      }
+    }
+  },
+  "timing_seconds": 157.6
+}

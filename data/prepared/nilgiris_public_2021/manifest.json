@@ -1,0 +1,70 @@
+{
+  "scenario_id": "nilgiris_public_2021",
+  "name": "Nilgiris public sample, Feb–Mar 2021",
+  "source_kind": "public_sample",
+  "grid": {
+    "rows": 64,
+    "cols": 64,
+    "cell_size_m": 100.0,
+    "crs": "EPSG:32643",
+    "west_m": 656000.0,
+    "north_m": 1274900.0,
+    "row_order": "north_to_south",
+    "col_order": "west_to_east",
+    "center_lat": 11.50027,
+    "center_lon": 76.45966
+  },
+  "files": {
+    "terrain.csv": {
+      "sha256": "74056b0fcf86a23577f3c3eaf4405832a8712f731fc6e27e2862a6e2e21e9d9d",
+      "rows": 4096
+    },
+    "weather.csv": {
+      "sha256": "3a0aa7291a79fc510aba140636637ad6e6d2a0747b1e7bde6c10a011785714c7",
+      "rows": 1416
+    },
+    "fire_observations.csv": {
+      "sha256": "d8e7ea626e66b94e2dedfedcca0e0a8cca43f392304a95625799fab7b95c9965",
+      "rows": 1
+    }
+  },
+  "sources": {
+    "elevation": {
+      "name": "Copernicus DEM GLO-30",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N11_00_E076_00_DEM/Copernicus_DSM_COG_10_N11_00_E076_00_DEM.tif",
+      "provenance": "observed",
+      "note": "Digital surface model (includes canopy and buildings), not bare earth. Bilinear to 20 m UTM, Horn slope at 20 m, both averaged to 100 m cells.",
+      "licence": "Copernicus DEM licence; © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the EU and ESA"
+    },
+    "land_cover": {
+      "name": "ESA WorldCover 10 m 2021 v200",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N09E075_Map.tif",
+      "provenance": "observed",
+      "note": "Nearest neighbour to 10 m UTM; per-cell class shares from 100 pixels; land_cover_code = majority class.",
+      "licence": "CC BY 4.0, © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021)"
+    },
+    "weather": {
+      "name": "ERA5-Seamless via Open-Meteo historical weather API",
+      "provenance": "modelled",
+      "note": "One area-wide hourly series at the grid centre (reanalysis, ~0.1–0.25° cells). Precipitation is the sum of the preceding hour. Soil moisture is soil water, not fuel moisture.",
+      "licence": "CC BY 4.0 (Open-Meteo; ERA5 from Copernicus Climate Change Service)",
+      "api_latitude": 11.5,
+      "api_longitude": 76.399994,
+      "api_cell_elevation_m": 926.0,
+      "request_url": "https://archive-api.open-meteo.com/v1/archive?latitude=11.5003&longitude=76.4597&start_date=2021-02-01&end_date=2021-03-31&hourly=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m,wind_direction_10m,soil_moisture_0_to_7cm&models=era5_seamless&wind_speed_unit=ms&timezone=GMT"
+    },
+    "fire": {
+      "name": "NASA FIRMS MODIS Collection 6.1, 2021 India archive",
+      "url": "https://firms.modaps.eosdis.nasa.gov/data/country/modis/2021/modis_2021_India.csv",
+      "provenance": "historical",
+      "note": "~1 km footprints; a detection marks a hot pixel, not an ignition point. Kept: Feb–Mar 2021, within 1 km of the grid (row/col empty if outside it).",
+      "licence": "NASA open data; acknowledge LANCE FIRMS (DOI 10.5067/FIRMS/MODIS/MCD14ML)"
+    }
+  },
+  "period": {
+    "start_utc": "2021-02-01T00:00:00Z",
+    "end_utc": "2021-03-31T23:00:00Z"
+  },
+  "built_utc": "2026-12-19T15:49:53Z",
+  "builder": "scripts/prepare_public_data.py"
+}

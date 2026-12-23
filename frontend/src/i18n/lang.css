@@ -1,0 +1,84 @@
+/* ═══ Other scripts ═══
+   Inter and Space Grotesk have no Indian scripts, so those letters come from the font each system has for them: Nirmala UI
+   on Windows, Kohinoor and Sangam on Apple, Noto on Android. On Windows the same font is declared once more per script, to
+   bring its size in line with Inter and to keep its tall line box from pushing the layout around. */
+@font-face { font-family: "PS Indic"; font-weight: 100 550; src: local("Nirmala UI"), local("NirmalaUI"); size-adjust: 100%; ascent-override: 96%; descent-override: 30%; line-gap-override: 0%; unicode-range: U+0900-097F, U+1CD0-1CFF, U+A8E0-A8FF; }
+@font-face { font-family: "PS Indic"; font-weight: 551 900; src: local("Nirmala UI Bold"), local("NirmalaUI-Bold"); size-adjust: 100%; ascent-override: 96%; descent-override: 30%; line-gap-override: 0%; unicode-range: U+0900-097F, U+1CD0-1CFF, U+A8E0-A8FF; }
+@font-face { font-family: "PS Indic"; font-weight: 100 550; src: local("Nirmala UI"), local("NirmalaUI"); size-adjust: 96%; ascent-override: 98%; descent-override: 32%; line-gap-override: 0%; unicode-range: U+0980-09FF, U+0A00-0A7F, U+0A80-0AFF, U+0B00-0B7F; }
+@font-face { font-family: "PS Indic"; font-weight: 551 900; src: local("Nirmala UI Bold"), local("NirmalaUI-Bold"); size-adjust: 96%; ascent-override: 98%; descent-override: 32%; line-gap-override: 0%; unicode-range: U+0980-09FF, U+0A00-0A7F, U+0A80-0AFF, U+0B00-0B7F; }
+@font-face { font-family: "PS Indic"; font-weight: 100 550; src: local("Nirmala UI"), local("NirmalaUI"); size-adjust: 89%; ascent-override: 102%; descent-override: 36%; line-gap-override: 0%; unicode-range: U+0B80-0BFF, U+0C00-0C7F, U+0C80-0CFF, U+0D00-0D7F; }
+@font-face { font-family: "PS Indic"; font-weight: 551 900; src: local("Nirmala UI Bold"), local("NirmalaUI-Bold"); size-adjust: 89%; ascent-override: 102%; descent-override: 36%; line-gap-override: 0%; unicode-range: U+0B80-0BFF, U+0C00-0C7F, U+0C80-0CFF, U+0D00-0D7F; }
+:root {
+  --font-sans: "Inter Variable", "Inter", "PS Indic", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Space Grotesk Variable", "Space Grotesk", "Inter Variable", "PS Indic", system-ui, sans-serif;
+}
+/* Tight tracking tears Indian letters apart, and tight lines cut their vowel signs */
+html.indic *, html.rtl-text * { letter-spacing: 0 !important; }
+html.indic :is(h1, h2, h3, h4, b, strong, dt, dd, button, a, span, p, li, summary, label, small, td, th, legend, div) { line-height: max(1.3em, 1lh); }
+html.indic :is(.truncate, .leading-none, .leading-tight) { line-height: 1.42; }
+/* Urdu: the layout stays where it is, every text runs from right to left */
+html.rtl-text :is(h1, h2, h3, h4, p, li, dt, dd, small, legend, summary, figcaption, label, td, th, button, span, b, a, div) { unicode-bidi: plaintext; }
+html.rtl-text :is(.text-left, .evidence button) { text-align: start; }
+/* …on the first page each heading stands at the right edge, its paragraph lined up under it; side columns change places */
+html.rtl-text .story .wrap > div:has(> .h-section, > div > .h-section) { direction: rtl; margin-left: auto; }
+html.rtl-text .story :is(.step-body, #wf-panel, [role="tablist"]) { direction: rtl; }
+html.rtl-text .story .graph { direction: ltr; }
+
+html:is(.indic, .rtl-text) .sky { height: 104px; }
+html:is(.indic, .rtl-text) .wind-from { white-space: normal; font-size: 10.5px; line-height: 1.2; }
+html:is(.indic, .rtl-text) button .whitespace-nowrap { white-space: normal; font-size: .93em; line-height: 1.25; }
+html:is(.indic, .rtl-text) .rail-item > span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* On a phone the seven words of the bottom bar share its width, so long ones borrow room from short ones */
+@media (max-width: 767px) {
+  html:is(.indic, .rtl-text) .rail-item { width: auto; min-width: 44px; flex: 0 1 auto; }
+  html:is(.indic, .rtl-text) .rail-item > span:last-child { font-size: 9.2px; }
+  html:lang(ml) .rail-item > span:last-child { font-size: 8.6px; }
+  @media (max-width: 380px) { html:is(.indic, .rtl-text) .rail-item { min-width: 40px; } html:is(.indic, .rtl-text) .rail-pill { width: 40px; } }
+}
+/* Panels are read, not skimmed: nothing in them ends in dots */
+html:is(.indic, .rtl-text) :is(.panel-head, .panel-head ~ *) .truncate { white-space: normal; }
+/* Long words: the two largest headlines are set smaller, so no word breaks and the buttons stay clear of the Earth */
+html.indic .arrival-title h1 { font-size: clamp(34px, 5.5vw, 82px); }
+html.indic .squares-words .display { font-size: clamp(27px, 2.9vw, 45px); }
+@media (max-width: 767px) { html.indic .story :is(.h-section, .arrival-title h1, .arrival-words p) { font-size: clamp(26px, 7.9vw, 36px); } html.indic .story .h-section { overflow-wrap: anywhere; } }
+@media (max-width: 767px) {
+  html:is(:lang(ml), :lang(kn)) .story :is(.h-section, .arrival-title h1, .arrival-words p) { font-size: clamp(25px, 7.2vw, 34px); }
+  html:is(:lang(ta), :lang(kn)) .story .squares-words .display { font-size: 25px; }
+  html:lang(ml) .story .squares-words .display { font-size: 22px; }
+}
+/* Credits must be readable to the end */
+html:is(.indic, .rtl-text) .arrival-credit { white-space: normal; font-size: 10.5px; line-height: 1.35; }
+/* Many words are longer than in English: give the search box its room back, and let the timeline's figures use one line each */
+@media (max-width: 1799px) { html:is(.indic, .rtl-text) .region { display: none; } }
+html:is(.indic, .rtl-text) .river-now { width: 212px; }
+html:is(.indic, .rtl-text) .river-now > div { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ═══ Settings ═══ */
+.set-btn { width: auto !important; min-width: 36px; display: inline-flex !important; align-items: center; justify-content: center; gap: 8px; }
+.set-btn > span { font: 600 13px/1 var(--font-sans); padding-right: 6px; }
+@media (min-width: 1536px) { .set-btn { padding: 0 10px 0 12px; } }
+.bar-lang { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 0 11px; border-radius: 999px; font: 500 14px/1 var(--font-sans); white-space: nowrap; transition: background-color .15s; }
+@media (hover: hover) and (pointer: fine) { .bar-lang:hover { background: color-mix(in srgb, currentColor 13%, transparent); } }
+.set-back { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 16px; overflow: auto; background: rgba(0, 0, 0, .66); animation: set-fade .16s ease-out; }
+.set-box { width: min(680px, 100%); padding: 26px 28px 28px; border-radius: 28px; color: #fff; background: #17181b; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 40px 120px -20px #000; animation: set-in .34s cubic-bezier(.23, 1, .32, 1); font-family: var(--font-sans); }
+@keyframes set-fade { from { opacity: 0; } }
+@keyframes set-in { from { opacity: 0; transform: translateY(14px) scale(.985); } }
+.set-box header { display: flex; align-items: center; justify-content: space-between; }
+.set-box h2 { font: 700 27px/1.2 var(--font-display); letter-spacing: -.025em; }
+.set-x { width: 40px; height: 40px; margin: -4px -8px 0 0; display: grid; place-items: center; border-radius: 50%; background: rgba(255, 255, 255, .08); }
+.set-x:hover { background: rgba(255, 255, 255, .16); }
+.set-box legend { display: flex; align-items: center; gap: 9px; margin: 16px 0 12px; font-size: 15.5px; font-weight: 600; color: #e5e5e8; }
+.set-langs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.set-langs label { position: relative; display: flex; flex-direction: column; gap: 3px; padding: 13px 15px 12px; border-radius: 16px; background: rgba(255, 255, 255, .055); cursor: pointer; transition: background-color .15s, box-shadow .15s; }
+.set-langs label:hover { background: rgba(255, 255, 255, .11); }
+.set-langs input { position: absolute; opacity: 0; pointer-events: none; }
+.set-langs b { font: 600 19px/1.35 var(--font-sans); }
+.set-langs small { font: 500 13px/1.3 var(--font-sans); color: #b3b2b8; }
+.set-langs svg { position: absolute; right: 12px; top: 13px; width: 22px; height: 22px; padding: 4px; border-radius: 50%; color: #180a02; background: var(--hue, #ff7a2e); opacity: 0; transform: scale(.6); transition: opacity .15s, transform .2s cubic-bezier(.23, 1, .32, 1); }
+.set-langs label[data-on] { background: color-mix(in srgb, var(--hue, #ff7a2e) 22%, #17181b); box-shadow: inset 0 0 0 2px var(--hue, #ff7a2e); }
+.set-langs label[data-on] svg { opacity: 1; transform: none; }
+.set-langs label[data-busy] { opacity: .6; }
+.set-langs label:focus-within { outline: 2px solid #ffb020; outline-offset: 3px; }
+.set-box p { margin-top: 16px; font-size: 13.5px; line-height: 1.5; color: #c9c8cd; }
+@media (max-width: 560px) { .set-box { padding: 22px 18px 22px; } .set-langs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .set-back, .set-box { animation: none; } }

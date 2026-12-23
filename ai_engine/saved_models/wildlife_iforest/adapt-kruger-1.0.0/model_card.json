@@ -1,0 +1,143 @@
+{
+  "model_name": "wildlife_iforest",
+  "model_version": "adapt-kruger-1.0.0",
+  "pipeline_version": "1.0.0",
+  "created_utc": "2026-12-20T01:25:29Z",
+  "algorithm": {
+    "name": "IsolationForest",
+    "library": "scikit-learn 1.10.0",
+    "params": {
+      "n_estimators": 600,
+      "base_trees": 300,
+      "target_trees": 300,
+      "max_samples": 256,
+      "random_state": 42
+    }
+  },
+  "task": "unsupervised anomaly detection on animal movement windows (no anomaly or fire labels used); domain-adapted from a base model",
+  "output": "anomaly_score = -IsolationForest.score_samples (higher = more unusual); NOT a probability. score_percentile = rank among out-of-fold training scores. classification: normal < p95 <= unusual < p99 <= anomalous.",
+  "features": [
+    "log_speed_now",
+    "log_speed_mean_3h",
+    "log_speed_max_3h",
+    "straightness_3h",
+    "log_net_disp_3h",
+    "log_dist_centroid_24h",
+    "log_range_ratio_24h",
+    "log_speed_ratio_24h",
+    "hour_sin",
+    "hour_cos"
+  ],
+  "feature_window": {
+    "grid_minutes": 30,
+    "window_steps": 6,
+    "context_steps": 48,
+    "max_gap_minutes": 120
+  },
+  "adapted_from": {
+    "model_name": "wildlife_iforest",
+    "model_version": "1.0.0",
+    "artifact_sha256": "ae35fa049407f0af73633f000379672e9f3ff084b73469963fd87da85e5d2855",
+    "training_species": [
+      "Loxodonta africana"
+    ],
+    "train_windows": 193340
+  },
+  "adaptation": {
+    "method": [
+      "feature alignment: species reference statistics re-fitted on target training windows",
+      "forest augmentation: 300 new trees grown on target windows next to the 300 unchanged base trees (scikit-learn warm_start)",
+      "threshold recalibration: p95/p99 of out-of-fold target scores"
+    ],
+    "target_trees_requested": 300,
+    "target_trees_used": 300,
+    "note": null,
+    "budget_days": null,
+    "train_windows_before_budget": 66968
+  },
+  "training_data": {
+    "source": "kruger",
+    "file": "ThermochronTracking Elephants Kruger 2007.csv",
+    "sha256": "21a3306571de0a1f25e335c8235be2f5b3f24fb7e44ea8a80087d14a4c554a5d",
+    "column_mapping": {
+      "animal_id": "individual-local-identifier",
+      "timestamp": "timestamp",
+      "lat": "location-lat",
+      "lon": "location-long",
+      "species": "individual-taxon-canonical-name",
+      "observation_id": "event-id",
+      "visible": "visible",
+      "temperature": "external-temperature"
+    },
+    "prepare_options": {
+      "default_species": null,
+      "crs": null,
+      "assume_tz": "UTC",
+      "single_track": false
+    },
+    "animal_filter": [
+      "AM110",
+      "AM254",
+      "AM255",
+      "AM307"
+    ],
+    "mapping_warnings": [],
+    "cleaning": {
+      "input_rows": 283688,
+      "clean_rows": 283688,
+      "status_counts": {
+        "ok": 283688
+      },
+      "individuals": 14,
+      "species": [
+        "Loxodonta africana"
+      ],
+      "scorable_windows": 285766,
+      "grid_windows": 426360
+    },
+    "species": [
+      "Loxodonta africana"
+    ]
+  },
+  "split": {
+    "strategy": "chronological",
+    "seed": 42,
+    "train_individuals": [
+      "AM110",
+      "AM254",
+      "AM255",
+      "AM307"
+    ],
+    "test_individuals": "last 30% of each track",
+    "train_windows": 66968,
+    "test_windows": 25458
+  },
+  "thresholds": {
+    "unusual": 0.5558470619069453,
+    "anomalous": 0.6099025116959105
+  },
+  "out_of_fold_windows": 66968,
+  "species_reference": {
+    "Loxodonta africana": 66968,
+    "__global__": 66968
+  },
+  "timing_seconds": {
+    "total": 9.0,
+    "final_fit": 0.83
+  },
+  "environment": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0"
+  },
+  "evaluation": "see ai_engine/reports/evaluation_<version>.json (run ai_engine.evaluation.evaluate)",
+  "limitations": [
+    "Learns what movement looked like in the base animals and the target training animals; flags departures from it. It cannot say why an animal moved unusually (fire, predators, people, weather, water, mating) and never indicates a fire.",
+    "No ground-truth anomaly labels exist; thresholds are percentiles of target scores, so ~5% / ~1% of normal-looking target windows are flagged by design.",
+    "Base trees were learned on Loxodonta africana; their notion of normal is carried into the target domain through the aligned scaling. Species not in the target or base data fall back to self or global reference."
+  ],
+  "artifact_file": "model.joblib",
+  "artifact_sha256": "dc2c50844992fbc3061af0882a8ed0b3fc303c7d1d65ab7239d9d67b5c4eb1aa",
+  "artifact_bytes": 2433335
+}

@@ -1,0 +1,87 @@
+{
+  "generated_utc": "2026-12-19T15:49:53Z",
+  "status": {
+    "terrain": "valid",
+    "weather": "valid",
+    "fire_observations": "valid"
+  },
+  "checks": [
+    {
+      "dataset": "terrain",
+      "check": "cell_count",
+      "ok": true,
+      "level": "error",
+      "detail": "4096 cells"
+    },
+    {
+      "dataset": "terrain",
+      "check": "row_major",
+      "ok": true,
+      "level": "error",
+      "detail": "row-major order"
+    },
+    {
+      "dataset": "terrain",
+      "check": "fractions_sum_to_1",
+      "ok": true,
+      "level": "error",
+      "detail": "max error 0.0000"
+    },
+    {
+      "dataset": "terrain",
+      "check": "elevation_plausible",
+      "ok": true,
+      "level": "error",
+      "detail": "760\u20131170 m"
+    },
+    {
+      "dataset": "terrain",
+      "check": "slope_plausible",
+      "ok": true,
+      "level": "error",
+      "detail": "0.4\u201334.3\u00b0"
+    },
+    {
+      "dataset": "weather",
+      "check": "hourly_continuous",
+      "ok": true,
+      "level": "error",
+      "detail": "1416 hours, 0 gaps"
+    },
+    {
+      "dataset": "weather",
+      "check": "expected_hours",
+      "ok": true,
+      "level": "error",
+      "detail": "1416 rows (expected 1416)"
+    },
+    {
+      "dataset": "weather",
+      "check": "rh_range",
+      "ok": true,
+      "level": "error",
+      "detail": "21\u2013100 %"
+    },
+    {
+      "dataset": "weather",
+      "check": "wind_range",
+      "ok": true,
+      "level": "error",
+      "detail": "0.0\u20133.85 m/s"
+    },
+    {
+      "dataset": "weather",
+      "check": "soil_moisture_range",
+      "ok": true,
+      "level": "error",
+      "detail": "0.29\u20130.394 m3/m3"
+    },
+    {
+      "dataset": "fire_observations",
+      "check": "in_grid_detections",
+      "ok": true,
+      "level": "info",
+      "detail": "1 detections within 1 km of the grid, 1 inside it"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0",
+  "scenario_id": "nilgiris_public_2021",
+  "source_kind": "public_development",
+  "grid": {
+    "rows": 64,
+    "cols": 64,
+    "cell_size_m": 100,
+    "crs": "EPSG:32643",
+    "west_m": 656000,
+    "north_m": 1274900,
+    "row_direction": "south",
+    "col_direction": "east"
+  },
+  "step_seconds": 600,
+  "start_date": "2021-02-01",
+  "end_date": "2021-03-31",
+  "weather": {
+    "native_interval_seconds": 3600,
+    "spatial_scope": "scenario",
+    "model": "era5_seamless",
+    "requested_lat_lon": [
+      11.5,
+      76.46
+    ],
+    "returned_lat_lon": [
+      11.5,
+      76.399994
+    ],
+    "spatial_resolution": "ERA5 0.25 degrees; ERA5-Land 0.1 degrees; variable dependent",
+    "moisture_kind": "modelled_soil_volumetric_0_7cm_not_fuel_moisture"
+  },
+  "land_cover": {
+    "year": 2021,
+    "native_resolution_m_approx": 10,
+    "classes": {
+      "10": "tree",
+      "20": "shrub",
+      "30": "grass",
+      "40": "cropland",
+      "50": "built",
+      "60": "bare",
+      "70": "snow",
+      "80": "water",
+      "90": "wetland",
+      "95": "mangrove",
+      "100": "moss_lichen"
+    },
+    "aggregation": "nearest to 10 m projected grid, then class fractions over 100 m cells",
+    "fraction_meaning": "area share of mapped land-cover classes, not canopy density or fuel load"
+  },
+  "terrain": {
+    "source": "Copernicus GLO-30 DSM",
+    "aggregation": "average elevation to 100 m; finite-difference slope"
+  },
+  "files": {
+    "terrain.csv": {
+      "sha256": "41a2764c31640d9079544b8e94a83cee895768faa286870ce4913becb46cc0a6"
+    },
+    "weather.csv": {
+      "sha256": "27d2b654defaee2ef4e6732ea7ba9aa4b35237d69df3010c97f78e2c61b3649b"
+    },
+    "fire_observations.csv": {
+      "sha256": "62ecf4cf2aff15a9c778e555928bd444565027711bbee0b961a32a8dc88a2105"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N09E075_Map.tif",
+      "cache": "data\\raw\\public\\worldcover_ef8762398c17.tif",
+      "sha256": "a955eb1c55dae12ee5b9d68bd67c860e98e48b76aecc59963a42fc08b2d131b9"
+    },
+    {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N11_00_E076_00_DEM/Copernicus_DSM_COG_10_N11_00_E076_00_DEM.tif",
+      "cache": "data\\raw\\public\\dem_ef8762398c17.tif",
+      "sha256": "c66588b9a7a653eb5780b8a7db0b4eb33cae3242a1a4cc8d326f0341bc4ad908"
+    },
+    {
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=11.5&longitude=76.46&start_date=2021-02-01&end_date=2021-03-31&hourly=temperature_2m%2Crelative_humidity_2m%2Cprecipitation%2Cwind_speed_10m%2Cwind_direction_10m%2Csoil_moisture_0_to_7cm&models=era5_seamless&wind_speed_unit=ms&timezone=GMT",
+      "cache": "data\\raw\\public\\weather_5cbeb231ee77.json",
+      "sha256": "7aa8b90f5ad1465ae98d85612f6994a96e0a7b42c0bcb43b148dc3f278b6243b"
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/data/country/modis/2021/modis_2021_India.csv",
+      "cache": "data\\raw\\public\\modis_2021_India.csv",
+      "sha256": "4e9f8583f92fc81e3e4bdaaa02981f56b529c991c9c9d35897b72b1558d99a5c"
+    }
+  ],
+  "counts": {
+    "terrain_cells": 4096,
+    "weather_hours": 1416,
+    "fire_observations": 1,
+    "exact_duplicate_fire_rows_removed": 0
+  },
+  "simulation_ready": false,
+  "missing_simulation_inputs": [
+    "Explicit ignition scenario",
+    "Unit inventory and movement/capacity/cooldown rules",
+    "Fuel parameterisation and fuel-moisture model or measurements"
+  ],
+  "limitations": [
+    "MODIS thermal detections are nominally 1 km, not 100 m burned-area or ignition labels.",
+    "No detection does not mean no fire. A point's grid assignment does not shrink its footprint.",
+    "Weather is hourly reanalysis, not a historical forecast available at the time.",
+    "Annual land cover may include changes after an early-2021 event; do not claim leakage-free forecast validation.",
+    "Regional soil moisture is not cell-specific fuel moisture; keep those variables separate.",
+    "No firefighting response/outcome records are included."
+  ]
+}

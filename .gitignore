@@ -1,0 +1,52 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Secrets: never commit .env files, only the examples
+.env
+.env.*
+!.env.example
+backend/.env
+
+# Downloads, caches and builds
+data/raw/
+tmp/
+*.part
+*.part.tif
+node_modules/
+dist/
+*.log
+
+# Firebase: what its program keeps between two uploads
+.firebase/
+
+# Databases. Working copies stay local; the shipped demo database is kept.
+*.db
+*.db-*
+*.sqlite
+!database/pyrasense_demo.db
+# The website's working copy (made from database/pyrasense_demo.db) and its upgrade backups
+database/pyrasense_local*.db
+backend/media/
+exports/*.zip
+adapt_inbox/*
+!adapt_inbox/README.txt
+
+# Editors and local settings
+.claude/settings.local.json
+.vscode/
+.idea/
+
+# Only on this computer: packed copies, downloaded design repos, experiments, progress pictures, the test browser's files
+/*.zip
+/design-refs/
+/ml_audit/
+/.playwright-mcp/
+/screenshots/
+/Screenshot*.png
+/Ooty_Hacks_*.pdf
+.claude/

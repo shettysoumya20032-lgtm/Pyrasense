@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#090f14" />
+    <title>PYRASENSE: wildfire early warning for the Nilgiris</title>
+    <meta name="description" content="Wildfire early-warning prototype for the Nilgiris: terrain, weather, wildlife movement and cameras on one map, with every simulated value labelled." />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PYRASENSE" />
+    <meta property="og:title" content="PYRASENSE: wildfire early warning for the Nilgiris" />
+    <meta property="og:description" content="Wildfire early-warning prototype for the Nilgiris: terrain, weather, wildlife movement and cameras on one map, with every simulated value labelled." />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="PYRASENSE: wildfire early warning for the Nilgiris" />
+    <meta name="twitter:description" content="Wildfire early-warning prototype for the Nilgiris: terrain, weather, wildlife movement and cameras on one map, with every simulated value labelled." />
+    <!-- og:image and a canonical link need the public URL; add them when the site is deployed. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "PYRASENSE",
+        "applicationCategory": "Wildfire early-warning prototype",
+        "operatingSystem": "Web browser",
+        "description": "Wildfire early-warning prototype for the Nilgiris: terrain, weather, wildlife movement and cameras on one map, with every simulated value labelled.",
+        "isAccessibleForFree": true
+      }
+    </script>
+  </head>
+  <body>
+    <!-- Shown until the app loads, and to crawlers and readers without JavaScript. React replaces it. -->
+    <div id="root">
+      <main style="min-height:100vh;display:grid;place-items:center;background:#090f14;color:#b9c2cb;font:15px/1.6 system-ui,sans-serif;padding:24px">
+        <div style="max-width:34em">
+          <h1 style="color:#eef2f6;font-size:22px;margin:0 0 8px">PYRASENSE: see the signals before the flames</h1>
+          <p style="margin:0 0 8px">A wildfire early-warning prototype for one stretch of the Nilgiris. It reads dry air, wind, terrain and animals leaving their usual ground, and shows the duty operator where to look first. Only the operator can confirm a fire.</p>
+          <p style="margin:0 0 8px">Terrain, land cover and weather come from public data. Wildlife, cameras, fires and crews are simulated, and the app labels them as simulated.</p>
+          <p style="margin:0;color:#96a0a9"><a href="#/" style="color:#8fc1ff">Overview</a> and <a href="#/command/control" style="color:#8fc1ff">command centre</a>. Loading the interactive map needs JavaScript.</p>
+        </div>
+      </main>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

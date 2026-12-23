@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIRELINE design direction</title>
+<meta name="claude:search" content="Design direction for a wildfire intelligence web app: research takeaways, information architecture, colour and type tokens, a wireframe of the main map-first dashboard, component list, draft data types and a build order. Dark command-centre styling with a mock-up of an operations map. Similar to a product design spec or frontend architecture brief.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;
+--bg:#111315;--s1:#171a1d;--s2:#1e2226;--line:#2b3137;--line2:#3a424a;
+--ink:#e8eaec;--mute:#9aa3ab;--dim:#6f7880;
+--veg:#5f8f62;--cyan:#4cc3d9;--amber:#e0a63a;--orange:#e5743a;--red:#e0483e;--blue:#4a8fd6;
+--sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;margin:0 0 14px;font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;margin:0 0 8px;font-weight:600}
+h3{font-size:18px;margin:0 0 6px;font-weight:600}
+p{margin:0 0 12px;max-width:70ch}
+.lede{font-size:18px;color:var(--mute);max-width:72ch}
+.sub{color:var(--mute);margin-bottom:22px}
+a{color:var(--cyan)}
+code{font-family:var(--mono);font-size:.9em;overflow-wrap:anywhere}
+pre,.scroll{overflow-x:auto}
+nav.toc{position:sticky;top:0;z-index:5;background:rgba(17,19,21,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);white-space:nowrap}
+nav.toc a{flex:none;color:var(--mute);text-decoration:none;font-size:14px;padding:8px 10px;border-radius:3px}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--ink);background:var(--s2)}
+.hero{background:var(--s1);border-bottom:1px solid var(--line)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--dim);font-size:14px;margin-bottom:18px}
+.frame{border:1px solid var(--line);background:#0c0e10;border-radius:4px;overflow:hidden}
+.frame svg{display:block;width:100%;height:auto}
+.cap{font-size:13px;color:var(--dim);margin-top:8px}
+.calls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:26px}
+.calls div{background:var(--s1);padding:16px 18px}
+.calls b{display:block;font-size:15px;margin-bottom:4px}
+.calls span{color:var(--mute);font-size:15px}
+.k{font-weight:600}
+section+section{border-top:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mute);border-bottom:1px solid var(--line2);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--line);padding:10px 10px 10px 0;vertical-align:top}
+td:first-child{font-weight:600;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 7px;border-radius:2px;border:1px solid currentColor;line-height:1.5;white-space:nowrap}
+.sim{color:var(--amber)}.obs{color:var(--cyan)}.his{color:var(--mute)}.mod{color:#b59ce8}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px}
+.ladder{display:flex;flex-wrap:wrap;gap:0;margin:14px 0 6px}
+.ladder div{flex:1 1 150px;padding:12px 14px;background:var(--s1);border:1px solid var(--line);margin:-1px 0 0 -1px}
+.ladder b{display:block;font-size:15px}
+.ladder span{font-size:14px;color:var(--mute)}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:10px}
+.sw div{border:1px solid var(--line);border-radius:3px;overflow:hidden;background:var(--s1)}
+.sw i{display:block;height:46px}
+.sw p{margin:0;padding:8px 10px;font-size:14px;line-height:1.35}
+.sw small{display:block;color:var(--dim);font-family:var(--mono);font-size:13px}
+.ramp{display:flex;height:34px;border-radius:2px;overflow:hidden;margin:10px 0 6px}
+.ramp div{flex:1;display:flex;align-items:center;padding-left:10px;font-size:13px;font-weight:600;color:#111}
+.type div{display:flex;gap:16px;align-items:baseline;border-bottom:1px solid var(--line);padding:10px 0;flex-wrap:wrap}
+.type small{width:150px;color:var(--dim);font-family:var(--mono);font-size:13px;flex:none}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.cols>div{background:var(--s1);padding:16px 18px}
+.cols ul{margin:6px 0 0;padding-left:18px;color:var(--mute);font-size:15px}
+.cols li{margin:3px 0}
+.cols code{color:var(--ink)}
+.steps{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+.steps>div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;background:var(--s1);padding:14px 18px}
+.steps b{font-family:var(--mono);font-size:14px;color:var(--amber);font-weight:500}
+.steps p{margin:0;color:var(--mute)}
+.steps strong{color:var(--ink);font-weight:600}
+.codebox{position:relative;border:1px solid var(--line);background:#0c0e10;border-radius:4px}
+.codebox pre{margin:0;padding:16px 18px;font:13.5px/1.55 var(--mono);color:#cfd5da}
+.copy{position:absolute;top:8px;right:8px;font:500 14px var(--sans);background:var(--s2);color:var(--ink);border:1px solid var(--line2);border-radius:3px;min-height:44px;padding:0 14px;cursor:pointer}
+.copy:focus-visible,nav a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.warn{border-left:3px solid var(--amber);background:var(--s1);padding:14px 18px;margin:18px 0}
+.warn p:last-child{margin:0}
+ol.dec{padding-left:20px;margin:0}
+ol.dec li{margin:0 0 12px;padding-left:4px}
+.foot{color:var(--dim);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--dim);font-weight:400}.stack td:empty{display:none}.steps>div{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="hero band">
+<div class="wrap">
+<div class="meta"><span>THE FIRELINE · frontend design direction</span><span>Prepared 19 Dec 2026 for Parth, Kavy, Shetty, Thakur</span><span>Status: proposal, not yet built</span></div>
+<h1>One map, six modes, and every number says where it came from</h1>
+<p class="lede">FIRELINE should be one persistent map workspace that switches modes, not seven separate pages. That is how one frontend developer can deliver it in a day. It also earns judges' trust, because real, historical, modelled and simulated data are never mixed up on screen.</p>
+<div class="frame" style="margin-top:24px"><svg id="wf" viewBox="0 0 1440 880" role="img" aria-label="Wireframe of the Mission Control screen: top bar, left mode rail, status strip, large risk map with wildlife track, sensors and units, attention queue on the right, timeline and conditions at the bottom"></svg></div>
+<p class="cap">Mission Control wireframe, desktop 1440 px. All values on it are illustrative placeholders, not data.</p>
+<div class="calls">
+<div><b>Merge pages into modes</b><span>Mission Control and Live Map become one screen. Fire Intelligence, Resources and Wildlife are modes that swap layers and the right panel.</span></div>
+<div><b>Provenance on everything</b><span>Every entity carries <code>observed</code>, <code>historical</code>, <code>modelled</code> or <code>simulated</code>. Simulated items always show a SIMULATED badge.</span></div>
+<div><b>Risk and confidence kept apart</b><span>Colour shows the risk class. Hatching and a separate chip show low confidence. The two never share one colour.</span></div>
+<div><b>Mocks first, same types later</b><span>Typed service layer with a <code>VITE_USE_MOCK</code> switch, so Parth isn't blocked by the API.</span></div>
+</div>
+</div>
+</header>
+
+<nav class="toc" aria-label="Sections"><div class="scroll">
+<a href="#reality">Data reality</a><a href="#research">Research</a><a href="#ia">Architecture</a><a href="#states">Evidence states</a><a href="#system">Design system</a><a href="#components">Components</a><a href="#stack">Stack</a><a href="#types">Data types</a><a href="#build">Build order</a><a href="#decide">Decisions</a>
+</div></nav>
+
+<section class="band" id="reality"><div class="wrap">
+<h2>The UI has to match the data we actually have</h2>
+<p class="sub">From <code>config/public_sample.json</code> and <code>scripts/prepare_public_data.py</code> in the repo. These facts constrain the design more than any reference site does.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Fact in the data pack</th><th>Consequence for the interface</th></tr></thead>
+<tbody>
+<tr><td>64 × 64 grid, 100 m cells</td><td>Study area is a 6.4 km square near 11.5°N, 76.46°E (Nilgiris), in EPSG:32643. Render it as 4,096 GeoJSON cells styled by a property. Switching a layer just swaps the fill expression.</td></tr>
+<tr><td>Weather is one scenario-wide hourly series</td><td>Show wind as a single labelled arrow, not a field of arrows. Drawing a spatial wind field would invent data.</td></tr>
+<tr><td>Moisture is modelled soil moisture 0–7 cm</td><td>Label it "Soil moisture (modelled)". Never call it fuel moisture or show wet, damp and dry zones as measured.</td></tr>
+<tr><td>Land cover gives class fractions</td><td>Show it as "share of tree / shrub / grass". It is not canopy density or fuel load, and must not be labelled that way.</td></tr>
+<tr><td>MODIS detections are about 1 km</td><td>Draw each detection as a dashed 1 km footprint square (about 10 × 10 cells), never as a pin on one cell. Show the confidence % and the time.</td></tr>
+<tr><td>No wildlife, camera, sensor or unit data</td><td>The whole of Module 02 and the unit inventory are synthetic. Each item carries <span class="tag sim">SIMULATED</span>, and the top bar shows the run mode.</td></tr>
+<tr><td>Fire data is 2021 history</td><td>The time slider runs over Feb–Mar 2021 replay. Don't show a "LIVE" pulse. The run mode is "Replay · 2021" or "Simulation".</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="research"><div class="wrap">
+<h2>What to borrow from each reference</h2>
+<p class="sub">Checked in the browser today: NASA FIRMS, NASA Worldview, Global Forest Watch, EarthRanger and the MapLibre docs. The map views on FIRMS, Worldview and GFW didn't render in the headless pane, so map-interaction notes for those come from their visible controls plus prior knowledge. Wildlife Insights, Mapbox, Linear, Vercel, Stripe and Apple were not re-inspected this session.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Reference</th><th>Pattern seen</th><th>How FIRELINE uses it</th></tr></thead>
+<tbody>
+<tr><td>NASA FIRMS</td><td>Shows a modal before the map: detections "may be from fire, hot smoke, agriculture or other sources", and cloud cover can hide fires.</td><td>A one-time "How to read this map" sheet, plus a limitations line on every detection card. It is permanent, not a dismissable toast.</td></tr>
+<tr><td>NASA Worldview</td><td>Very little chrome over the map: an icon layer button with a count badge, a date chip bottom-left with step arrows, and animate and measure tools.</td><td>The map stays full-bleed. Layers is one button with a count. The time control lives in a bottom dock with step buttons and playback.</td></tr>
+<tr><td>Global Forest Watch</td><td>/map now redirects to globalnaturewatch.org. Known pattern: a left layer catalogue with a legend card per active layer, and area statistics for a drawn shape.</td><td>Every active layer gets a legend entry that names its source and date. Clicking a cell shows its statistics in the right panel.</td></tr>
+<tr><td>EarthRanger</td><td>One place for collars, camera traps, IoT, radios and patrols. Events are tied to locations. Natural-language queries come with a direct answer.</td><td>The Wildlife mode treats tracks, cameras and sensors as one picture. Each anomaly is an event with a location and a history.</td></tr>
+<tr><td>Wildlife Insights</td><td>(From prior knowledge) camera-trap image review with species, a model confidence and a human accept or correct step.</td><td>Camera evidence shows the frame, model label and confidence, with a "needs review" flag. Only an operator can promote it.</td></tr>
+<tr><td>MapLibre 6.23</td><td>The docs list 3D terrain, hillshade, colour-relief, COG raster sources, heatmaps and a time-slider example.</td><td>Use hillshade from our own DEM as the offline basemap. 3D terrain is an optional toggle, not on by default.</td></tr>
+<tr><td>Linear / Vercel / Stripe / Apple</td><td>(Principles) dense but quiet hierarchy, one type family, numbers aligned in columns, motion only when state changes.</td><td>Use 1 px rules instead of rounded cards, tabular numerals and one accent per state. Motion is limited to panel slides and playback.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="ia"><div class="wrap">
+<h2>Information architecture: a shell around one map</h2>
+<p class="sub">The map instance mounts once and never remounts. A mode changes three things: which layers are on, what the right panel shows, and what the bottom dock shows. Routes use the hash: <code>#control</code>, <code>#wildlife</code>, <code>#fire</code>, <code>#resources</code>, <code>#scenario</code>, <code>#data</code>.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Mode</th><th>Layers on by default</th><th>Right panel</th><th>Bottom dock</th><th>Priority</th></tr></thead>
+<tbody>
+<tr><td>Mission Control</td><td>Risk grid, detections, wildlife anomalies, units</td><td>Attention queue (one list across all modules), highest-risk cells</td><td>Timeline, conditions, risk trend</td><td>P1</td></tr>
+<tr><td>Wildlife early warning</td><td>Tracks, baseline ranges, cameras, sensors, coverage rings</td><td>Anomaly detail and its 7-step investigation log</td><td>Event timeline, detections per hour against the baseline</td><td>P2</td></tr>
+<tr><td>Scenario Lab</td><td>Terrain, ignition point, fire-arrival isochrones</td><td>Inputs (ignition, wind, humidity, units budget) and the side-by-side result</td><td>Playback with T+0 to T+6 h</td><td>P3</td></tr>
+<tr><td>Fire intelligence</td><td>Risk grid, fuel share, slope, moisture</td><td>"Why this class": factor contribution bars for the selected cell</td><td>Risk trend, weather</td><td>P4</td></tr>
+<tr><td>Resource command</td><td>Units, ETA rings, uncovered high-risk cells</td><td>Unit list, assignment rationale, plan A vs plan B</td><td>Coverage: % of high-risk cells reachable within 30 min</td><td>P4</td></tr>
+<tr><td>Data and system health</td><td>None (full-width table)</td><td>None</td><td>None</td><td>P5, quick to build</td></tr>
+</tbody></table></div>
+<div class="warn"><p><span class="k">Why merge:</span> seven layouts at roughly 3 hours each leaves no time for integration. Modes reuse one map, one panel component and one dock, so each new mode is mostly configuration plus one panel. It also matches how Worldview and EarthRanger work: operators keep their spatial context while switching tasks.</p></div>
+</div></section>
+
+<section class="band" id="states"><div class="wrap">
+<h2>Evidence states: a wildlife signal never becomes a fire by itself</h2>
+<p class="sub">One shared state machine drives the chip colour, the allowed actions and the investigation log. Only an operator action can produce "Verified incident". The model can propose it, never assign it.</p>
+<div class="ladder">
+<div><b style="color:var(--amber)">Detected</b><span>Movement anomaly above threshold</span></div>
+<div><b style="color:var(--cyan)">Investigating</b><span>Nearby devices found, sampling requested</span></div>
+<div><b style="color:var(--cyan)">Corroborated</b><span>At least one independent source agrees</span></div>
+<div><b style="color:var(--dim)">Dismissed</b><span>Evidence explains it (predator, people, weather)</span></div>
+<div><b style="color:var(--orange)">Potential fire</b><span>Thermal or smoke evidence, awaiting an operator</span></div>
+<div><b style="color:var(--red)">Verified incident</b><span>Operator confirmed. Name and time recorded</span></div>
+</div>
+<p class="cap">Every evidence item lists: source, provenance badge, timestamp, confidence, and whether it supports, contradicts or is neutral. A device "activation" shows as <em>requested</em> until real telemetry confirms it. In the simulation it shows as <em>requested (simulated)</em>.</p>
+<div class="grid2" style="margin-top:22px">
+<div><h3>Provenance badges</h3>
+<p><span class="tag obs">OBSERVED</span> a live feed reached us &nbsp; <span class="tag his">HISTORICAL</span> an imported record, e.g. MODIS 2021</p>
+<p><span class="tag mod">MODELLED</span> output of our model or rules &nbsp; <span class="tag sim">SIMULATED</span> synthetic demo data</p></div>
+<div><h3>Risk class vs confidence</h3>
+<p>Risk class means "how likely is ignition here". It is shown as a fill colour on a four-step ramp. Confidence is shown as hatching on the map plus a "Conf. low / med / high" chip in panels. Consequence (assets, habitat) is a separate outline layer, never mixed into the risk colour.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="system"><div class="wrap">
+<h2>Design system: graphite ground, colour reserved for meaning</h2>
+<p class="sub">Neutrals carry about 90% of the screen. Each hue has exactly one job, so a red pixel always means something.</p>
+<div class="sw" id="swatches"></div>
+<h3 style="margin-top:26px">Ignition risk ramp</h3>
+<div class="ramp"><div style="background:#5f8f62">Low</div><div style="background:#e0c35a">Moderate</div><div style="background:#e5743a">High</div><div style="background:#e0483e;color:#fff">Critical</div></div>
+<p class="cap">Map fills at 55% opacity over the hillshade. Before coding, check the four steps with a colour-blindness simulator. The ramp also changes in lightness, so it holds up in greyscale.</p>
+<div class="grid2" style="margin-top:22px">
+<div class="type"><h3>Type: IBM Plex Sans + Plex Mono</h3>
+<div><small>Page title 24/600</small><span style="font-size:24px;font-weight:600">Mission Control</span></div>
+<div><small>Metric 28/600 tnum</small><span style="font-size:28px;font-weight:600;font-variant-numeric:tabular-nums">14 / 22</span></div>
+<div><small>Panel title 15/600</small><span style="font-size:15px;font-weight:600">Attention queue</span></div>
+<div><small>Body 14/400</small><span style="font-size:14px">Two of three evidence sources support this event.</span></div>
+<div><small>Label 12/500</small><span style="font-size:12px;font-weight:500;color:var(--mute)">Last observation</span></div>
+<div><small>Data 13/400 mono</small><span style="font:13px var(--mono)">11.4821°N 76.4410°E · 14:20 UTC</span></div>
+</div>
+<div><h3>Why Plex</h3><p>It reads as scientific and engineered, and it doesn't look like the default Inter AI dashboard. The mono cut matches the sans for coordinates and timestamps. Both are free on Google Fonts and as npm packages (<code>@fontsource/ibm-plex-sans</code>), so the app can bundle them and work offline at the venue.</p>
+<h3 style="margin-top:18px">Spacing, shape, motion</h3><p>4 px base unit, with panels padded at 16. Radius 2 px on chips and 4 px on panels, nothing rounder. Separate areas with 1 px <code>#2b3137</code> rules instead of shadows. Use 150–200 ms ease-out for panels and layer fades, and turn motion off under <code>prefers-reduced-motion</code>. Only the item awaiting an operator gets a pulse.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="components"><div class="wrap">
+<h2>Components: about 25 parts build every mode</h2>
+<p class="sub">Paths follow the structure Parth proposed. Build the bold ones first: everything else depends on them.</p>
+<div class="cols">
+<div><h3>layout/</h3><ul><li><b>AppShell</b>, <b>TopBar</b>, <b>ModeRail</b></li><li><b>RunModeBadge</b> (Replay / Simulation / Live)</li><li>RightPanel (slide, collapse)</li><li>BottomDock</li></ul></div>
+<div><h3>maps/</h3><ul><li><b>MapCanvas</b> (single MapLibre instance)</li><li><b>GridLayer</b> (64×64 cells, property-driven)</li><li>DetectionLayer (1 km footprints)</li><li>TrackLayer, DeviceLayer, UnitLayer</li><li><b>LayerManager</b>, <b>MapLegend</b>, WindIndicator</li><li>FeatureInspector</li></ul></div>
+<div><h3>ui/ (design system)</h3><ul><li><b>ProvenanceBadge</b>, <b>StateChip</b>, <b>ConfidenceChip</b></li><li>RiskSwatch, Stat, Button, IconButton</li><li>Drawer, Modal, Toast, Tooltip</li><li>Skeleton, EmptyState, ErrorState</li></ul></div>
+<div><h3>wildlife/ · incidents/</h3><ul><li>AnomalyList, AnomalyDetail</li><li><b>InvestigationLog</b> (7 steps)</li><li>EvidenceItem, DeviceList</li><li>AttentionQueue (shared across modes)</li></ul></div>
+<div><h3>charts/</h3><ul><li>RiskTrend, ConditionsStrip</li><li>FactorBars ("why this class")</li><li>BaselineVsCurrent</li><li><b>TimelineScrubber</b> (shared playback)</li></ul></div>
+<div><h3>scenario/ · resources/</h3><ul><li>ScenarioInputs, IsochroneLayer</li><li>StrategyCompare (A vs B, same inputs shown)</li><li>UnitTable, CoverageGauge</li><li>AssignmentRationale</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="stack"><div class="wrap">
+<h2>Stack: current versions, and offline-safe by default</h2>
+<p class="sub">Versions taken from the npm registry on 19 Dec 2026. Pin them in <code>package.json</code> so everyone's install matches.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Package</th><th>Version</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td>vite</td><td>8.4.4</td><td>React + TS template</td></tr>
+<tr><td>react</td><td>19.3.1</td><td>No router library needed. Hash modes are a 20-line hook.</td></tr>
+<tr><td>tailwindcss</td><td>4.3.5</td><td>v4 uses CSS-first <code>@theme</code> tokens and <code>@tailwindcss/vite</code>. ChatGPT and Antigravity often write v3 <code>tailwind.config.js</code>; reject that in review.</td></tr>
+<tr><td>maplibre-gl</td><td>6.23.0</td><td>No API key. GeoJSON grid plus hillshade from our DEM works with no network.</td></tr>
+<tr><td>recharts</td><td>3.11.3</td><td>Trend, factor bars and baseline charts</td></tr>
+<tr><td>lucide-react</td><td>1.94.0</td><td>Icons</td></tr>
+</tbody></table></div>
+<div class="warn"><p><span class="k">Basemap risk:</span> satellite tiles need a provider key or a licence check, plus venue Wi-Fi. The safe default is a hillshade from the Copernicus DEM we already cache, with the land-cover grid on top. That needs no network, no key and no licence question. Add satellite later as an optional layer if a provider is confirmed.</p></div>
+<div class="warn"><p><span class="k">Three.js:</span> skip it. MapLibre's built-in terrain covers the 3D view, and a second renderer would cost hours without improving the demo.</p></div>
+</div></section>
+
+<section class="band" id="types"><div class="wrap">
+<h2>Draft data types: the first three mirror the CSVs, the rest need sign-off</h2>
+<p class="sub"><code>TerrainCell</code>, <code>WeatherHour</code> and <code>FireObservation</code> match the column names written by <code>prepare_public_data.py</code>. The wildlife, unit and scenario shapes are proposals for Kavy and Shetty to confirm. They are not endpoints. The frontend calls functions in <code>services/api.ts</code>, and only that file knows URLs.</p>
+<div class="codebox"><button class="copy" id="copyTypes" type="button">Copy</button><pre id="typesCode">// src/types/fireline.ts
+export type Provenance = 'observed' | 'historical' | 'modelled' | 'simulated';
+export type RiskClass = 'low' | 'moderate' | 'high' | 'critical';
+export type Confidence = 'low' | 'medium' | 'high';
+
+// ---- mirrors data/prepared/&lt;scenario&gt;/terrain.csv ----
+export interface TerrainCell {
+  row: number; col: number;            // 0..63, row runs south, col runs east
+  elevation_m: number; slope_deg: number;
+  land_cover_code: number;             // ESA WorldCover class
+  tree_fraction: number; shrub_fraction: number; grass_fraction: number;
+  // ...remaining *_fraction columns
+}
+// ---- mirrors weather.csv (scenario-wide, hourly, UTC) ----
+export interface WeatherHour {
+  timestamp_utc: string; temperature_c: number; relative_humidity_pct: number;
+  precipitation_previous_hour_mm: number; wind_speed_m_s: number;
+  wind_from_deg: number; soil_moisture_0_7cm_m3_m3: number;
+}
+// ---- mirrors fire_observations.csv (MODIS, ~1 km footprint) ----
+export interface FireObservation {
+  timestamp_utc: string; latitude: number; longitude: number;
+  row: number; col: number; satellite: string;
+  confidence_pct: number; frp_mw: number; scan_km: number; track_km: number;
+}
+
+// ---- DRAFT: needs Kavy + Shetty sign-off ----
+export interface CellRisk {
+  row: number; col: number; risk: RiskClass; score: number; // 0..1
+  confidence: Confidence; provenance: 'modelled';
+  factors: { name: 'fuel' | 'slope' | 'weather' | 'moisture'; contribution: number }[];
+}
+export type EventState = 'detected' | 'investigating' | 'corroborated'
+  | 'dismissed' | 'potential_fire' | 'verified_incident';
+export interface EvidenceItem {
+  source: string; kind: 'movement' | 'camera' | 'thermal' | 'smoke' | 'temperature' | 'satellite';
+  provenance: Provenance; timestamp_utc: string; confidence: number;
+  stance: 'supports' | 'contradicts' | 'neutral'; summary: string;
+}
+export interface WildlifeAnomaly {
+  id: string; state: EventState; provenance: Provenance;
+  species: string | null; detections: number; heading_deg: number | null;
+  speed_m_s: number | null; anomaly_score: number; baseline_note: string;
+  location: { row: number; col: number }; last_seen_utc: string;
+  evidence: EvidenceItem[];
+  log: { step: number; label: string; at_utc: string; actor: 'system' | 'operator' }[];
+}</pre></div>
+</div></section>
+
+<section class="band" id="build"><div class="wrap">
+<h2>Build order: shell and map first, then one mode at a time</h2>
+<p class="sub">Each step ends in something that can be demoed. Hours are estimates for one developer, plus AI help.</p>
+<div class="steps">
+<div><b>Step 1 · ~2 h</b><p><strong>Vite scaffold, tokens, AppShell, TopBar, ModeRail, RunModeBadge, hash routing.</strong> Write the design tokens in Tailwind v4 <code>@theme</code> and commit them first, so Antigravity's output inherits them.</p></div>
+<div><b>Step 2 · ~3 h</b><p><strong>MapCanvas + GridLayer + LayerManager + legend from mock JSON.</strong> Kavy or Thakur run a one-off script that turns <code>terrain.csv</code> into <code>grid.geojson</code> (cell polygons in EPSG:4326). This is the riskiest step, so start it first.</p></div>
+<div><b>Step 3 · ~2 h</b><p><strong>Mission Control:</strong> AttentionQueue, DetectionLayer with 1 km footprints, TimelineScrubber over the 2021 replay, ConditionsStrip.</p></div>
+<div><b>Step 4 · ~3 h</b><p><strong>Wildlife mode:</strong> simulated tracks, devices, AnomalyDetail, InvestigationLog with the state machine. This is the distinctive feature, so give it real polish.</p></div>
+<div><b>Step 5 · ~3 h</b><p><strong>Scenario Lab:</strong> inputs, isochrone playback, StrategyCompare. The display only needs arrival-time per cell. If the model is late, a rule-based spread mock keeps the UI demoable.</p></div>
+<div><b>Step 6 · ~2 h</b><p><strong>Fire and Resources panels</strong> (FactorBars, UnitTable, CoverageGauge), then the Data and health table.</p></div>
+<div><b>Step 7 · rest</b><p><strong>Swap mocks for real services, add empty, loading and error states, check tablet width, rehearse the demo path.</strong></p></div>
+</div>
+</div></section>
+
+<section class="band" id="decide"><div class="wrap">
+<h2>Decisions needed before Step 2</h2>
+<ol class="dec">
+<li><span class="k">Basemap:</span> offline hillshade (recommended), or satellite tiles from a confirmed provider and key.</li>
+<li><span class="k">Who builds <code>grid.geojson</code>:</span> one script from the data pack. Proposed owner is Kavy or Thakur, since rasterio is already in the pipeline.</li>
+<li><span class="k">Spread output format:</span> per-cell arrival time in minutes (best for isochrones), or burning or not burning per step.</li>
+<li><span class="k">Wildlife synthetic generator:</span> frontend fixtures, or a backend endpoint that returns <code>provenance: 'simulated'</code>. Either way, the badge must come from the data, not be hard-coded in the UI.</li>
+<li><span class="k">Demo region framing:</span> label the area "Nilgiris study area · 6.4 km", not a named reserve, unless we've checked the exact boundary it falls in.</li>
+</ol>
+<p class="foot" style="margin-top:24px">This proposal is based on the repo as of 19 Dec 2026 18:30 IST. No frontend code exists yet, and nothing on this page has been built or tested.</p>
+</div></section>
+
+<script>
+{
+const C={bg:'#0c0e10',p:'#15181b',p2:'#1b1f23',ln:'#2b3137',ink:'#e8eaec',mu:'#9aa3ab',dim:'#6f7880',cy:'#4cc3d9',am:'#e0a63a',or:'#e5743a',rd:'#e0483e',vg:'#5f8f62',ye:'#e0c35a'};
+const svg=document.getElementById('wf');
+const t=(x,y,s,o={})=>`<text x="${x}" y="${y}" fill="${o.f||C.ink}" font-size="${o.s||13}" font-weight="${o.w||400}" font-family="${o.m?'IBM Plex Mono,monospace':'IBM Plex Sans,sans-serif'}"${o.a?` text-anchor="${o.a}"`:''}>${s}</text>`;
+const r=(x,y,w,h,f,o={})=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"${o.s?` stroke="${o.s}" stroke-width="${o.sw||1}"`:''}${o.d?` stroke-dasharray="${o.d}"`:''}${o.rx?` rx="${o.rx}"`:''}${o.op?` opacity="${o.op}"`:''}/>`;
+let g='';
+g+=`<defs><clipPath id="mc"><rect x="56" y="104" width="1040" height="560"/></clipPath><pattern id="hat" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#0c0e10" stroke-width="2.4"/></pattern><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${C.am}"/></marker><marker id="aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${C.ink}"/></marker></defs>`;
+g+=r(0,0,1440,880,C.bg);
+// top bar
+g+=r(0,0,1440,48,C.p)+`<line x1="0" y1="48" x2="1440" y2="48" stroke="${C.ln}"/>`;
+g+=`<path d="M20 34 L28 14 L36 34 Z" fill="none" stroke="${C.or}" stroke-width="2"/>`+t(48,30,'THE FIRELINE',{w:700,s:15});
+g+=t(200,30,'Nilgiris study area · 6.4 km',{f:C.mu});
+g+=r(420,14,150,22,'none',{s:C.am,rx:2})+t(495,30,'REPLAY · 2021 DATA',{f:C.am,s:11,w:600,a:'middle'});
+g+=r(580,14,104,22,'none',{s:C.am,rx:2})+t(632,30,'SIMULATED',{f:C.am,s:11,w:600,a:'middle'});
+g+=t(1250,30,'2021-03-14 14:20 UTC',{m:1,f:C.mu,a:'end'});
+g+=`<circle cx="1300" cy="24" r="9" fill="none" stroke="${C.mu}"/><circle cx="1306" cy="17" r="4" fill="${C.or}"/>`;
+g+=`<circle cx="1360" cy="24" r="13" fill="${C.p2}" stroke="${C.ln}"/>`+t(1360,29,'OP',{s:11,a:'middle',f:C.mu})+t(1412,29,'▾',{f:C.mu,a:'middle'});
+// rail
+g+=r(0,48,56,832,C.p)+`<line x1="56" y1="48" x2="56" y2="880" stroke="${C.ln}"/>`;
+['Ctrl','Wild','Fire','Res','Scen','Data'].forEach((s,i)=>{const y=76+i*58;g+=r(10,y-18,36,36,i?'none':C.p2,{rx:3,s:i?null:C.ln})+t(28,y+5,s,{s:10,a:'middle',f:i?C.dim:C.ink,w:i?400:600});if(!i)g+=r(0,y-18,2,36,C.or);});
+// status strip
+const k=[['Incidents (verified)','0','none verified'],['Awaiting operator','1','potential fire'],['Wildlife anomalies','3','1 investigating'],['Sensors reporting','14 / 22','8 no response'],['Units available','4 / 7','3 assigned'],['Landscape risk','High','conf. medium']];
+k.forEach((a,i)=>{const x=56+i*230.67;g+=r(x,48,230.67,56,C.p)+`<line x1="${x}" y1="48" x2="${x}" y2="104" stroke="${C.ln}"/>`+t(x+16,68,a[0],{s:11,f:C.mu})+t(x+16,93,a[1],{s:20,w:600,f:i==1?C.or:i==5?C.or:C.ink})+t(x+214,93,a[2],{s:11,f:C.dim,a:'end'});});
+g+=`<line x1="56" y1="104" x2="1440" y2="104" stroke="${C.ln}"/>`;
+// map: hillshade-ish base + risk grid
+let m=`<g clip-path="url(#mc)">`+r(56,104,1040,560,'#1a1e1b');
+for(let i=0;i<14;i++)m+=`<path d="M56 ${150+i*40} C 300 ${120+i*42}, 600 ${190+i*36}, 1096 ${130+i*41}" stroke="#232a25" stroke-width="1" fill="none"/>`;
+const cs=32;
+for(let y=0;y<18;y++)for(let x=0;x<33;x++){
+ const px=56+x*cs,py=104+y*cs;
+ const d=Math.hypot(x-21,y-6),d2=Math.hypot(x-8,y-13);
+ const v=Math.max(0,1-d/12)*.9+Math.max(0,1-d2/9)*.55+.12*Math.sin(x*.7+y*.4);
+ const col=v>.72?C.rd:v>.5?C.or:v>.3?C.ye:C.vg;
+ m+=r(px,py,cs-1,cs-1,col,{op:v>.3?.5:.22});
+ if((x>27||y>14)&&v>.3)m+=r(px,py,cs-1,cs-1,'url(#hat)',{op:.9});
+}
+// consequence outline (asset)
+m+=`<path d="M760 520 L900 500 L940 600 L800 640 Z" fill="none" stroke="#8fb3d9" stroke-width="1.5" stroke-dasharray="2 3"/>`+t(812,574,'Settlement (asset)',{s:12,f:'#8fb3d9'});
+// uncovered
+m+=r(600,140,130,100,'none',{s:C.rd,sw:1.5,d:'6 4'})+r(600,112,214,24,C.p,{s:C.rd,rx:2})+t(608,129,'Uncovered: no unit within 30 min',{s:12,f:'#ff8a80',w:600});
+// detection 1km footprint
+m+=r(700,250,162,162,'none',{s:C.ink,sw:1.5,d:'5 4'})+`<circle cx="781" cy="331" r="5" fill="${C.or}" stroke="${C.ink}"/>`;
+m+=r(868,262,200,52,C.p,{s:C.ln,rx:3})+t(878,282,'MODIS detection · 1 km footprint',{s:12,w:600})+t(878,302,'conf. 62% · 08:25 UTC · historical',{s:11,f:C.mu});
+// wildlife track
+m+=`<path d="M210 520 C 260 470, 300 470, 340 430 S 420 360, 470 330" fill="none" stroke="${C.am}" stroke-width="2.5" marker-end="url(#ah)"/>`;
+m+=`<path d="M140 420 C 180 400, 230 440, 200 470 S 120 470, 140 420 Z" fill="${C.am}" opacity=".08" stroke="${C.am}" stroke-dasharray="3 4"/>`+t(110,404,'Usual range (baseline)',{s:11,f:C.am});
+m+=r(380,470,226,52,C.p,{s:C.am,rx:3})+t(390,490,'Wildlife anomaly · Investigating',{s:12,w:600,f:C.am})+t(390,510,'score 0.81 · 12 detections · SIMULATED',{s:11,f:C.mu});
+// devices
+[[520,300,'CAM-04'],[560,410,'CAM-07']].forEach(a=>{m+=r(a[0]-7,a[1]-7,14,14,'none',{s:C.cy,sw:2})+t(a[0]+12,a[1]+4,a[2],{s:11,f:C.cy});});
+[[480,250],[600,350],[430,420]].forEach((a,i)=>{m+=`<circle cx="${a[0]}" cy="${a[1]}" r="5" fill="${C.cy}"/>`;if(!i)m+=`<circle cx="${a[0]}" cy="${a[1]}" r="16" fill="none" stroke="${C.cy}" stroke-dasharray="3 3"/>`+t(a[0]-14,a[1]-22,'Sampling requested (sim)',{s:11,f:C.cy});});
+// units
+[[300,220,'E-2 · ETA 14 min'],[950,450,'E-5 · assigned'],[180,600,'W-1 · water']].forEach(a=>{m+=`<path d="M${a[0]} ${a[1]-9} L${a[0]+8} ${a[1]+7} L${a[0]-8} ${a[1]+7} Z" fill="${C.ink}"/>`+t(a[0]+14,a[1]+5,a[2],{s:11,f:C.ink});});
+m+=`</g>`;
+g+=m;
+// map chrome
+g+=r(72,120,96,32,C.p,{s:C.ln,rx:3})+t(86,141,'Layers',{s:12})+r(136,128,22,16,C.p2,{rx:2})+t(147,140,'5',{s:11,a:'middle'});
+g+=r(1048,120,32,64,C.p,{s:C.ln,rx:3})+t(1064,142,'+',{a:'middle',s:16})+t(1064,174,'−',{a:'middle',s:16});
+g+=r(912,196,168,50,C.p,{s:C.ln,rx:3})+`<line x1="928" y1="228" x2="958" y2="212" stroke="${C.ink}" stroke-width="2" marker-end="url(#aw)"/>`+t(968,216,'Wind 4.2 m/s',{s:12,w:600})+t(968,234,'from 245° · area-wide',{s:11,f:C.mu});
+g+=r(72,560,244,90,C.p,{s:C.ln,rx:3})+t(84,580,'Ignition risk (modelled)',{s:12,w:600});
+[[C.vg,'Low'],[C.ye,'Mod'],[C.or,'High'],[C.rd,'Crit']].forEach((a,i)=>{g+=r(84+i*56,590,52,12,a[0],{op:.75})+t(84+i*56,618,a[1],{s:11,f:C.mu});});
+g+=r(84,628,12,12,C.or,{op:.5})+r(84,628,12,12,'url(#hat)')+t(102,639,'hatched = low confidence',{s:11,f:C.mu});
+// right panel
+g+=r(1096,104,344,560,C.p)+`<line x1="1096" y1="104" x2="1096" y2="664" stroke="${C.ln}"/>`;
+g+=t(1114,132,'Attention queue',{w:600,s:15})+t(1422,132,'4',{f:C.mu,a:'end'});
+const q=[[C.or,'POTENTIAL FIRE','Cell 41,22 · ridge NE','Thermal cam supports · smoke sensor no data','Awaiting operator verification'],[C.am,'INVESTIGATING','Wildlife anomaly W-03','2 devices requested · 1 responded','SIMULATED'],[C.or,'HIGH RISK','Grass slope, cells 18–24','RH 22% · slope 24° · conf. medium','Modelled'],[C.dim,'NO RESPONSE','Sensor TMP-07','Last packet 3 h ago','Simulated device']];
+q.forEach((a,i)=>{const y=150+i*102;g+=r(1112,y,312,92,i?C.p2:'#24201b',{s:i?C.ln:C.or,rx:3})+r(1124,y+12,0,0,'none')+t(1124,y+26,a[1],{s:11,w:600,f:a[0]})+t(1124,y+48,a[2],{s:14,w:600})+t(1124,y+66,a[3],{s:12,f:C.mu})+t(1124,y+83,a[4],{s:11,f:i==1||i==3?C.am:C.dim});});
+g+=r(1112,568,148,44,C.or,{rx:3})+t(1186,595,'Review evidence',{s:13,w:600,f:'#111',a:'middle'})+r(1268,568,156,44,'none',{s:C.ln,rx:3})+t(1346,595,'Dismiss with reason',{s:13,a:'middle',f:C.mu});
+// timeline band
+g+=r(56,664,1384,56,C.p)+`<line x1="56" y1="664" x2="1440" y2="664" stroke="${C.ln}"/><line x1="56" y1="720" x2="1440" y2="720" stroke="${C.ln}"/>`;
+g+=r(72,678,28,28,C.p2,{s:C.ln,rx:3})+`<path d="M82 686 L92 692 L82 698 Z" fill="${C.ink}"/>`;
+g+=`<line x1="120" y1="692" x2="1400" y2="692" stroke="${C.ln}" stroke-width="4"/>`;
+for(let i=0;i<=24;i++){const x=120+i*53.33;g+=`<line x1="${x}" y1="686" x2="${x}" y2="698" stroke="${C.dim}"/>`;}
+[[160,C.or],[420,C.am],[620,C.am],[880,C.or]].forEach(a=>g+=`<circle cx="${a[0]}" cy="692" r="4" fill="${a[1]}"/>`);
+g+=`<line x1="120" y1="692" x2="1080" y2="692" stroke="${C.mu}" stroke-width="4"/><rect x="1080" y="680" width="3" height="24" fill="${C.ink}"/>`;
+g+=t(120,714,'Mar 13 14:00',{s:11,f:C.dim,m:1})+t(1080,714,'Mar 14 14:20',{s:11,f:C.ink,m:1,a:'middle'})+t(1400,714,'replay end',{s:11,f:C.dim,a:'end'});
+// bottom row
+g+=r(56,720,1384,160,C.bg);
+g+=t(72,748,'Conditions · area-wide',{w:600,s:14});
+[['Temp','31.4 °C'],['Humidity','22 %'],['Wind','4.2 m/s · 245°'],['Soil moisture (modelled)','0.12 m³/m³']].forEach((a,i)=>{const x=72+(i%2)*190,y=780+Math.floor(i/2)*48;g+=t(x,y,a[0],{s:11,f:C.mu})+t(x,y+20,a[1],{s:16,w:600});});
+g+=`<line x1="470" y1="736" x2="470" y2="864" stroke="${C.ln}"/>`;
+g+=t(490,748,'Mean ignition risk · 72 h',{w:600,s:14});
+let pts=[];for(let i=0;i<=40;i++){const x=490+i*12.5,y=850-(28+i*1.3+14*Math.sin(i*.45));pts.push(`${x},${y.toFixed(1)}`);}
+g+=`<polyline points="${pts.join(' ')}" fill="none" stroke="${C.or}" stroke-width="2"/><line x1="490" y1="850" x2="990" y2="850" stroke="${C.ln}"/>`+t(990,866,'now',{s:11,f:C.dim,a:'end'});
+g+=`<line x1="1012" y1="736" x2="1012" y2="864" stroke="${C.ln}"/>`;
+g+=t(1030,748,'Event log',{w:600,s:14});
+[['14:18','Thermal CAM-04 frame: hot spot, conf 0.71 (sim)'],['14:06','Sampling requested: CAM-04, TMP-07'],['13:58','W-03 movement anomaly, score 0.81'],['08:25','MODIS detection, conf 62% (historical)']].forEach((a,i)=>{const y=776+i*24;g+=t(1030,y,a[0],{s:11,m:1,f:C.dim})+t(1078,y,a[1],{s:12,f:C.mu});});
+svg.innerHTML=g;
+
+const sw=[['--bg','#111315','Ground','App background'],['--s1','#171a1d','Panel','Panels, bars'],['--line','#2b3137','Rule','1 px dividers'],['--ink','#e8eaec','Ink','Primary text'],['--mute','#9aa3ab','Muted','Labels, secondary'],['--veg','#5f8f62','Vegetation','Land cover, low risk, safe'],['--cyan','#4cc3d9','Telemetry','Sensors, cameras, links'],['--amber','#e0a63a','Unusual','Anomalies, simulated badge'],['--orange','#e5743a','Elevated','High risk, potential fire'],['--red','#e0483e','Critical','Critical risk, verified incident only'],['--blue','#4a8fd6','Water','Water, moisture'],['asset','#8fb3d9','Assets','Consequence outlines']];
+document.getElementById('swatches').innerHTML=sw.map(s=>`<div><i style="background:${s[1]}"></i><p><b>${s[2]}</b> · ${s[3]}<small>${s[0]} ${s[1]}</small></p></div>`).join('');
+
+const btn=document.getElementById('copyTypes');
+btn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('typesCode').textContent);btn.textContent='Copied';}catch(e){btn.textContent='Select and copy';}setTimeout(()=>btn.textContent='Copy',1600);});
+}
+</script>
+</body>
+</html>

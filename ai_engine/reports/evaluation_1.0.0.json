@@ -1,0 +1,609 @@
+{
+  "model": "wildlife_iforest 1.0.0",
+  "data": "kruger",
+  "data_matches_training_file": true,
+  "A_heldout_real": {
+    "what": "alert rates on real tracks of animals never seen in training (no labels: not a false-positive rate)",
+    "test_individuals": [
+      "AM110",
+      "AM254",
+      "AM255",
+      "AM307"
+    ],
+    "windows": 92426,
+    "classification_counts": {
+      "normal": 88128,
+      "unusual": 3408,
+      "anomalous": 890
+    },
+    "unusual_or_above_rate": 0.0465,
+    "anomalous_rate": 0.0096,
+    "expected_if_no_shift": {
+      "unusual_or_above": 0.05,
+      "anomalous": 0.01
+    },
+    "per_animal_unusual_or_above_rate": {
+      "AM110": 0.0471,
+      "AM254": 0.0447,
+      "AM255": 0.0451,
+      "AM307": 0.05
+    },
+    "pattern_counts_non_normal": {
+      "unusual_feature_combination": 3515,
+      "range_departure": 628,
+      "unusual_activity_for_time_of_day": 79,
+      "rapid_directed_movement": 72,
+      "erratic_fast_movement": 4
+    },
+    "inference_us_per_window_with_explanations": 25.3
+  },
+  "B_synthetic_injection": {
+    "what": "SYNTHETIC anomalies injected into real held-out tracks. Measures sensitivity to these defined patterns; it is not real-world accuracy.",
+    "kinds": {
+      "flight_strong": {
+        "k": 3.0,
+        "hours": 2.0,
+        "mode": "directed",
+        "night": false
+      },
+      "flight_moderate": {
+        "k": 1.5,
+        "hours": 3.0,
+        "mode": "directed",
+        "night": false
+      },
+      "erratic": {
+        "k": 2.0,
+        "hours": 2.0,
+        "mode": "erratic",
+        "night": false
+      },
+      "night_movement": {
+        "k": 1.5,
+        "hours": 2.0,
+        "mode": "directed",
+        "night": true
+      }
+    },
+    "events": 549,
+    "labels": "window positive if its 3 h window overlaps an event; next 24 h ignored; all else negative (negatives are real data and may contain real anomalies)",
+    "overall": {
+      "n": 71398,
+      "positives": 5500,
+      "base_rate": 0.077,
+      "roc_auc": 0.8697,
+      "pr_auc": 0.3942,
+      "unusual": {
+        "threshold": 0.55517,
+        "precision": 0.4447,
+        "recall": 0.4416,
+        "f1": 0.4432,
+        "false_positive_rate": 0.046,
+        "confusion_matrix": {
+          "tp": 2429,
+          "fp": 3033,
+          "fn": 3071,
+          "tn": 62865
+        }
+      },
+      "anomalous": {
+        "threshold": 0.60926,
+        "precision": 0.5573,
+        "recall": 0.1449,
+        "f1": 0.23,
+        "false_positive_rate": 0.0096,
+        "confusion_matrix": {
+          "tp": 797,
+          "fp": 633,
+          "fn": 4703,
+          "tn": 65265
+        }
+      }
+    },
+    "per_kind": {
+      "erratic": {
+        "n": 67189,
+        "positives": 1291,
+        "base_rate": 0.0192,
+        "roc_auc": 0.8244,
+        "pr_auc": 0.0921,
+        "unusual": {
+          "threshold": 0.55517,
+          "precision": 0.1304,
+          "recall": 0.3524,
+          "f1": 0.1904,
+          "false_positive_rate": 0.046,
+          "confusion_matrix": {
+            "tp": 455,
+            "fp": 3033,
+            "fn": 836,
+            "tn": 62865
+          }
+        },
+        "anomalous": {
+          "threshold": 0.60926,
+          "precision": 0.0813,
+          "recall": 0.0434,
+          "f1": 0.0566,
+          "false_positive_rate": 0.0096,
+          "confusion_matrix": {
+            "tp": 56,
+            "fp": 633,
+            "fn": 1235,
+            "tn": 65265
+          }
+        }
+      },
+      "flight_moderate": {
+        "n": 67467,
+        "positives": 1569,
+        "base_rate": 0.0233,
+        "roc_auc": 0.8641,
+        "pr_auc": 0.1175,
+        "unusual": {
+          "threshold": 0.55517,
+          "precision": 0.1554,
+          "recall": 0.3556,
+          "f1": 0.2163,
+          "false_positive_rate": 0.046,
+          "confusion_matrix": {
+            "tp": 558,
+            "fp": 3033,
+            "fn": 1011,
+            "tn": 62865
+          }
+        },
+        "anomalous": {
+          "threshold": 0.60926,
+          "precision": 0.1245,
+          "recall": 0.0574,
+          "f1": 0.0785,
+          "false_positive_rate": 0.0096,
+          "confusion_matrix": {
+            "tp": 90,
+            "fp": 633,
+            "fn": 1479,
+            "tn": 65265
+          }
+        }
+      },
+      "flight_strong": {
+        "n": 67236,
+        "positives": 1338,
+        "base_rate": 0.0199,
+        "roc_auc": 0.9403,
+        "pr_auc": 0.3996,
+        "unusual": {
+          "threshold": 0.55517,
+          "precision": 0.2526,
+          "recall": 0.7661,
+          "f1": 0.3799,
+          "false_positive_rate": 0.046,
+          "confusion_matrix": {
+            "tp": 1025,
+            "fp": 3033,
+            "fn": 313,
+            "tn": 62865
+          }
+        },
+        "anomalous": {
+          "threshold": 0.60926,
+          "precision": 0.4903,
+          "recall": 0.4552,
+          "f1": 0.4721,
+          "false_positive_rate": 0.0096,
+          "confusion_matrix": {
+            "tp": 609,
+            "fp": 633,
+            "fn": 729,
+            "tn": 65265
+          }
+        }
+      },
+      "night_movement": {
+        "n": 67200,
+        "positives": 1302,
+        "base_rate": 0.0194,
+        "roc_auc": 0.8491,
+        "pr_auc": 0.0846,
+        "unusual": {
+          "threshold": 0.55517,
+          "precision": 0.1142,
+          "recall": 0.3003,
+          "f1": 0.1655,
+          "false_positive_rate": 0.046,
+          "confusion_matrix": {
+            "tp": 391,
+            "fp": 3033,
+            "fn": 911,
+            "tn": 62865
+          }
+        },
+        "anomalous": {
+          "threshold": 0.60926,
+          "precision": 0.0622,
+          "recall": 0.0323,
+          "f1": 0.0425,
+          "false_positive_rate": 0.0096,
+          "confusion_matrix": {
+            "tp": 42,
+            "fp": 633,
+            "fn": 1260,
+            "tn": 65265
+          }
+        }
+      }
+    }
+  },
+  "C_firms_weak_validation": {
+    "what": "Correlational check against REAL satellite fire detections (NASA FIRMS MODIS C6.1, confidence >= 30). Not labels: elephants may ignore or approach fires; many Kruger fires are prescribed burns; MODIS sees ~4 overpasses/day at 1 km.",
+    "fire_detections_used": 2788,
+    "bbox": [
+      -25.626,
+      -23.729,
+      30.813,
+      32.254
+    ],
+    "saved_model_on_test_animals": {
+      "lookback_24h": {
+        "by_distance": [
+          {
+            "distance_km": "0-2",
+            "windows": 60,
+            "unusual_or_above_rate": 0.0667,
+            "unusual_rate_ci95": [
+              0.0262,
+              0.1593
+            ],
+            "anomalous_rate": 0.0333,
+            "anomalous_rate_ci95": [
+              0.0092,
+              0.1136
+            ]
+          },
+          {
+            "distance_km": "2-5",
+            "windows": 197,
+            "unusual_or_above_rate": 0.0203,
+            "unusual_rate_ci95": [
+              0.0079,
+              0.051
+            ],
+            "anomalous_rate": 0.0,
+            "anomalous_rate_ci95": [
+              0.0,
+              0.0191
+            ]
+          },
+          {
+            "distance_km": "5-10",
+            "windows": 508,
+            "unusual_or_above_rate": 0.0197,
+            "unusual_rate_ci95": [
+              0.0107,
+              0.0359
+            ],
+            "anomalous_rate": 0.0059,
+            "anomalous_rate_ci95": [
+              0.002,
+              0.0172
+            ]
+          },
+          {
+            "distance_km": "10-20",
+            "windows": 1781,
+            "unusual_or_above_rate": 0.0387,
+            "unusual_rate_ci95": [
+              0.0307,
+              0.0487
+            ],
+            "anomalous_rate": 0.0079,
+            "anomalous_rate_ci95": [
+              0.0047,
+              0.0132
+            ]
+          },
+          {
+            "distance_km": "20-none within 20 / no fire",
+            "windows": 89880,
+            "unusual_or_above_rate": 0.0469,
+            "unusual_rate_ci95": [
+              0.0455,
+              0.0483
+            ],
+            "anomalous_rate": 0.0097,
+            "anomalous_rate_ci95": [
+              0.0091,
+              0.0104
+            ]
+          }
+        ],
+        "near_definition": "fire within 5 km",
+        "far_definition": "no fire within 20 km",
+        "mann_whitney_near_gt_far": {
+          "U": 12039852.0,
+          "p_value": 0.11959842605478999,
+          "n_near": 257,
+          "n_far": 89880,
+          "median_score_near": 0.46062,
+          "median_score_far": 0.45848
+        },
+        "month_matched_unusual_rate_difference": {
+          "near_minus_far": -0.0126,
+          "months_used": 3,
+          "note": "same-month comparison removes seasonal confounding"
+        }
+      },
+      "lookback_48h": {
+        "by_distance": [
+          {
+            "distance_km": "0-2",
+            "windows": 136,
+            "unusual_or_above_rate": 0.0515,
+            "unusual_rate_ci95": [
+              0.0252,
+              0.1024
+            ],
+            "anomalous_rate": 0.0147,
+            "anomalous_rate_ci95": [
+              0.004,
+              0.052
+            ]
+          },
+          {
+            "distance_km": "2-5",
+            "windows": 374,
+            "unusual_or_above_rate": 0.0294,
+            "unusual_rate_ci95": [
+              0.0165,
+              0.0519
+            ],
+            "anomalous_rate": 0.0027,
+            "anomalous_rate_ci95": [
+              0.0005,
+              0.015
+            ]
+          },
+          {
+            "distance_km": "5-10",
+            "windows": 681,
+            "unusual_or_above_rate": 0.0338,
+            "unusual_rate_ci95": [
+              0.0226,
+              0.0502
+            ],
+            "anomalous_rate": 0.0059,
+            "anomalous_rate_ci95": [
+              0.0023,
+              0.015
+            ]
+          },
+          {
+            "distance_km": "10-20",
+            "windows": 3002,
+            "unusual_or_above_rate": 0.0453,
+            "unusual_rate_ci95": [
+              0.0384,
+              0.0533
+            ],
+            "anomalous_rate": 0.0097,
+            "anomalous_rate_ci95": [
+              0.0067,
+              0.0138
+            ]
+          },
+          {
+            "distance_km": "20-none within 20 / no fire",
+            "windows": 88233,
+            "unusual_or_above_rate": 0.0467,
+            "unusual_rate_ci95": [
+              0.0453,
+              0.0481
+            ],
+            "anomalous_rate": 0.0097,
+            "anomalous_rate_ci95": [
+              0.0091,
+              0.0103
+            ]
+          }
+        ],
+        "near_definition": "fire within 5 km",
+        "far_definition": "no fire within 20 km",
+        "mann_whitney_near_gt_far": {
+          "U": 23815000.0,
+          "p_value": 0.01128759705182985,
+          "n_near": 510,
+          "n_far": 88233,
+          "median_score_near": 0.46081,
+          "median_score_far": 0.45844
+        },
+        "month_matched_unusual_rate_difference": {
+          "near_minus_far": -0.0176,
+          "months_used": 4,
+          "note": "same-month comparison removes seasonal confounding"
+        }
+      }
+    },
+    "out_of_fold_all_animals": {
+      "note": "same pipeline/hyperparameters, 7 folds of 2 animals; thresholds = pooled out-of-fold p95/p99",
+      "lookback_24h": {
+        "by_distance": [
+          {
+            "distance_km": "0-2",
+            "windows": 66,
+            "unusual_or_above_rate": 0.0909,
+            "unusual_rate_ci95": [
+              0.0423,
+              0.1845
+            ],
+            "anomalous_rate": 0.0303,
+            "anomalous_rate_ci95": [
+              0.0083,
+              0.1039
+            ]
+          },
+          {
+            "distance_km": "2-5",
+            "windows": 561,
+            "unusual_or_above_rate": 0.0321,
+            "unusual_rate_ci95": [
+              0.0204,
+              0.0501
+            ],
+            "anomalous_rate": 0.0018,
+            "anomalous_rate_ci95": [
+              0.0003,
+              0.01
+            ]
+          },
+          {
+            "distance_km": "5-10",
+            "windows": 2068,
+            "unusual_or_above_rate": 0.0358,
+            "unusual_rate_ci95": [
+              0.0286,
+              0.0447
+            ],
+            "anomalous_rate": 0.0077,
+            "anomalous_rate_ci95": [
+              0.0048,
+              0.0125
+            ]
+          },
+          {
+            "distance_km": "10-20",
+            "windows": 5721,
+            "unusual_or_above_rate": 0.0549,
+            "unusual_rate_ci95": [
+              0.0493,
+              0.0611
+            ],
+            "anomalous_rate": 0.0128,
+            "anomalous_rate_ci95": [
+              0.0102,
+              0.016
+            ]
+          },
+          {
+            "distance_km": "20-none within 20 / no fire",
+            "windows": 277350,
+            "unusual_or_above_rate": 0.05,
+            "unusual_rate_ci95": [
+              0.0492,
+              0.0509
+            ],
+            "anomalous_rate": 0.01,
+            "anomalous_rate_ci95": [
+              0.0096,
+              0.0103
+            ]
+          }
+        ],
+        "near_definition": "fire within 5 km",
+        "far_definition": "no fire within 20 km",
+        "mann_whitney_near_gt_far": {
+          "U": 84615246.0,
+          "p_value": 0.8775607353220569,
+          "n_near": 627,
+          "n_far": 277350,
+          "median_score_near": 0.45872,
+          "median_score_far": 0.4602
+        },
+        "month_matched_unusual_rate_difference": {
+          "near_minus_far": -0.0104,
+          "months_used": 4,
+          "note": "same-month comparison removes seasonal confounding"
+        }
+      },
+      "lookback_48h": {
+        "by_distance": [
+          {
+            "distance_km": "0-2",
+            "windows": 160,
+            "unusual_or_above_rate": 0.0688,
+            "unusual_rate_ci95": [
+              0.0388,
+              0.1189
+            ],
+            "anomalous_rate": 0.0125,
+            "anomalous_rate_ci95": [
+              0.0034,
+              0.0444
+            ]
+          },
+          {
+            "distance_km": "2-5",
+            "windows": 1112,
+            "unusual_or_above_rate": 0.0432,
+            "unusual_rate_ci95": [
+              0.0327,
+              0.0568
+            ],
+            "anomalous_rate": 0.0072,
+            "anomalous_rate_ci95": [
+              0.0036,
+              0.0141
+            ]
+          },
+          {
+            "distance_km": "5-10",
+            "windows": 3078,
+            "unusual_or_above_rate": 0.0439,
+            "unusual_rate_ci95": [
+              0.0372,
+              0.0517
+            ],
+            "anomalous_rate": 0.0062,
+            "anomalous_rate_ci95": [
+              0.004,
+              0.0096
+            ]
+          },
+          {
+            "distance_km": "10-20",
+            "windows": 9055,
+            "unusual_or_above_rate": 0.0544,
+            "unusual_rate_ci95": [
+              0.05,
+              0.0593
+            ],
+            "anomalous_rate": 0.0129,
+            "anomalous_rate_ci95": [
+              0.0108,
+              0.0155
+            ]
+          },
+          {
+            "distance_km": "20-none within 20 / no fire",
+            "windows": 272361,
+            "unusual_or_above_rate": 0.0499,
+            "unusual_rate_ci95": [
+              0.0491,
+              0.0508
+            ],
+            "anomalous_rate": 0.01,
+            "anomalous_rate_ci95": [
+              0.0096,
+              0.0103
+            ]
+          }
+        ],
+        "near_definition": "fire within 5 km",
+        "far_definition": "no fire within 20 km",
+        "mann_whitney_near_gt_far": {
+          "U": 167549526.0,
+          "p_value": 0.97820679764088,
+          "n_near": 1272,
+          "n_far": 272361,
+          "median_score_near": 0.45853,
+          "median_score_far": 0.46017
+        },
+        "month_matched_unusual_rate_difference": {
+          "near_minus_far": -0.0062,
+          "months_used": 8,
+          "note": "same-month comparison removes seasonal confounding"
+        }
+      }
+    }
+  }
+}

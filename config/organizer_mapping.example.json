@@ -1,0 +1,43 @@
+{
+  "template": true,
+  "notes": "Column names are illustrative, not claimed organiser fields. Replace all placeholders from the actual data dictionary. Copy optional source fields explicitly with their correct semantics.",
+  "manifest": {
+    "schema_version": "1.0",
+    "scenario_id": "organizer_scenario_01",
+    "grid": {
+      "rows": 64, "cols": 64, "cell_size_m": 100,
+      "crs": "REPLACE_WITH_PROJECTED_METRE_CRS",
+      "west_m": null, "north_m": null,
+      "row_direction": "south", "col_direction": "east"
+    },
+    "step_seconds": 600,
+    "start_date": "REPLACE_YYYY-MM-DD",
+    "end_date": "REPLACE_YYYY-MM-DD",
+    "weather": {"native_interval_seconds": 600, "spatial_scope": "scenario"},
+    "missing_simulation_inputs": ["Review official ignition, fuel and unit constraints before declaring runnable"],
+    "limitations": ["Column mapping alone does not establish semantic or model compatibility"]
+  },
+  "tables": {
+    "terrain.csv": {
+      "source_file": "../data/raw/organizer/terrain.csv",
+      "fields": {
+        "row": {"source": "grid_row", "type": "integer"},
+        "col": {"source": "grid_col", "type": "integer"},
+        "elevation_m": {"source": "elevation_metres", "type": "number"},
+        "slope_deg": {"source": "slope_degrees", "type": "number"},
+        "vegetation_density_fraction": {"source": "vegetation_cover_percent", "type": "number", "scale": 0.01}
+      }
+    },
+    "weather.csv": {
+      "source_file": "../data/raw/organizer/weather.csv",
+      "fields": {
+        "timestamp_utc": {"source": "time_utc"},
+        "scope": {"literal": "scenario"},
+        "temperature_c": {"source": "temperature_celsius", "type": "number"},
+        "relative_humidity_pct": {"source": "relative_humidity_percent", "type": "number"},
+        "wind_speed_m_s": {"source": "wind_speed_kmh", "type": "number", "scale": 0.2777777777777778},
+        "wind_from_deg": {"source": "wind_from_degrees", "type": "number"}
+      }
+    }
+  }
+}

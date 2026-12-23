@@ -1,0 +1,237 @@
+{
+  "model": "wildlife_iforest adapt-kruger-1.0.0",
+  "data": "kruger",
+  "data_matches_training_file": true,
+  "A_heldout_real": {
+    "what": "alert rates on real tracks of animals never seen in training (no labels: not a false-positive rate)",
+    "test_individuals": [
+      "AM110",
+      "AM254",
+      "AM255",
+      "AM307"
+    ],
+    "windows": 25458,
+    "classification_counts": {
+      "normal": 24455,
+      "unusual": 790,
+      "anomalous": 213
+    },
+    "unusual_or_above_rate": 0.0394,
+    "anomalous_rate": 0.0084,
+    "expected_if_no_shift": {
+      "unusual_or_above": 0.05,
+      "anomalous": 0.01
+    },
+    "per_animal_unusual_or_above_rate": {
+      "AM110": 0.0397,
+      "AM254": 0.0319,
+      "AM255": 0.0503,
+      "AM307": 0.0383
+    },
+    "pattern_counts_non_normal": {
+      "unusual_feature_combination": 771,
+      "range_departure": 198,
+      "rapid_directed_movement": 20,
+      "unusual_activity_for_time_of_day": 14
+    },
+    "inference_us_per_window_with_explanations": 55.2
+  },
+  "B_synthetic_injection": {
+    "what": "SYNTHETIC anomalies injected into real held-out tracks. Measures sensitivity to these defined patterns; it is not real-world accuracy.",
+    "kinds": {
+      "flight_strong": {
+        "k": 3.0,
+        "hours": 2.0,
+        "mode": "directed",
+        "night": false
+      },
+      "flight_moderate": {
+        "k": 1.5,
+        "hours": 3.0,
+        "mode": "directed",
+        "night": false
+      },
+      "erratic": {
+        "k": 2.0,
+        "hours": 2.0,
+        "mode": "erratic",
+        "night": false
+      },
+      "night_movement": {
+        "k": 1.5,
+        "hours": 2.0,
+        "mode": "directed",
+        "night": true
+      }
+    },
+    "events": 549,
+    "labels": "window positive if its 3 h window overlaps an event; next 24 h ignored; all else negative (negatives are real data and may contain real anomalies)",
+    "overall": {
+      "n": 20047,
+      "positives": 1421,
+      "base_rate": 0.0709,
+      "roc_auc": 0.891,
+      "pr_auc": 0.4381,
+      "unusual": {
+        "threshold": 0.55585,
+        "precision": 0.4806,
+        "recall": 0.4715,
+        "f1": 0.476,
+        "false_positive_rate": 0.0389,
+        "confusion_matrix": {
+          "tp": 670,
+          "fp": 724,
+          "fn": 751,
+          "tn": 17902
+        }
+      },
+      "anomalous": {
+        "threshold": 0.6099,
+        "precision": 0.5782,
+        "recall": 0.1534,
+        "f1": 0.2425,
+        "false_positive_rate": 0.0085,
+        "confusion_matrix": {
+          "tp": 218,
+          "fp": 159,
+          "fn": 1203,
+          "tn": 18467
+        }
+      }
+    },
+    "per_kind": {
+      "erratic": {
+        "n": 18971,
+        "positives": 345,
+        "base_rate": 0.0182,
+        "roc_auc": 0.8575,
+        "pr_auc": 0.1189,
+        "unusual": {
+          "threshold": 0.55585,
+          "precision": 0.1688,
+          "recall": 0.4261,
+          "f1": 0.2418,
+          "false_positive_rate": 0.0389,
+          "confusion_matrix": {
+            "tp": 147,
+            "fp": 724,
+            "fn": 198,
+            "tn": 17902
+          }
+        },
+        "anomalous": {
+          "threshold": 0.6099,
+          "precision": 0.1067,
+          "recall": 0.0551,
+          "f1": 0.0727,
+          "false_positive_rate": 0.0085,
+          "confusion_matrix": {
+            "tp": 19,
+            "fp": 159,
+            "fn": 326,
+            "tn": 18467
+          }
+        }
+      },
+      "flight_moderate": {
+        "n": 19036,
+        "positives": 410,
+        "base_rate": 0.0215,
+        "roc_auc": 0.8919,
+        "pr_auc": 0.1449,
+        "unusual": {
+          "threshold": 0.55585,
+          "precision": 0.1883,
+          "recall": 0.4098,
+          "f1": 0.2581,
+          "false_positive_rate": 0.0389,
+          "confusion_matrix": {
+            "tp": 168,
+            "fp": 724,
+            "fn": 242,
+            "tn": 17902
+          }
+        },
+        "anomalous": {
+          "threshold": 0.6099,
+          "precision": 0.1543,
+          "recall": 0.0707,
+          "f1": 0.097,
+          "false_positive_rate": 0.0085,
+          "confusion_matrix": {
+            "tp": 29,
+            "fp": 159,
+            "fn": 381,
+            "tn": 18467
+          }
+        }
+      },
+      "flight_strong": {
+        "n": 18951,
+        "positives": 325,
+        "base_rate": 0.0171,
+        "roc_auc": 0.9503,
+        "pr_auc": 0.4935,
+        "unusual": {
+          "threshold": 0.55585,
+          "precision": 0.2627,
+          "recall": 0.7938,
+          "f1": 0.3948,
+          "false_positive_rate": 0.0389,
+          "confusion_matrix": {
+            "tp": 258,
+            "fp": 724,
+            "fn": 67,
+            "tn": 17902
+          }
+        },
+        "anomalous": {
+          "threshold": 0.6099,
+          "precision": 0.5108,
+          "recall": 0.5108,
+          "f1": 0.5108,
+          "false_positive_rate": 0.0085,
+          "confusion_matrix": {
+            "tp": 166,
+            "fp": 159,
+            "fn": 159,
+            "tn": 18467
+          }
+        }
+      },
+      "night_movement": {
+        "n": 18967,
+        "positives": 341,
+        "base_rate": 0.018,
+        "roc_auc": 0.8673,
+        "pr_auc": 0.086,
+        "unusual": {
+          "threshold": 0.55585,
+          "precision": 0.1181,
+          "recall": 0.2845,
+          "f1": 0.167,
+          "false_positive_rate": 0.0389,
+          "confusion_matrix": {
+            "tp": 97,
+            "fp": 724,
+            "fn": 244,
+            "tn": 17902
+          }
+        },
+        "anomalous": {
+          "threshold": 0.6099,
+          "precision": 0.0245,
+          "recall": 0.0117,
+          "f1": 0.0159,
+          "false_positive_rate": 0.0085,
+          "confusion_matrix": {
+            "tp": 4,
+            "fp": 159,
+            "fn": 337,
+            "tn": 18467
+          }
+        }
+      }
+    }
+  }
+}

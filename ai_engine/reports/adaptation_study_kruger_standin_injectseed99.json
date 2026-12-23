@@ -1,0 +1,340 @@
+{
+  "what": "base vs align vs adapted vs scratch on the same held-out target windows, per amount of target training data. A = alert rates on real windows (no labels); B = SYNTHETIC injected anomalies (sensitivity to defined patterns, not real-world accuracy).",
+  "variants": {
+    "base": "base model unchanged",
+    "align": "target reference + recalibrated thresholds",
+    "adapted": "align + trees grown on target data",
+    "scratch": "trained on target data only"
+  },
+  "base_model": "wildlife_iforest 1.0.0",
+  "data": "kruger",
+  "animals": [
+    "AM110",
+    "AM254",
+    "AM255",
+    "AM307"
+  ],
+  "split": "chronological",
+  "test_windows": 25458,
+  "synthetic_windows": 25458,
+  "synthetic_positives": 1421,
+  "expected_if_calibrated": {
+    "unusual_or_above_rate": 0.05,
+    "anomalous_rate": 0.01
+  },
+  "budgets": [
+    {
+      "budget_days": 1.0,
+      "train_windows": 172,
+      "train_seconds": {
+        "align": 0.2,
+        "scratch": 1.8
+      },
+      "results": {
+        "base": {
+          "unusual_or_above_rate": 0.0422,
+          "anomalous_rate": 0.0094,
+          "synthetic_roc_auc": 0.8764,
+          "synthetic_pr_auc": 0.3918,
+          "synthetic_recall_at_unusual": 0.4377,
+          "synthetic_fpr_at_unusual": 0.041,
+          "synthetic_precision_at_unusual": 0.4491,
+          "thresholds": {
+            "unusual": 0.55517,
+            "anomalous": 0.60926
+          }
+        },
+        "align": {
+          "unusual_or_above_rate": 0.0095,
+          "anomalous_rate": 0.0053,
+          "synthetic_roc_auc": 0.8944,
+          "synthetic_pr_auc": 0.4314,
+          "synthetic_recall_at_unusual": 0.1485,
+          "synthetic_fpr_at_unusual": 0.0094,
+          "synthetic_precision_at_unusual": 0.5466,
+          "thresholds": {
+            "unusual": 0.62557,
+            "anomalous": 0.63602
+          }
+        },
+        "adapted": null,
+        "scratch": {
+          "unusual_or_above_rate": 0.0145,
+          "anomalous_rate": 0.0049,
+          "synthetic_roc_auc": 0.9068,
+          "synthetic_pr_auc": 0.4836,
+          "synthetic_recall_at_unusual": 0.2977,
+          "synthetic_fpr_at_unusual": 0.0146,
+          "synthetic_precision_at_unusual": 0.6086,
+          "thresholds": {
+            "unusual": 0.60266,
+            "anomalous": 0.62413
+          }
+        }
+      },
+      "target_trees_used": 0,
+      "note": "only 124 windows in the smallest cross-validation fold (< 256): no new trees grown; using alignment + recalibration only. More target data enables forest augmentation."
+    },
+    {
+      "budget_days": 3.0,
+      "train_windows": 556,
+      "train_seconds": {
+        "align": 0.2,
+        "adapted": 2.3,
+        "scratch": 1.9
+      },
+      "results": {
+        "base": {
+          "unusual_or_above_rate": 0.0422,
+          "anomalous_rate": 0.0094,
+          "synthetic_roc_auc": 0.8764,
+          "synthetic_pr_auc": 0.3918,
+          "synthetic_recall_at_unusual": 0.4377,
+          "synthetic_fpr_at_unusual": 0.041,
+          "synthetic_precision_at_unusual": 0.4491,
+          "thresholds": {
+            "unusual": 0.55517,
+            "anomalous": 0.60926
+          }
+        },
+        "align": {
+          "unusual_or_above_rate": 0.031,
+          "anomalous_rate": 0.0121,
+          "synthetic_roc_auc": 0.9088,
+          "synthetic_pr_auc": 0.4968,
+          "synthetic_recall_at_unusual": 0.4912,
+          "synthetic_fpr_at_unusual": 0.031,
+          "synthetic_precision_at_unusual": 0.547,
+          "thresholds": {
+            "unusual": 0.5629,
+            "anomalous": 0.59445
+          }
+        },
+        "adapted": {
+          "unusual_or_above_rate": 0.0372,
+          "anomalous_rate": 0.0111,
+          "synthetic_roc_auc": 0.912,
+          "synthetic_pr_auc": 0.5228,
+          "synthetic_recall_at_unusual": 0.5616,
+          "synthetic_fpr_at_unusual": 0.038,
+          "synthetic_precision_at_unusual": 0.5299,
+          "thresholds": {
+            "unusual": 0.56656,
+            "anomalous": 0.60472
+          }
+        },
+        "scratch": {
+          "unusual_or_above_rate": 0.033,
+          "anomalous_rate": 0.0091,
+          "synthetic_roc_auc": 0.9114,
+          "synthetic_pr_auc": 0.5347,
+          "synthetic_recall_at_unusual": 0.5496,
+          "synthetic_fpr_at_unusual": 0.0342,
+          "synthetic_precision_at_unusual": 0.5508,
+          "thresholds": {
+            "unusual": 0.58079,
+            "anomalous": 0.62111
+          }
+        }
+      },
+      "target_trees_used": 300,
+      "note": null
+    },
+    {
+      "budget_days": 7.0,
+      "train_windows": 1260,
+      "train_seconds": {
+        "align": 0.2,
+        "adapted": 2.3,
+        "scratch": 2.1
+      },
+      "results": {
+        "base": {
+          "unusual_or_above_rate": 0.0422,
+          "anomalous_rate": 0.0094,
+          "synthetic_roc_auc": 0.8764,
+          "synthetic_pr_auc": 0.3918,
+          "synthetic_recall_at_unusual": 0.4377,
+          "synthetic_fpr_at_unusual": 0.041,
+          "synthetic_precision_at_unusual": 0.4491,
+          "thresholds": {
+            "unusual": 0.55517,
+            "anomalous": 0.60926
+          }
+        },
+        "align": {
+          "unusual_or_above_rate": 0.0569,
+          "anomalous_rate": 0.0216,
+          "synthetic_roc_auc": 0.9081,
+          "synthetic_pr_auc": 0.4873,
+          "synthetic_recall_at_unusual": 0.6228,
+          "synthetic_fpr_at_unusual": 0.0576,
+          "synthetic_precision_at_unusual": 0.4522,
+          "thresholds": {
+            "unusual": 0.55666,
+            "anomalous": 0.59435
+          }
+        },
+        "adapted": {
+          "unusual_or_above_rate": 0.055,
+          "anomalous_rate": 0.0217,
+          "synthetic_roc_auc": 0.9113,
+          "synthetic_pr_auc": 0.5164,
+          "synthetic_recall_at_unusual": 0.6411,
+          "synthetic_fpr_at_unusual": 0.0553,
+          "synthetic_precision_at_unusual": 0.4693,
+          "thresholds": {
+            "unusual": 0.56465,
+            "anomalous": 0.60098
+          }
+        },
+        "scratch": {
+          "unusual_or_above_rate": 0.0557,
+          "anomalous_rate": 0.0174,
+          "synthetic_roc_auc": 0.9118,
+          "synthetic_pr_auc": 0.5254,
+          "synthetic_recall_at_unusual": 0.6545,
+          "synthetic_fpr_at_unusual": 0.0558,
+          "synthetic_precision_at_unusual": 0.4721,
+          "thresholds": {
+            "unusual": 0.56911,
+            "anomalous": 0.61035
+          }
+        }
+      },
+      "target_trees_used": 300,
+      "note": null
+    },
+    {
+      "budget_days": 30.0,
+      "train_windows": 4489,
+      "train_seconds": {
+        "align": 0.3,
+        "adapted": 2.8,
+        "scratch": 2.5
+      },
+      "results": {
+        "base": {
+          "unusual_or_above_rate": 0.0422,
+          "anomalous_rate": 0.0094,
+          "synthetic_roc_auc": 0.8764,
+          "synthetic_pr_auc": 0.3918,
+          "synthetic_recall_at_unusual": 0.4377,
+          "synthetic_fpr_at_unusual": 0.041,
+          "synthetic_precision_at_unusual": 0.4491,
+          "thresholds": {
+            "unusual": 0.55517,
+            "anomalous": 0.60926
+          }
+        },
+        "align": {
+          "unusual_or_above_rate": 0.0477,
+          "anomalous_rate": 0.0115,
+          "synthetic_roc_auc": 0.9058,
+          "synthetic_pr_auc": 0.4808,
+          "synthetic_recall_at_unusual": 0.5855,
+          "synthetic_fpr_at_unusual": 0.0482,
+          "synthetic_precision_at_unusual": 0.4812,
+          "thresholds": {
+            "unusual": 0.56185,
+            "anomalous": 0.61069
+          }
+        },
+        "adapted": {
+          "unusual_or_above_rate": 0.046,
+          "anomalous_rate": 0.0105,
+          "synthetic_roc_auc": 0.9095,
+          "synthetic_pr_auc": 0.5139,
+          "synthetic_recall_at_unusual": 0.601,
+          "synthetic_fpr_at_unusual": 0.0465,
+          "synthetic_precision_at_unusual": 0.4962,
+          "thresholds": {
+            "unusual": 0.56328,
+            "anomalous": 0.61401
+          }
+        },
+        "scratch": {
+          "unusual_or_above_rate": 0.0478,
+          "anomalous_rate": 0.0131,
+          "synthetic_roc_auc": 0.9043,
+          "synthetic_pr_auc": 0.5078,
+          "synthetic_recall_at_unusual": 0.5862,
+          "synthetic_fpr_at_unusual": 0.0479,
+          "synthetic_precision_at_unusual": 0.4829,
+          "thresholds": {
+            "unusual": 0.56507,
+            "anomalous": 0.61563
+          }
+        }
+      },
+      "target_trees_used": 300,
+      "note": null
+    },
+    {
+      "budget_days": "all",
+      "train_windows": 66968,
+      "train_seconds": {
+        "align": 2.1,
+        "adapted": 7.3,
+        "scratch": 6.0
+      },
+      "results": {
+        "base": {
+          "unusual_or_above_rate": 0.0422,
+          "anomalous_rate": 0.0094,
+          "synthetic_roc_auc": 0.8764,
+          "synthetic_pr_auc": 0.3918,
+          "synthetic_recall_at_unusual": 0.4377,
+          "synthetic_fpr_at_unusual": 0.041,
+          "synthetic_precision_at_unusual": 0.4491,
+          "thresholds": {
+            "unusual": 0.55517,
+            "anomalous": 0.60926
+          }
+        },
+        "align": {
+          "unusual_or_above_rate": 0.0414,
+          "anomalous_rate": 0.0094,
+          "synthetic_roc_auc": 0.8895,
+          "synthetic_pr_auc": 0.4362,
+          "synthetic_recall_at_unusual": 0.4933,
+          "synthetic_fpr_at_unusual": 0.0409,
+          "synthetic_precision_at_unusual": 0.4795,
+          "thresholds": {
+            "unusual": 0.55398,
+            "anomalous": 0.60821
+          }
+        },
+        "adapted": {
+          "unusual_or_above_rate": 0.0394,
+          "anomalous_rate": 0.0084,
+          "synthetic_roc_auc": 0.8898,
+          "synthetic_pr_auc": 0.447,
+          "synthetic_recall_at_unusual": 0.4814,
+          "synthetic_fpr_at_unusual": 0.039,
+          "synthetic_precision_at_unusual": 0.4851,
+          "thresholds": {
+            "unusual": 0.55585,
+            "anomalous": 0.6099
+          }
+        },
+        "scratch": {
+          "unusual_or_above_rate": 0.036,
+          "anomalous_rate": 0.0077,
+          "synthetic_roc_auc": 0.8868,
+          "synthetic_pr_auc": 0.4519,
+          "synthetic_recall_at_unusual": 0.4602,
+          "synthetic_fpr_at_unusual": 0.0353,
+          "synthetic_precision_at_unusual": 0.4989,
+          "thresholds": {
+            "unusual": 0.55961,
+            "anomalous": 0.61432
+          }
+        }
+      },
+      "target_trees_used": 300,
+      "note": null
+    }
+  ],
+  "total_seconds": 53.0
+}

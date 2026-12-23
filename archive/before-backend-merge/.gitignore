@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+tmp/
+*.part
+*.part.tif
+
+# Working copy of the database the website writes simulation runs into (made from database/pyrasense_demo.db)
+database/pyrasense_local.db
+database/*.db-journal
+database/*.db-wal
+database/*.db-shm

@@ -1,0 +1,614 @@
+{
+  "what": "algorithm comparison on synthetic anomalies injected into real held-out-fold tracks (training animals only; test animals untouched). Sensitivity ranking, not real-world accuracy.",
+  "data": "kruger",
+  "seed": 42,
+  "folds": 5,
+  "train_individuals": [
+    "AM105",
+    "AM107",
+    "AM108",
+    "AM239",
+    "AM253",
+    "AM306",
+    "AM308",
+    "AM91",
+    "AM93",
+    "AM99"
+  ],
+  "test_individuals_excluded": [
+    "AM110",
+    "AM254",
+    "AM255",
+    "AM307"
+  ],
+  "notes": {
+    "local_outlier_factor": "fitted on a 20,000-window random subsample",
+    "one_class_svm": "fitted on a 5,000-window random subsample (kernel cost)",
+    "robust_gaussian": "EllipticEnvelope (Minimum Covariance Determinant), 20,000-window subsample",
+    "robust_z_max_baseline": "no learning beyond species median/IQR: max |robust z| over features"
+  },
+  "summary": {
+    "isolation_forest": {
+      "roc_auc_mean": 0.8901,
+      "roc_auc_sd": 0.0076,
+      "pr_auc_mean": 0.4785,
+      "pr_auc_sd": 0.0382,
+      "fit_seconds_mean": 0.856,
+      "score_us_per_window_mean": 16.81,
+      "per_kind_roc_auc_mean": {
+        "erratic": 0.8589,
+        "flight_moderate": 0.8888,
+        "flight_strong": 0.9531,
+        "night_movement": 0.8545
+      }
+    },
+    "local_outlier_factor": {
+      "roc_auc_mean": 0.8911,
+      "roc_auc_sd": 0.02,
+      "pr_auc_mean": 0.4853,
+      "pr_auc_sd": 0.073,
+      "fit_seconds_mean": 0.944,
+      "score_us_per_window_mean": 45.96,
+      "per_kind_roc_auc_mean": {
+        "erratic": 0.8659,
+        "flight_moderate": 0.8648,
+        "flight_strong": 0.9662,
+        "night_movement": 0.8671
+      }
+    },
+    "one_class_svm": {
+      "roc_auc_mean": 0.8549,
+      "roc_auc_sd": 0.0148,
+      "pr_auc_mean": 0.4339,
+      "pr_auc_sd": 0.0337,
+      "fit_seconds_mean": 0.052,
+      "score_us_per_window_mean": 13.0,
+      "per_kind_roc_auc_mean": {
+        "erratic": 0.8064,
+        "flight_moderate": 0.8268,
+        "flight_strong": 0.9557,
+        "night_movement": 0.8291
+      }
+    },
+    "robust_gaussian": {
+      "roc_auc_mean": 0.839,
+      "roc_auc_sd": 0.0159,
+      "pr_auc_mean": 0.2163,
+      "pr_auc_sd": 0.0238,
+      "fit_seconds_mean": 2.197,
+      "score_us_per_window_mean": 0.08,
+      "per_kind_roc_auc_mean": {
+        "erratic": 0.8182,
+        "flight_moderate": 0.8205,
+        "flight_strong": 0.9099,
+        "night_movement": 0.8057
+      }
+    },
+    "robust_z_max_baseline": {
+      "roc_auc_mean": 0.799,
+      "roc_auc_sd": 0.0176,
+      "pr_auc_mean": 0.2009,
+      "pr_auc_sd": 0.01,
+      "fit_seconds_mean": 0.0,
+      "score_us_per_window_mean": 0.06,
+      "per_kind_roc_auc_mean": {
+        "erratic": 0.7908,
+        "flight_moderate": 0.7897,
+        "flight_strong": 0.8885,
+        "night_movement": 0.7206
+      }
+    }
+  },
+  "folds_detail": {
+    "isolation_forest": [
+      {
+        "fold": 0,
+        "roc_auc": 0.8872,
+        "pr_auc": 0.4945,
+        "base_rate": 0.0866,
+        "fit_seconds": 0.851,
+        "score_us_per_window": 15.34,
+        "per_kind_roc_auc": {
+          "erratic": 0.8522,
+          "flight_moderate": 0.892,
+          "flight_strong": 0.9468,
+          "night_movement": 0.8585
+        },
+        "per_kind_pr_auc": {
+          "erratic": 0.1449,
+          "flight_moderate": 0.1777,
+          "flight_strong": 0.5419,
+          "night_movement": 0.1071
+        }
+      },
+      {
+        "fold": 1,
+        "roc_auc": 0.8976,
+        "pr_auc": 0.4318,
+        "base_rate": 0.0658,
+        "fit_seconds": 0.854,
+        "score_us_per_window": 15.71,
+        "per_kind_roc_auc": {
+          "erratic": 0.8671,
+          "flight_moderate": 0.9027,
+          "flight_strong": 0.9494,
+          "night_movement": 0.8627
+        },
+        "per_kind_pr_auc": {
+          "erratic": 0.1231,
+          "flight_moderate": 0.1512,
+          "flight_strong": 0.4063,
+          "night_movement": 0.0789
+        }
+      },
+      {
+        "fold": 2,
+        "roc_auc": 0.8987,
+        "pr_auc": 0.5257,
+        "base_rate": 0.0806,
+        "fit_seconds": 0.832,
+        "score_us_per_window": 17.0,
+        "per_kind_roc_auc": {
+          "erratic": 0.8731,
+          "flight_moderate": 0.8945,
+          "flight_strong": 0.963,
+          "night_movement": 0.8624
+        },
+        "per_kind_pr_auc": {
+          "erratic": 0.1323,
+          "flight_moderate": 0.2151,
+          "flight_strong": 0.6448,
+          "night_movement": 0.0985
+        }
+      },
+      {
+        "fold": 3,
+        "roc_auc": 0.8829,
+        "pr_auc": 0.4929,
+        "base_rate": 0.0849,
+        "fit_seconds": 0.868,
+        "score_us_per_window": 17.42,
+        "per_kind_roc_auc": {
+          "erratic": 0.8654,
+          "flight_moderate": 0.8821,
+          "flight_strong": 0.9459,
+          "night_movement": 0.8347
+        },
+        "per_kind_pr_auc": {
+          "erratic": 0.1523,
+          "flight_moderate": 0.1828,
+          "flight_strong": 0.5827,
+          "night_movement": 0.0771
+        }
+      },
+      {
+        "fold": 4,
+        "roc_auc": 0.8839,
+        "pr_auc": 0.4476,
+        "base_rate": 0.0607,
+        "fit_seconds": 0.874,
+        "score_us_per_window": 18.6,
+        "per_kind_roc_auc": {
+          "erratic": 0.8369,
+          "flight_moderate": 0.8725,
+          "flight_strong": 0.9605,
+          "night_movement": 0.8541
+        },
+        "per_kind_pr_auc": {
+          "erratic": 0.0995,
+          "flight_moderate": 0.1296,
+          "flight_strong": 0.5667,
+          "night_movement": 0.0726
+        }
+      }
+    ],
+    "local_outlier_factor": [
+      {
+        "fold": 0,
+        "roc_auc": 0.9017,
+        "pr_auc": 0.5688,
+        "base_rate": 0.0866,
+        "fit_seconds": 0.899,
+        "score_us_per_window": 44.0,
+        "per_kind_roc_auc": {
+          "erratic": 0.862,
+          "flight_moderate": 0.8965,
+          "flight_strong": 0.9773,
+          "night_movement": 0.8743
+        },
+        "per_kind_pr_auc": {
+          "erratic": 0.2665,
+          "flight_moderate": 0.1761,
+          "flight_strong": 0.688,
+          "night_movement": 0.1391
+        }
+      },
+      {
+        "fold": 1,
+        "roc_auc": 0.9028,
+        "pr_auc": 0.507,
+        "base_rate": 0.0658,
+        "fit_seconds": 1.014,
+        "score_us_per_window": 44.86,
+        "per_kind_roc_auc": {
+          "erratic": 0.8821,
+          "flight_moderate": 0.8817,
+          "flight_strong": 0.9698,
+          "night_movement": 0.8744
+        },
+        "per_kind_pr_auc": {
+          "erratic": 0.2529,
+          "flight_moderate": 0.1235,
+          "flight_strong": 0.5621,
+          "night_movement": 0.1024
+        }
+      },
+      {
+        "fold": 2,
+        "roc_auc": 0.9118,
+        "pr_auc": 0.5292,
+        "base_rate": 0.0806,
+        "fit_seconds": 0.989,
+        "score_us_per_window": 45.5,
+        "per_kind_roc_auc": {
+          "erratic": 0.8811,
+          "flight_moderate": 0.8879,
+          "flight_strong": 0.9778,
+          "night_movement": 0.904
+        },
+        "per_kind_pr_auc": {
+          "erratic": 0.1966,
+          "flight_moderate": 0.1754,
+          "flight_strong": 0.5487,
+          "night_movement": 0.1319
+        }
+      },
+      {
+        "fold": 3,
+        "roc_auc": 0.8698,
+        "pr_auc": 0.4303,
+        "base_rate": 0.0849,
+        "fit_seconds": 0.906,
+        "score_us_per_window": 46.63,
+        "per_kind_roc_auc": {
+          "erratic": 0.8656,
+          "flight_moderate": 0.8421,
+          "flight_strong": 0.9515,
+          "night_movement": 0.8208
+        },
+        "per_kind_pr_auc": {
+          "erratic": 0.2134,
+          "flight_moderate": 0.1187,
+          "flight_strong": 0.388,
+          "night_movement": 0.0663
+        }
+      },
+      {
+        "fold": 4,
+        "roc_auc": 0.8696,
+        "pr_auc": 0.391,
+        "base_rate": 0.0607,
+        "fit_seconds": 0.911,
+        "score_us_per_window": 48.82,
+        "per_kind_roc_auc": {
+          "erratic": 0.8385,
+          "flight_moderate": 0.816,
+          "flight_strong": 0.9547,
+          "night_movement": 0.8622
+        },
+        "per_kind_pr_auc": {
+          "erratic": 0.1331,
+          "flight_moderate": 0.079,
+          "flight_strong": 0.4038,
+          "night_movement": 0.0774
+        }
+      }
+    ],
+    "one_class_svm": [
+      {
+        "fold": 0,
+        "roc_auc": 0.8697,
+        "pr_auc": 0.4612,
+        "base_rate": 0.0866,
+        "fit_seconds": 0.052,
+        "score_us_per_window": 11.9,
+        "per_kind_roc_auc": {
+          "erratic": 0.8241,
+          "flight_moderate": 0.8593,
+          "flight_strong": 0.9638,
+          "night_movement": 0.8361
+        },
+        "per_kind_pr_auc": {
+          "erratic": 0.1467,
+          "flight_moderate": 0.1347,
+          "flight_strong": 0.5261,
+          "night_movement": 0.0917
+        }
+      },
+      {
+        "fold": 1,
+        "roc_auc": 0.8672,
+        "pr_auc": 0.448,
+        "base_rate": 0.0658,
+        "fit_seconds": 0.043,
+        "score_us_per_window": 11.9,
+        "per_kind_roc_auc": {
+          "erratic": 0.8331,
+          "flight_moderate": 0.8378,
+          "flight_strong": 0.955,
+          "night_movement": 0.8401
+        },
+        "per_kind_pr_auc": {
+          "erratic": 0.2052,
+          "flight_moderate": 0.0996,
+          "flight_strong": 0.5235,
+          "night_movement": 0.0717
+        }
+      },
+      {
+        "fold": 2,
+        "roc_auc": 0.853,
+        "pr_auc": 0.4535,
+        "base_rate": 0.0806,
+        "fit_seconds": 0.05,
+        "score_us_per_window": 12.18,
+        "per_kind_roc_auc": {
+          "erratic": 0.7895,
+          "flight_moderate": 0.825,
+          "flight_strong": 0.9633,
+          "night_movement": 0.8367
+        },
+        "per_kind_pr_auc": {
+          "erratic": 0.1265,
+          "flight_moderate": 0.1266,
+          "flight_strong": 0.5746,
+          "night_movement": 0.0881
+        }
+      },
+      {
+        "fold": 3,
+        "roc_auc": 0.852,
+        "pr_auc": 0.4295,
+        "base_rate": 0.0849,
+        "fit_seconds": 0.054,
+        "score_us_per_window": 13.31,
+        "per_kind_roc_auc": {
+          "erratic": 0.8268,
+          "flight_moderate": 0.8246,
+          "flight_strong": 0.9445,
+          "night_movement": 0.8137
+        },
+        "per_kind_pr_auc": {
+          "erratic": 0.2031,
+          "flight_moderate": 0.0998,
+          "flight_strong": 0.4655,
+          "night_movement": 0.0686
+        }
+      },
+      {
+        "fold": 4,
+        "roc_auc": 0.8327,
+        "pr_auc": 0.3773,
+        "base_rate": 0.0607,
+        "fit_seconds": 0.062,
+        "score_us_per_window": 15.72,
+        "per_kind_roc_auc": {
+          "erratic": 0.7584,
+          "flight_moderate": 0.7871,
+          "flight_strong": 0.952,
+          "night_movement": 0.8191
+        },
+        "per_kind_pr_auc": {
+          "erratic": 0.0958,
+          "flight_moderate": 0.0692,
+          "flight_strong": 0.4979,
+          "night_movement": 0.0576
+        }
+      }
+    ],
+    "robust_gaussian": [
+      {
+        "fold": 0,
+        "roc_auc": 0.8433,
+        "pr_auc": 0.2426,
+        "base_rate": 0.0866,
+        "fit_seconds": 2.383,
+        "score_us_per_window": 0.08,
+        "per_kind_roc_auc": {
+          "erratic": 0.8265,
+          "flight_moderate": 0.8337,
+          "flight_strong": 0.9134,
+          "night_movement": 0.8028
+        },
+        "per_kind_pr_auc": {
+          "erratic": 0.0768,
+          "flight_moderate": 0.0761,
+          "flight_strong": 0.1146,
+          "night_movement": 0.0545
+        }
+      },
+      {
+        "fold": 1,
+        "roc_auc": 0.8542,
+        "pr_auc": 0.2109,
+        "base_rate": 0.0658,
+        "fit_seconds": 2.289,
+        "score_us_per_window": 0.05,
+        "per_kind_roc_auc": {
+          "erratic": 0.8354,
+          "flight_moderate": 0.8386,
+          "flight_strong": 0.9137,
+          "night_movement": 0.8254
+        },
+        "per_kind_pr_auc": {
+          "erratic": 0.0683,
+          "flight_moderate": 0.0615,
+          "flight_strong": 0.1018,
+          "night_movement": 0.0431
+        }
+      },
+      {
+        "fold": 2,
+        "roc_auc": 0.8505,
+        "pr_auc": 0.2373,
+        "base_rate": 0.0806,
+        "fit_seconds": 2.226,
+        "score_us_per_window": 0.08,
+        "per_kind_roc_auc": {
+          "erratic": 0.8239,
+          "flight_moderate": 0.8341,
+          "flight_strong": 0.9205,
+          "night_movement": 0.8251
+        },
+        "per_kind_pr_auc": {
+          "erratic": 0.0623,
+          "flight_moderate": 0.0763,
+          "flight_strong": 0.1181,
+          "night_movement": 0.0552
+        }
+      },
+      {
+        "fold": 3,
+        "roc_auc": 0.8147,
+        "pr_auc": 0.2064,
+        "base_rate": 0.0849,
+        "fit_seconds": 1.838,
+        "score_us_per_window": 0.11,
+        "per_kind_roc_auc": {
+          "erratic": 0.8093,
+          "flight_moderate": 0.7988,
+          "flight_strong": 0.8891,
+          "night_movement": 0.7602
+        },
+        "per_kind_pr_auc": {
+          "erratic": 0.0687,
+          "flight_moderate": 0.062,
+          "flight_strong": 0.0946,
+          "night_movement": 0.0411
+        }
+      },
+      {
+        "fold": 4,
+        "roc_auc": 0.8324,
+        "pr_auc": 0.1845,
+        "base_rate": 0.0607,
+        "fit_seconds": 2.247,
+        "score_us_per_window": 0.08,
+        "per_kind_roc_auc": {
+          "erratic": 0.7961,
+          "flight_moderate": 0.7973,
+          "flight_strong": 0.9126,
+          "night_movement": 0.8148
+        },
+        "per_kind_pr_auc": {
+          "erratic": 0.0493,
+          "flight_moderate": 0.0456,
+          "flight_strong": 0.1006,
+          "night_movement": 0.0398
+        }
+      }
+    ],
+    "robust_z_max_baseline": [
+      {
+        "fold": 0,
+        "roc_auc": 0.7875,
+        "pr_auc": 0.1981,
+        "base_rate": 0.0866,
+        "fit_seconds": 0.001,
+        "score_us_per_window": 0.08,
+        "per_kind_roc_auc": {
+          "erratic": 0.7742,
+          "flight_moderate": 0.7819,
+          "flight_strong": 0.8779,
+          "night_movement": 0.7189
+        },
+        "per_kind_pr_auc": {
+          "erratic": 0.0556,
+          "flight_moderate": 0.0589,
+          "flight_strong": 0.105,
+          "night_movement": 0.0367
+        }
+      },
+      {
+        "fold": 1,
+        "roc_auc": 0.8203,
+        "pr_auc": 0.2029,
+        "base_rate": 0.0658,
+        "fit_seconds": 0.001,
+        "score_us_per_window": 0.05,
+        "per_kind_roc_auc": {
+          "erratic": 0.8147,
+          "flight_moderate": 0.8188,
+          "flight_strong": 0.8929,
+          "night_movement": 0.7426
+        },
+        "per_kind_pr_auc": {
+          "erratic": 0.0566,
+          "flight_moderate": 0.0598,
+          "flight_strong": 0.1223,
+          "night_movement": 0.0293
+        }
+      },
+      {
+        "fold": 2,
+        "roc_auc": 0.8109,
+        "pr_auc": 0.2123,
+        "base_rate": 0.0806,
+        "fit_seconds": 0.0,
+        "score_us_per_window": 0.07,
+        "per_kind_roc_auc": {
+          "erratic": 0.7979,
+          "flight_moderate": 0.801,
+          "flight_strong": 0.9033,
+          "night_movement": 0.7404
+        },
+        "per_kind_pr_auc": {
+          "erratic": 0.0553,
+          "flight_moderate": 0.067,
+          "flight_strong": 0.1252,
+          "night_movement": 0.0364
+        }
+      },
+      {
+        "fold": 3,
+        "roc_auc": 0.7765,
+        "pr_auc": 0.2054,
+        "base_rate": 0.0849,
+        "fit_seconds": 0.0,
+        "score_us_per_window": 0.05,
+        "per_kind_roc_auc": {
+          "erratic": 0.7825,
+          "flight_moderate": 0.7773,
+          "flight_strong": 0.8611,
+          "night_movement": 0.678
+        },
+        "per_kind_pr_auc": {
+          "erratic": 0.0636,
+          "flight_moderate": 0.0637,
+          "flight_strong": 0.1166,
+          "night_movement": 0.0304
+        }
+      },
+      {
+        "fold": 4,
+        "roc_auc": 0.7999,
+        "pr_auc": 0.1856,
+        "base_rate": 0.0607,
+        "fit_seconds": 0.0,
+        "score_us_per_window": 0.05,
+        "per_kind_roc_auc": {
+          "erratic": 0.7849,
+          "flight_moderate": 0.7693,
+          "flight_strong": 0.9074,
+          "night_movement": 0.7231
+        },
+        "per_kind_pr_auc": {
+          "erratic": 0.0408,
+          "flight_moderate": 0.0401,
+          "flight_strong": 0.1795,
+          "night_movement": 0.0252
+        }
+      }
+    ]
+  }
+}

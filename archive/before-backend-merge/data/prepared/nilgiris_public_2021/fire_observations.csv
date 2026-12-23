@@ -1,0 +1,2 @@
+timestamp_utc,latitude,longitude,row,col,sensor,satellite,confidence_pct,frp_mw,scan_km,track_km,type_code,source_version
+2021-02-08T08:19:00Z,11.4962,76.4618,36,34,MODIS,Aqua,57,7.3,1,1,0,6.03

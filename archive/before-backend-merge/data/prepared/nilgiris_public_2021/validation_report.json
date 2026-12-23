@@ -1,0 +1,16 @@
+{
+  "status": "VALID_DATA_PACK",
+  "errors": [],
+  "counts": {
+    "terrain.csv": 4096,
+    "weather.csv": 1416,
+    "fire_observations.csv": 1
+  },
+  "simulation_ready": false,
+  "missing_simulation_inputs": [
+    "Explicit ignition scenario",
+    "Unit inventory and movement/capacity/cooldown rules",
+    "Fuel parameterisation and fuel-moisture model or measurements"
+  ],
+  "note": "Structural and range checks only; does not validate scientific accuracy or predictive skill."
+}

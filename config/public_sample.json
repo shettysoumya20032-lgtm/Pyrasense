@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "scenario_id": "nilgiris_public_2021",
+  "center_latitude": 11.5,
+  "center_longitude": 76.46,
+  "crs": "EPSG:32643",
+  "rows": 64,
+  "cols": 64,
+  "cell_size_m": 100,
+  "step_seconds": 600,
+  "start_date": "2021-02-01",
+  "end_date": "2021-03-31",
+  "weather_model": "era5_seamless",
+  "worldcover_url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N09E075_Map.tif",
+  "dem_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N11_00_E076_00_DEM/Copernicus_DSM_COG_10_N11_00_E076_00_DEM.tif",
+  "fire_url": "https://firms.modaps.eosdis.nasa.gov/data/country/modis/2021/modis_2021_India.csv"
+}

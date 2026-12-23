@@ -1,0 +1,2173 @@
+{
+  "model": "wildlife_iforest 2.1.0",
+  "recipe": "robust_ensemble",
+  "what": "Leave-one-population-out: for each population, the full recipe is refitted without it and the population is scored as unseen data. Synthetic events are a sensitivity test, not real-world accuracy; alert rates on real tracks are not false-positive rates (no labels exist).",
+  "calibration_note": "reference calibration: an input with at least 500 scorable windows of a species is classified against its own scores, so self_first alert rates are about 5% by design; trained_first shows how the stored calibration of trained species and families transfers to a new population",
+  "default_variant": "self_first",
+  "summary": {
+    "self_first": {
+      "what": "robust_ensemble recipe, self_first policy (the shipped model)",
+      "populations": 17,
+      "median_unusual_or_above_rate": 0.05,
+      "range_unusual_or_above_rate": [
+        0.05,
+        0.0501
+      ],
+      "populations_within_2_to_10_percent": 17,
+      "median_anomalous_rate": 0.01,
+      "median_synthetic_roc_auc": 0.8887,
+      "min_synthetic_roc_auc": 0.7674
+    },
+    "trained_first": {
+      "what": "robust_ensemble recipe, trained_first policy (trained species' statistics first)",
+      "populations": 17,
+      "median_unusual_or_above_rate": 0.05,
+      "range_unusual_or_above_rate": [
+        0.0132,
+        0.2275
+      ],
+      "populations_within_2_to_10_percent": 14,
+      "median_anomalous_rate": 0.01,
+      "median_synthetic_roc_auc": 0.8617,
+      "min_synthetic_roc_auc": 0.7895
+    },
+    "quantile_self_first": {
+      "what": "quantile_pooled recipe, self_first policy",
+      "populations": 17,
+      "median_unusual_or_above_rate": 0.0513,
+      "range_unusual_or_above_rate": [
+        0.0373,
+        0.0602
+      ],
+      "populations_within_2_to_10_percent": 17,
+      "median_anomalous_rate": 0.0082,
+      "median_synthetic_roc_auc": 0.8458,
+      "min_synthetic_roc_auc": 0.8056
+    },
+    "baseline_1_0_0": {
+      "what": "the released single-dataset model 1.0.0 (Kruger elephants only), as released",
+      "populations": 16,
+      "median_unusual_or_above_rate": 0.031,
+      "range_unusual_or_above_rate": [
+        0.0045,
+        0.1562
+      ],
+      "populations_within_2_to_10_percent": 8,
+      "median_anomalous_rate": 0.0027,
+      "median_synthetic_roc_auc": 0.9005,
+      "min_synthetic_roc_auc": 0.8129
+    }
+  },
+  "per_population": {
+    "black_bears_connecticut": {
+      "species": "Ursus americanus",
+      "group": "Ursidae",
+      "animals": 21,
+      "windows": 160633,
+      "median_fix_interval_min": 60.0,
+      "species_in_other_populations": false,
+      "group_in_other_populations": false,
+      "self_first": {
+        "windows": 160633,
+        "unusual_or_above_rate": 0.05,
+        "unusual_or_above_ci95": [
+          0.0489,
+          0.0511
+        ],
+        "anomalous_rate": 0.01,
+        "anomalous_ci95": [
+          0.0095,
+          0.0105
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.8737,
+        "synthetic_pr_auc": 0.4631,
+        "synthetic_recall_at_unusual": 0.4133,
+        "synthetic_precision_at_unusual": 0.5277,
+        "synthetic_recall_at_anomalous": 0.1191,
+        "per_kind_roc_auc": {
+          "erratic": 0.8282,
+          "flight_moderate": 0.8814,
+          "flight_strong": 0.9335,
+          "night_movement": 0.844
+        }
+      },
+      "trained_first": {
+        "windows": 160633,
+        "unusual_or_above_rate": 0.05,
+        "unusual_or_above_ci95": [
+          0.0489,
+          0.0511
+        ],
+        "anomalous_rate": 0.01,
+        "anomalous_ci95": [
+          0.0095,
+          0.0105
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.8737,
+        "synthetic_pr_auc": 0.4631,
+        "synthetic_recall_at_unusual": 0.4133,
+        "synthetic_precision_at_unusual": 0.5277,
+        "synthetic_recall_at_anomalous": 0.1191,
+        "per_kind_roc_auc": {
+          "erratic": 0.8282,
+          "flight_moderate": 0.8814,
+          "flight_strong": 0.9335,
+          "night_movement": 0.844
+        }
+      },
+      "quantile_self_first": {
+        "windows": 160633,
+        "unusual_or_above_rate": 0.055,
+        "unusual_or_above_ci95": [
+          0.0539,
+          0.0562
+        ],
+        "anomalous_rate": 0.0108,
+        "anomalous_ci95": [
+          0.0103,
+          0.0113
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.8056,
+        "synthetic_pr_auc": 0.3153,
+        "synthetic_recall_at_unusual": 0.3011,
+        "synthetic_precision_at_unusual": 0.3545,
+        "synthetic_recall_at_anomalous": 0.1141,
+        "per_kind_roc_auc": {
+          "erratic": 0.7238,
+          "flight_moderate": 0.8156,
+          "flight_strong": 0.9082,
+          "night_movement": 0.7621
+        }
+      },
+      "baseline_1_0_0": {
+        "windows": 160633,
+        "unusual_or_above_rate": 0.0519,
+        "unusual_or_above_ci95": [
+          0.0508,
+          0.053
+        ],
+        "anomalous_rate": 0.0082,
+        "anomalous_ci95": [
+          0.0078,
+          0.0086
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.8923,
+        "synthetic_pr_auc": 0.5277,
+        "synthetic_recall_at_unusual": 0.4877,
+        "synthetic_precision_at_unusual": 0.5692,
+        "synthetic_recall_at_anomalous": 0.1422,
+        "per_kind_roc_auc": {
+          "erratic": 0.8177,
+          "flight_moderate": 0.8989,
+          "flight_strong": 0.9553,
+          "night_movement": 0.8883
+        }
+      },
+      "seconds": 274.3
+    },
+    "buffalo_kruger": {
+      "species": "Syncerus caffer",
+      "group": "Bovidae",
+      "animals": 6,
+      "windows": 45598,
+      "median_fix_interval_min": 60.0,
+      "species_in_other_populations": false,
+      "group_in_other_populations": true,
+      "self_first": {
+        "windows": 45598,
+        "unusual_or_above_rate": 0.05,
+        "unusual_or_above_ci95": [
+          0.048,
+          0.052
+        ],
+        "anomalous_rate": 0.01,
+        "anomalous_ci95": [
+          0.0091,
+          0.011
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.8355,
+        "synthetic_pr_auc": 0.3692,
+        "synthetic_recall_at_unusual": 0.2977,
+        "synthetic_precision_at_unusual": 0.4762,
+        "synthetic_recall_at_anomalous": 0.0861,
+        "per_kind_roc_auc": {
+          "erratic": 0.8235,
+          "flight_moderate": 0.8285,
+          "flight_strong": 0.9304,
+          "night_movement": 0.7557
+        }
+      },
+      "trained_first": {
+        "windows": 45598,
+        "unusual_or_above_rate": 0.05,
+        "unusual_or_above_ci95": [
+          0.048,
+          0.052
+        ],
+        "anomalous_rate": 0.01,
+        "anomalous_ci95": [
+          0.0091,
+          0.011
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.8355,
+        "synthetic_pr_auc": 0.3692,
+        "synthetic_recall_at_unusual": 0.2977,
+        "synthetic_precision_at_unusual": 0.4762,
+        "synthetic_recall_at_anomalous": 0.0861,
+        "per_kind_roc_auc": {
+          "erratic": 0.8235,
+          "flight_moderate": 0.8285,
+          "flight_strong": 0.9304,
+          "night_movement": 0.7557
+        }
+      },
+      "quantile_self_first": {
+        "windows": 45598,
+        "unusual_or_above_rate": 0.0581,
+        "unusual_or_above_ci95": [
+          0.056,
+          0.0603
+        ],
+        "anomalous_rate": 0.0142,
+        "anomalous_ci95": [
+          0.0132,
+          0.0153
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.8161,
+        "synthetic_pr_auc": 0.33,
+        "synthetic_recall_at_unusual": 0.2812,
+        "synthetic_precision_at_unusual": 0.4002,
+        "synthetic_recall_at_anomalous": 0.104,
+        "per_kind_roc_auc": {
+          "erratic": 0.7844,
+          "flight_moderate": 0.8196,
+          "flight_strong": 0.9254,
+          "night_movement": 0.7279
+        }
+      },
+      "baseline_1_0_0": {
+        "windows": 45598,
+        "unusual_or_above_rate": 0.0832,
+        "unusual_or_above_ci95": [
+          0.0807,
+          0.0857
+        ],
+        "anomalous_rate": 0.0235,
+        "anomalous_ci95": [
+          0.0221,
+          0.0249
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.845,
+        "synthetic_pr_auc": 0.3051,
+        "synthetic_recall_at_unusual": 0.3584,
+        "synthetic_precision_at_unusual": 0.3436,
+        "synthetic_recall_at_anomalous": 0.1036,
+        "per_kind_roc_auc": {
+          "erratic": 0.8017,
+          "flight_moderate": 0.8421,
+          "flight_strong": 0.9311,
+          "night_movement": 0.8008
+        }
+      },
+      "seconds": 193.2
+    },
+    "cougars_coyotes_utah_idaho": {
+      "species": "Canis latrans",
+      "group": "Canidae",
+      "animals": 16,
+      "windows": 31958,
+      "median_fix_interval_min": 5.0,
+      "species_in_other_populations": false,
+      "group_in_other_populations": true,
+      "self_first": {
+        "windows": 31958,
+        "unusual_or_above_rate": 0.05,
+        "unusual_or_above_ci95": [
+          0.0477,
+          0.0524
+        ],
+        "anomalous_rate": 0.01,
+        "anomalous_ci95": [
+          0.009,
+          0.0112
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.8064,
+        "synthetic_pr_auc": 0.4306,
+        "synthetic_recall_at_unusual": 0.3022,
+        "synthetic_precision_at_unusual": 0.559,
+        "synthetic_recall_at_anomalous": 0.1077,
+        "per_kind_roc_auc": {
+          "erratic": 0.4931,
+          "flight_moderate": 0.8906,
+          "flight_strong": 0.9572,
+          "night_movement": 0.8393
+        }
+      },
+      "trained_first": {
+        "windows": 31958,
+        "unusual_or_above_rate": 0.05,
+        "unusual_or_above_ci95": [
+          0.0477,
+          0.0524
+        ],
+        "anomalous_rate": 0.01,
+        "anomalous_ci95": [
+          0.009,
+          0.0112
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.8064,
+        "synthetic_pr_auc": 0.4306,
+        "synthetic_recall_at_unusual": 0.3022,
+        "synthetic_precision_at_unusual": 0.559,
+        "synthetic_recall_at_anomalous": 0.1077,
+        "per_kind_roc_auc": {
+          "erratic": 0.4931,
+          "flight_moderate": 0.8906,
+          "flight_strong": 0.9572,
+          "night_movement": 0.8393
+        }
+      },
+      "quantile_self_first": {
+        "windows": 31958,
+        "unusual_or_above_rate": 0.0416,
+        "unusual_or_above_ci95": [
+          0.0395,
+          0.0439
+        ],
+        "anomalous_rate": 0.0041,
+        "anomalous_ci95": [
+          0.0035,
+          0.0049
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.8787,
+        "synthetic_pr_auc": 0.6213,
+        "synthetic_recall_at_unusual": 0.4672,
+        "synthetic_precision_at_unusual": 0.6977,
+        "synthetic_recall_at_anomalous": 0.1932,
+        "per_kind_roc_auc": {
+          "erratic": 0.6252,
+          "flight_moderate": 0.9503,
+          "flight_strong": 0.9816,
+          "night_movement": 0.9236
+        }
+      },
+      "baseline_1_0_0": {
+        "windows": 31958,
+        "unusual_or_above_rate": 0.0197,
+        "unusual_or_above_ci95": [
+          0.0183,
+          0.0213
+        ],
+        "anomalous_rate": 0.0,
+        "anomalous_ci95": [
+          0.0,
+          0.0001
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.8129,
+        "synthetic_pr_auc": 0.2999,
+        "synthetic_recall_at_unusual": 0.1876,
+        "synthetic_precision_at_unusual": 0.4016,
+        "synthetic_recall_at_anomalous": 0.0,
+        "per_kind_roc_auc": {
+          "erratic": 0.4955,
+          "flight_moderate": 0.8887,
+          "flight_strong": 0.9421,
+          "night_movement": 0.8867
+        }
+      },
+      "seconds": 190.2
+    },
+    "elephants_kenya_ste": {
+      "species": "Loxodonta africana",
+      "group": "Elephantidae",
+      "animals": 2,
+      "windows": 44668,
+      "median_fix_interval_min": 60.0,
+      "species_in_other_populations": true,
+      "group_in_other_populations": true,
+      "self_first": {
+        "windows": 44668,
+        "unusual_or_above_rate": 0.05,
+        "unusual_or_above_ci95": [
+          0.048,
+          0.0521
+        ],
+        "anomalous_rate": 0.01,
+        "anomalous_ci95": [
+          0.0091,
+          0.011
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.8975,
+        "synthetic_pr_auc": 0.582,
+        "synthetic_recall_at_unusual": 0.4191,
+        "synthetic_precision_at_unusual": 0.6234,
+        "synthetic_recall_at_anomalous": 0.1362,
+        "per_kind_roc_auc": {
+          "erratic": 0.8969,
+          "flight_moderate": 0.8706,
+          "flight_strong": 0.9559,
+          "night_movement": 0.8701
+        }
+      },
+      "trained_first": {
+        "windows": 44668,
+        "unusual_or_above_rate": 0.1309,
+        "unusual_or_above_ci95": [
+          0.1278,
+          0.134
+        ],
+        "anomalous_rate": 0.0362,
+        "anomalous_ci95": [
+          0.0346,
+          0.038
+        ],
+        "reference_used": [
+          "trained"
+        ],
+        "synthetic_roc_auc": 0.9139,
+        "synthetic_pr_auc": 0.6029,
+        "synthetic_recall_at_unusual": 0.7948,
+        "synthetic_precision_at_unusual": 0.3774,
+        "synthetic_recall_at_anomalous": 0.5496,
+        "per_kind_roc_auc": {
+          "erratic": 0.9048,
+          "flight_moderate": 0.9032,
+          "flight_strong": 0.9572,
+          "night_movement": 0.8912
+        }
+      },
+      "quantile_self_first": {
+        "windows": 44668,
+        "unusual_or_above_rate": 0.0514,
+        "unusual_or_above_ci95": [
+          0.0493,
+          0.0534
+        ],
+        "anomalous_rate": 0.011,
+        "anomalous_ci95": [
+          0.0101,
+          0.012
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.8663,
+        "synthetic_pr_auc": 0.4451,
+        "synthetic_recall_at_unusual": 0.3284,
+        "synthetic_precision_at_unusual": 0.5109,
+        "synthetic_recall_at_anomalous": 0.1246,
+        "per_kind_roc_auc": {
+          "erratic": 0.8555,
+          "flight_moderate": 0.834,
+          "flight_strong": 0.9527,
+          "night_movement": 0.827
+        }
+      },
+      "baseline_1_0_0": {
+        "windows": 44668,
+        "unusual_or_above_rate": 0.1562,
+        "unusual_or_above_ci95": [
+          0.1529,
+          0.1596
+        ],
+        "anomalous_rate": 0.0433,
+        "anomalous_ci95": [
+          0.0414,
+          0.0452
+        ],
+        "reference_used": [
+          "trained"
+        ],
+        "synthetic_roc_auc": 0.9016,
+        "synthetic_pr_auc": 0.4756,
+        "synthetic_recall_at_unusual": 0.7991,
+        "synthetic_precision_at_unusual": 0.3388,
+        "synthetic_recall_at_anomalous": 0.4717,
+        "per_kind_roc_auc": {
+          "erratic": 0.8733,
+          "flight_moderate": 0.8917,
+          "flight_strong": 0.9541,
+          "night_movement": 0.8876
+        }
+      },
+      "seconds": 202.6
+    },
+    "elk_banff": {
+      "species": "Cervus elaphus",
+      "group": "Cervidae",
+      "animals": 31,
+      "windows": 201289,
+      "median_fix_interval_min": 60.0,
+      "species_in_other_populations": false,
+      "group_in_other_populations": true,
+      "self_first": {
+        "windows": 201289,
+        "unusual_or_above_rate": 0.05,
+        "unusual_or_above_ci95": [
+          0.0491,
+          0.051
+        ],
+        "anomalous_rate": 0.01,
+        "anomalous_ci95": [
+          0.0096,
+          0.0104
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.8935,
+        "synthetic_pr_auc": 0.3688,
+        "synthetic_recall_at_unusual": 0.4878,
+        "synthetic_precision_at_unusual": 0.3946,
+        "synthetic_recall_at_anomalous": 0.1508,
+        "per_kind_roc_auc": {
+          "erratic": 0.8503,
+          "flight_moderate": 0.8987,
+          "flight_strong": 0.9573,
+          "night_movement": 0.8592
+        }
+      },
+      "trained_first": {
+        "windows": 201289,
+        "unusual_or_above_rate": 0.05,
+        "unusual_or_above_ci95": [
+          0.0491,
+          0.051
+        ],
+        "anomalous_rate": 0.01,
+        "anomalous_ci95": [
+          0.0096,
+          0.0104
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.8935,
+        "synthetic_pr_auc": 0.3688,
+        "synthetic_recall_at_unusual": 0.4878,
+        "synthetic_precision_at_unusual": 0.3946,
+        "synthetic_recall_at_anomalous": 0.1508,
+        "per_kind_roc_auc": {
+          "erratic": 0.8503,
+          "flight_moderate": 0.8987,
+          "flight_strong": 0.9573,
+          "night_movement": 0.8592
+        }
+      },
+      "quantile_self_first": {
+        "windows": 201289,
+        "unusual_or_above_rate": 0.0537,
+        "unusual_or_above_ci95": [
+          0.0527,
+          0.0547
+        ],
+        "anomalous_rate": 0.0156,
+        "anomalous_ci95": [
+          0.0151,
+          0.0162
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.8403,
+        "synthetic_pr_auc": 0.2039,
+        "synthetic_recall_at_unusual": 0.3479,
+        "synthetic_precision_at_unusual": 0.2575,
+        "synthetic_recall_at_anomalous": 0.1195,
+        "per_kind_roc_auc": {
+          "erratic": 0.7742,
+          "flight_moderate": 0.8472,
+          "flight_strong": 0.9329,
+          "night_movement": 0.7945
+        }
+      },
+      "baseline_1_0_0": {
+        "windows": 201289,
+        "unusual_or_above_rate": 0.0557,
+        "unusual_or_above_ci95": [
+          0.0547,
+          0.0567
+        ],
+        "anomalous_rate": 0.014,
+        "anomalous_ci95": [
+          0.0135,
+          0.0145
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.9092,
+        "synthetic_pr_auc": 0.3663,
+        "synthetic_recall_at_unusual": 0.5731,
+        "synthetic_precision_at_unusual": 0.3541,
+        "synthetic_recall_at_anomalous": 0.2387,
+        "per_kind_roc_auc": {
+          "erratic": 0.8561,
+          "flight_moderate": 0.9131,
+          "flight_strong": 0.9678,
+          "night_movement": 0.8923
+        }
+      },
+      "seconds": 278.9
+    },
+    "jackals_etosha": {
+      "species": "Canis mesomelas",
+      "group": "Canidae",
+      "animals": 22,
+      "windows": 205683,
+      "median_fix_interval_min": 60.0,
+      "species_in_other_populations": false,
+      "group_in_other_populations": true,
+      "self_first": {
+        "windows": 205683,
+        "unusual_or_above_rate": 0.05,
+        "unusual_or_above_ci95": [
+          0.0491,
+          0.051
+        ],
+        "anomalous_rate": 0.01,
+        "anomalous_ci95": [
+          0.0096,
+          0.0104
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.8475,
+        "synthetic_pr_auc": 0.4999,
+        "synthetic_recall_at_unusual": 0.3523,
+        "synthetic_precision_at_unusual": 0.6209,
+        "synthetic_recall_at_anomalous": 0.1157,
+        "per_kind_roc_auc": {
+          "erratic": 0.7848,
+          "flight_moderate": 0.858,
+          "flight_strong": 0.9292,
+          "night_movement": 0.812
+        }
+      },
+      "trained_first": {
+        "windows": 205683,
+        "unusual_or_above_rate": 0.05,
+        "unusual_or_above_ci95": [
+          0.0491,
+          0.051
+        ],
+        "anomalous_rate": 0.01,
+        "anomalous_ci95": [
+          0.0096,
+          0.0104
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.8475,
+        "synthetic_pr_auc": 0.4999,
+        "synthetic_recall_at_unusual": 0.3523,
+        "synthetic_precision_at_unusual": 0.6209,
+        "synthetic_recall_at_anomalous": 0.1157,
+        "per_kind_roc_auc": {
+          "erratic": 0.7848,
+          "flight_moderate": 0.858,
+          "flight_strong": 0.9292,
+          "night_movement": 0.812
+        }
+      },
+      "quantile_self_first": {
+        "windows": 205683,
+        "unusual_or_above_rate": 0.0529,
+        "unusual_or_above_ci95": [
+          0.0519,
+          0.0538
+        ],
+        "anomalous_rate": 0.0082,
+        "anomalous_ci95": [
+          0.0079,
+          0.0086
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.8143,
+        "synthetic_pr_auc": 0.4215,
+        "synthetic_recall_at_unusual": 0.3027,
+        "synthetic_precision_at_unusual": 0.5022,
+        "synthetic_recall_at_anomalous": 0.1082,
+        "per_kind_roc_auc": {
+          "erratic": 0.7179,
+          "flight_moderate": 0.8283,
+          "flight_strong": 0.9156,
+          "night_movement": 0.7882
+        }
+      },
+      "baseline_1_0_0": {
+        "windows": 205683,
+        "unusual_or_above_rate": 0.0343,
+        "unusual_or_above_ci95": [
+          0.0335,
+          0.0351
+        ],
+        "anomalous_rate": 0.0008,
+        "anomalous_ci95": [
+          0.0007,
+          0.0009
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.8555,
+        "synthetic_pr_auc": 0.4756,
+        "synthetic_recall_at_unusual": 0.2631,
+        "synthetic_precision_at_unusual": 0.6407,
+        "synthetic_recall_at_anomalous": 0.0129,
+        "per_kind_roc_auc": {
+          "erratic": 0.7594,
+          "flight_moderate": 0.8734,
+          "flight_strong": 0.9345,
+          "night_movement": 0.8483
+        }
+      },
+      "seconds": 284.4
+    },
+    "jaguars_pantanal": {
+      "species": "Panthera onca",
+      "group": "Felidae",
+      "animals": 13,
+      "windows": 66897,
+      "median_fix_interval_min": 60.0,
+      "species_in_other_populations": false,
+      "group_in_other_populations": false,
+      "self_first": {
+        "windows": 66897,
+        "unusual_or_above_rate": 0.05,
+        "unusual_or_above_ci95": [
+          0.0484,
+          0.0517
+        ],
+        "anomalous_rate": 0.01,
+        "anomalous_ci95": [
+          0.0093,
+          0.0108
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.9005,
+        "synthetic_pr_auc": 0.5347,
+        "synthetic_recall_at_unusual": 0.3923,
+        "synthetic_precision_at_unusual": 0.6098,
+        "synthetic_recall_at_anomalous": 0.1046,
+        "per_kind_roc_auc": {
+          "erratic": 0.8339,
+          "flight_moderate": 0.9096,
+          "flight_strong": 0.9582,
+          "night_movement": 0.8983
+        }
+      },
+      "trained_first": {
+        "windows": 66897,
+        "unusual_or_above_rate": 0.05,
+        "unusual_or_above_ci95": [
+          0.0484,
+          0.0517
+        ],
+        "anomalous_rate": 0.01,
+        "anomalous_ci95": [
+          0.0093,
+          0.0108
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.9005,
+        "synthetic_pr_auc": 0.5347,
+        "synthetic_recall_at_unusual": 0.3923,
+        "synthetic_precision_at_unusual": 0.6098,
+        "synthetic_recall_at_anomalous": 0.1046,
+        "per_kind_roc_auc": {
+          "erratic": 0.8339,
+          "flight_moderate": 0.9096,
+          "flight_strong": 0.9582,
+          "night_movement": 0.8983
+        }
+      },
+      "quantile_self_first": {
+        "windows": 66897,
+        "unusual_or_above_rate": 0.0422,
+        "unusual_or_above_ci95": [
+          0.0407,
+          0.0437
+        ],
+        "anomalous_rate": 0.0077,
+        "anomalous_ci95": [
+          0.007,
+          0.0084
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.8352,
+        "synthetic_pr_auc": 0.46,
+        "synthetic_recall_at_unusual": 0.3208,
+        "synthetic_precision_at_unusual": 0.5748,
+        "synthetic_recall_at_anomalous": 0.1129,
+        "per_kind_roc_auc": {
+          "erratic": 0.7546,
+          "flight_moderate": 0.852,
+          "flight_strong": 0.9306,
+          "night_movement": 0.7978
+        }
+      },
+      "baseline_1_0_0": {
+        "windows": 66897,
+        "unusual_or_above_rate": 0.1205,
+        "unusual_or_above_ci95": [
+          0.118,
+          0.123
+        ],
+        "anomalous_rate": 0.0273,
+        "anomalous_ci95": [
+          0.026,
+          0.0285
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.9081,
+        "synthetic_pr_auc": 0.5596,
+        "synthetic_recall_at_unusual": 0.5885,
+        "synthetic_precision_at_unusual": 0.5087,
+        "synthetic_recall_at_anomalous": 0.1965,
+        "per_kind_roc_auc": {
+          "erratic": 0.8287,
+          "flight_moderate": 0.9149,
+          "flight_strong": 0.9681,
+          "night_movement": 0.9199
+        }
+      },
+      "seconds": 208.1
+    },
+    "kruger_elephants": {
+      "species": "Loxodonta africana",
+      "group": "Elephantidae",
+      "animals": 14,
+      "windows": 285766,
+      "median_fix_interval_min": 30.0,
+      "species_in_other_populations": true,
+      "group_in_other_populations": true,
+      "self_first": {
+        "windows": 285766,
+        "unusual_or_above_rate": 0.05,
+        "unusual_or_above_ci95": [
+          0.0492,
+          0.0508
+        ],
+        "anomalous_rate": 0.01,
+        "anomalous_ci95": [
+          0.0096,
+          0.0104
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.8508,
+        "synthetic_pr_auc": 0.432,
+        "synthetic_recall_at_unusual": 0.3344,
+        "synthetic_precision_at_unusual": 0.5149,
+        "synthetic_recall_at_anomalous": 0.1028,
+        "per_kind_roc_auc": {
+          "erratic": 0.8466,
+          "flight_moderate": 0.8377,
+          "flight_strong": 0.9319,
+          "night_movement": 0.7874
+        }
+      },
+      "trained_first": {
+        "windows": 285766,
+        "unusual_or_above_rate": 0.0223,
+        "unusual_or_above_ci95": [
+          0.0217,
+          0.0228
+        ],
+        "anomalous_rate": 0.0036,
+        "anomalous_ci95": [
+          0.0034,
+          0.0039
+        ],
+        "reference_used": [
+          "trained"
+        ],
+        "synthetic_roc_auc": 0.8287,
+        "synthetic_pr_auc": 0.371,
+        "synthetic_recall_at_unusual": 0.2326,
+        "synthetic_precision_at_unusual": 0.5031,
+        "synthetic_recall_at_anomalous": 0.0763,
+        "per_kind_roc_auc": {
+          "erratic": 0.8428,
+          "flight_moderate": 0.8015,
+          "flight_strong": 0.9241,
+          "night_movement": 0.7488
+        }
+      },
+      "quantile_self_first": {
+        "windows": 285766,
+        "unusual_or_above_rate": 0.056,
+        "unusual_or_above_ci95": [
+          0.0552,
+          0.0569
+        ],
+        "anomalous_rate": 0.0137,
+        "anomalous_ci95": [
+          0.0133,
+          0.0141
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.8319,
+        "synthetic_pr_auc": 0.3874,
+        "synthetic_recall_at_unusual": 0.3348,
+        "synthetic_precision_at_unusual": 0.4451,
+        "synthetic_recall_at_anomalous": 0.1327,
+        "per_kind_roc_auc": {
+          "erratic": 0.8069,
+          "flight_moderate": 0.8248,
+          "flight_strong": 0.9239,
+          "night_movement": 0.7713
+        }
+      },
+      "seconds": 325.0
+    },
+    "tapirs_brazil": {
+      "species": "Tapirus terrestris",
+      "group": "Tapiridae",
+      "animals": 43,
+      "windows": 421460,
+      "median_fix_interval_min": 60.0,
+      "species_in_other_populations": false,
+      "group_in_other_populations": false,
+      "self_first": {
+        "windows": 421460,
+        "unusual_or_above_rate": 0.05,
+        "unusual_or_above_ci95": [
+          0.0493,
+          0.0507
+        ],
+        "anomalous_rate": 0.01,
+        "anomalous_ci95": [
+          0.0097,
+          0.0103
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.8204,
+        "synthetic_pr_auc": 0.4106,
+        "synthetic_recall_at_unusual": 0.3107,
+        "synthetic_precision_at_unusual": 0.505,
+        "synthetic_recall_at_anomalous": 0.1234,
+        "per_kind_roc_auc": {
+          "erratic": 0.7395,
+          "flight_moderate": 0.8262,
+          "flight_strong": 0.9399,
+          "night_movement": 0.7701
+        }
+      },
+      "trained_first": {
+        "windows": 421460,
+        "unusual_or_above_rate": 0.05,
+        "unusual_or_above_ci95": [
+          0.0493,
+          0.0507
+        ],
+        "anomalous_rate": 0.01,
+        "anomalous_ci95": [
+          0.0097,
+          0.0103
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.8204,
+        "synthetic_pr_auc": 0.4106,
+        "synthetic_recall_at_unusual": 0.3107,
+        "synthetic_precision_at_unusual": 0.505,
+        "synthetic_recall_at_anomalous": 0.1234,
+        "per_kind_roc_auc": {
+          "erratic": 0.7395,
+          "flight_moderate": 0.8262,
+          "flight_strong": 0.9399,
+          "night_movement": 0.7701
+        }
+      },
+      "quantile_self_first": {
+        "windows": 421460,
+        "unusual_or_above_rate": 0.044,
+        "unusual_or_above_ci95": [
+          0.0434,
+          0.0446
+        ],
+        "anomalous_rate": 0.0062,
+        "anomalous_ci95": [
+          0.006,
+          0.0065
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.8579,
+        "synthetic_pr_auc": 0.4689,
+        "synthetic_recall_at_unusual": 0.3597,
+        "synthetic_precision_at_unusual": 0.5395,
+        "synthetic_recall_at_anomalous": 0.1429,
+        "per_kind_roc_auc": {
+          "erratic": 0.7939,
+          "flight_moderate": 0.87,
+          "flight_strong": 0.9475,
+          "night_movement": 0.8139
+        }
+      },
+      "baseline_1_0_0": {
+        "windows": 421460,
+        "unusual_or_above_rate": 0.0054,
+        "unusual_or_above_ci95": [
+          0.0052,
+          0.0057
+        ],
+        "anomalous_rate": 0.0,
+        "anomalous_ci95": [
+          0.0,
+          0.0
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.8703,
+        "synthetic_pr_auc": 0.4962,
+        "synthetic_recall_at_unusual": 0.1677,
+        "synthetic_precision_at_unusual": 0.7951,
+        "synthetic_recall_at_anomalous": 0.009,
+        "per_kind_roc_auc": {
+          "erratic": 0.7427,
+          "flight_moderate": 0.8932,
+          "flight_strong": 0.9665,
+          "night_movement": 0.872
+        }
+      },
+      "seconds": 384.5
+    },
+    "whitetail_deer_florida": {
+      "species": "Odocoileus virginianus",
+      "group": "Cervidae",
+      "animals": 15,
+      "windows": 12987,
+      "median_fix_interval_min": 10.0,
+      "species_in_other_populations": true,
+      "group_in_other_populations": true,
+      "self_first": {
+        "windows": 12987,
+        "unusual_or_above_rate": 0.0501,
+        "unusual_or_above_ci95": [
+          0.0464,
+          0.0539
+        ],
+        "anomalous_rate": 0.01,
+        "anomalous_ci95": [
+          0.0084,
+          0.0119
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.9117,
+        "synthetic_pr_auc": 0.7447,
+        "synthetic_recall_at_unusual": 0.569,
+        "synthetic_precision_at_unusual": 0.8432,
+        "synthetic_recall_at_anomalous": 0.1437,
+        "per_kind_roc_auc": {
+          "erratic": 0.7876,
+          "flight_moderate": 0.9346,
+          "flight_strong": 0.9683,
+          "night_movement": 0.9008
+        }
+      },
+      "trained_first": {
+        "windows": 12987,
+        "unusual_or_above_rate": 0.2275,
+        "unusual_or_above_ci95": [
+          0.2203,
+          0.2347
+        ],
+        "anomalous_rate": 0.0752,
+        "anomalous_ci95": [
+          0.0707,
+          0.0798
+        ],
+        "reference_used": [
+          "trained"
+        ],
+        "synthetic_roc_auc": 0.9367,
+        "synthetic_pr_auc": 0.7486,
+        "synthetic_recall_at_unusual": 0.9031,
+        "synthetic_precision_at_unusual": 0.3031,
+        "synthetic_recall_at_anomalous": 0.8051,
+        "per_kind_roc_auc": {
+          "erratic": 0.8669,
+          "flight_moderate": 0.9524,
+          "flight_strong": 0.9724,
+          "night_movement": 0.917
+        }
+      },
+      "quantile_self_first": {
+        "windows": 12987,
+        "unusual_or_above_rate": 0.0513,
+        "unusual_or_above_ci95": [
+          0.0476,
+          0.0552
+        ],
+        "anomalous_rate": 0.0083,
+        "anomalous_ci95": [
+          0.0069,
+          0.01
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.8541,
+        "synthetic_pr_auc": 0.5182,
+        "synthetic_recall_at_unusual": 0.4031,
+        "synthetic_precision_at_unusual": 0.5656,
+        "synthetic_recall_at_anomalous": 0.1826,
+        "per_kind_roc_auc": {
+          "erratic": 0.6979,
+          "flight_moderate": 0.8806,
+          "flight_strong": 0.9355,
+          "night_movement": 0.8259
+        }
+      },
+      "baseline_1_0_0": {
+        "windows": 12987,
+        "unusual_or_above_rate": 0.0278,
+        "unusual_or_above_ci95": [
+          0.0251,
+          0.0308
+        ],
+        "anomalous_rate": 0.0038,
+        "anomalous_ci95": [
+          0.0029,
+          0.005
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.9327,
+        "synthetic_pr_auc": 0.7722,
+        "synthetic_recall_at_unusual": 0.6047,
+        "synthetic_precision_at_unusual": 0.8328,
+        "synthetic_recall_at_anomalous": 0.3207,
+        "per_kind_roc_auc": {
+          "erratic": 0.8314,
+          "flight_moderate": 0.9506,
+          "flight_strong": 0.9739,
+          "night_movement": 0.9355
+        }
+      },
+      "seconds": 175.6
+    },
+    "whitetail_deer_virginia": {
+      "species": "Odocoileus virginianus",
+      "group": "Cervidae",
+      "animals": 34,
+      "windows": 1118144,
+      "median_fix_interval_min": 60.0,
+      "species_in_other_populations": true,
+      "group_in_other_populations": true,
+      "self_first": {
+        "windows": 1118144,
+        "unusual_or_above_rate": 0.05,
+        "unusual_or_above_ci95": [
+          0.0496,
+          0.0504
+        ],
+        "anomalous_rate": 0.01,
+        "anomalous_ci95": [
+          0.0098,
+          0.0102
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.8965,
+        "synthetic_pr_auc": 0.5445,
+        "synthetic_recall_at_unusual": 0.436,
+        "synthetic_precision_at_unusual": 0.6563,
+        "synthetic_recall_at_anomalous": 0.1099,
+        "per_kind_roc_auc": {
+          "erratic": 0.8897,
+          "flight_moderate": 0.8916,
+          "flight_strong": 0.969,
+          "night_movement": 0.8354
+        }
+      },
+      "trained_first": {
+        "windows": 1118144,
+        "unusual_or_above_rate": 0.0132,
+        "unusual_or_above_ci95": [
+          0.013,
+          0.0134
+        ],
+        "anomalous_rate": 0.0027,
+        "anomalous_ci95": [
+          0.0026,
+          0.0028
+        ],
+        "reference_used": [
+          "trained"
+        ],
+        "synthetic_roc_auc": 0.8532,
+        "synthetic_pr_auc": 0.4522,
+        "synthetic_recall_at_unusual": 0.2614,
+        "synthetic_precision_at_unusual": 0.6667,
+        "synthetic_recall_at_anomalous": 0.0756,
+        "per_kind_roc_auc": {
+          "erratic": 0.8018,
+          "flight_moderate": 0.8684,
+          "flight_strong": 0.9518,
+          "night_movement": 0.7861
+        }
+      },
+      "quantile_self_first": {
+        "windows": 1118144,
+        "unusual_or_above_rate": 0.0574,
+        "unusual_or_above_ci95": [
+          0.0569,
+          0.0578
+        ],
+        "anomalous_rate": 0.0134,
+        "anomalous_ci95": [
+          0.0132,
+          0.0136
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.8665,
+        "synthetic_pr_auc": 0.403,
+        "synthetic_recall_at_unusual": 0.3434,
+        "synthetic_precision_at_unusual": 0.4782,
+        "synthetic_recall_at_anomalous": 0.1168,
+        "per_kind_roc_auc": {
+          "erratic": 0.8491,
+          "flight_moderate": 0.8657,
+          "flight_strong": 0.9548,
+          "night_movement": 0.7953
+        }
+      },
+      "baseline_1_0_0": {
+        "windows": 1118144,
+        "unusual_or_above_rate": 0.0481,
+        "unusual_or_above_ci95": [
+          0.0477,
+          0.0485
+        ],
+        "anomalous_rate": 0.0104,
+        "anomalous_ci95": [
+          0.0102,
+          0.0106
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.9308,
+        "synthetic_pr_auc": 0.6185,
+        "synthetic_recall_at_unusual": 0.5499,
+        "synthetic_precision_at_unusual": 0.642,
+        "synthetic_recall_at_anomalous": 0.2397,
+        "per_kind_roc_auc": {
+          "erratic": 0.9008,
+          "flight_moderate": 0.9368,
+          "flight_strong": 0.9806,
+          "night_movement": 0.9032
+        }
+      },
+      "seconds": 650.5
+    },
+    "wild_pigs_florida": {
+      "species": "Sus scrofa",
+      "group": "Suidae",
+      "animals": 10,
+      "windows": 80160,
+      "median_fix_interval_min": 30.0,
+      "species_in_other_populations": true,
+      "group_in_other_populations": true,
+      "self_first": {
+        "windows": 80160,
+        "unusual_or_above_rate": 0.05,
+        "unusual_or_above_ci95": [
+          0.0485,
+          0.0515
+        ],
+        "anomalous_rate": 0.01,
+        "anomalous_ci95": [
+          0.0093,
+          0.0107
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.8887,
+        "synthetic_pr_auc": 0.604,
+        "synthetic_recall_at_unusual": 0.4495,
+        "synthetic_precision_at_unusual": 0.6796,
+        "synthetic_recall_at_anomalous": 0.1317,
+        "per_kind_roc_auc": {
+          "erratic": 0.8359,
+          "flight_moderate": 0.9012,
+          "flight_strong": 0.9513,
+          "night_movement": 0.8609
+        }
+      },
+      "trained_first": {
+        "windows": 80160,
+        "unusual_or_above_rate": 0.0721,
+        "unusual_or_above_ci95": [
+          0.0703,
+          0.0739
+        ],
+        "anomalous_rate": 0.0191,
+        "anomalous_ci95": [
+          0.0182,
+          0.0201
+        ],
+        "reference_used": [
+          "trained"
+        ],
+        "synthetic_roc_auc": 0.9289,
+        "synthetic_pr_auc": 0.669,
+        "synthetic_recall_at_unusual": 0.7986,
+        "synthetic_precision_at_unusual": 0.5243,
+        "synthetic_recall_at_anomalous": 0.5016,
+        "per_kind_roc_auc": {
+          "erratic": 0.9003,
+          "flight_moderate": 0.9329,
+          "flight_strong": 0.9637,
+          "night_movement": 0.9161
+        }
+      },
+      "quantile_self_first": {
+        "windows": 80160,
+        "unusual_or_above_rate": 0.0427,
+        "unusual_or_above_ci95": [
+          0.0413,
+          0.0441
+        ],
+        "anomalous_rate": 0.0077,
+        "anomalous_ci95": [
+          0.0071,
+          0.0083
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.854,
+        "synthetic_pr_auc": 0.5115,
+        "synthetic_recall_at_unusual": 0.3539,
+        "synthetic_precision_at_unusual": 0.6045,
+        "synthetic_recall_at_anomalous": 0.1225,
+        "per_kind_roc_auc": {
+          "erratic": 0.8091,
+          "flight_moderate": 0.8603,
+          "flight_strong": 0.9308,
+          "night_movement": 0.8106
+        }
+      },
+      "baseline_1_0_0": {
+        "windows": 80160,
+        "unusual_or_above_rate": 0.0147,
+        "unusual_or_above_ci95": [
+          0.0139,
+          0.0156
+        ],
+        "anomalous_rate": 0.0005,
+        "anomalous_ci95": [
+          0.0004,
+          0.0007
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.9057,
+        "synthetic_pr_auc": 0.6482,
+        "synthetic_recall_at_unusual": 0.3072,
+        "synthetic_precision_at_unusual": 0.8276,
+        "synthetic_recall_at_anomalous": 0.0252,
+        "per_kind_roc_auc": {
+          "erratic": 0.8149,
+          "flight_moderate": 0.9285,
+          "flight_strong": 0.9653,
+          "night_movement": 0.9065
+        }
+      },
+      "seconds": 207.1
+    },
+    "wild_pigs_oklahoma": {
+      "species": "Sus scrofa",
+      "group": "Suidae",
+      "animals": 18,
+      "windows": 86180,
+      "median_fix_interval_min": 60.0,
+      "species_in_other_populations": true,
+      "group_in_other_populations": true,
+      "self_first": {
+        "windows": 86180,
+        "unusual_or_above_rate": 0.05,
+        "unusual_or_above_ci95": [
+          0.0486,
+          0.0515
+        ],
+        "anomalous_rate": 0.01,
+        "anomalous_ci95": [
+          0.0094,
+          0.0107
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.8923,
+        "synthetic_pr_auc": 0.5558,
+        "synthetic_recall_at_unusual": 0.4071,
+        "synthetic_precision_at_unusual": 0.6152,
+        "synthetic_recall_at_anomalous": 0.1244,
+        "per_kind_roc_auc": {
+          "erratic": 0.8602,
+          "flight_moderate": 0.8902,
+          "flight_strong": 0.9679,
+          "night_movement": 0.8472
+        }
+      },
+      "trained_first": {
+        "windows": 86180,
+        "unusual_or_above_rate": 0.0524,
+        "unusual_or_above_ci95": [
+          0.0509,
+          0.0539
+        ],
+        "anomalous_rate": 0.0065,
+        "anomalous_ci95": [
+          0.006,
+          0.0071
+        ],
+        "reference_used": [
+          "trained"
+        ],
+        "synthetic_roc_auc": 0.9048,
+        "synthetic_pr_auc": 0.5941,
+        "synthetic_recall_at_unusual": 0.5915,
+        "synthetic_precision_at_unusual": 0.5384,
+        "synthetic_recall_at_anomalous": 0.2524,
+        "per_kind_roc_auc": {
+          "erratic": 0.8618,
+          "flight_moderate": 0.9099,
+          "flight_strong": 0.9684,
+          "night_movement": 0.875
+        }
+      },
+      "quantile_self_first": {
+        "windows": 86180,
+        "unusual_or_above_rate": 0.0463,
+        "unusual_or_above_ci95": [
+          0.0449,
+          0.0477
+        ],
+        "anomalous_rate": 0.0082,
+        "anomalous_ci95": [
+          0.0076,
+          0.0088
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.8458,
+        "synthetic_pr_auc": 0.4381,
+        "synthetic_recall_at_unusual": 0.3072,
+        "synthetic_precision_at_unusual": 0.5201,
+        "synthetic_recall_at_anomalous": 0.1173,
+        "per_kind_roc_auc": {
+          "erratic": 0.803,
+          "flight_moderate": 0.8473,
+          "flight_strong": 0.9415,
+          "night_movement": 0.7858
+        }
+      },
+      "baseline_1_0_0": {
+        "windows": 86180,
+        "unusual_or_above_rate": 0.0215,
+        "unusual_or_above_ci95": [
+          0.0206,
+          0.0225
+        ],
+        "anomalous_rate": 0.0016,
+        "anomalous_ci95": [
+          0.0014,
+          0.0019
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.9166,
+        "synthetic_pr_auc": 0.6264,
+        "synthetic_recall_at_unusual": 0.2994,
+        "synthetic_precision_at_unusual": 0.8056,
+        "synthetic_recall_at_anomalous": 0.0414,
+        "per_kind_roc_auc": {
+          "erratic": 0.8382,
+          "flight_moderate": 0.9297,
+          "flight_strong": 0.9789,
+          "night_movement": 0.9149
+        }
+      },
+      "seconds": 205.2
+    },
+    "wild_pigs_south_carolina": {
+      "species": "Sus scrofa",
+      "group": "Suidae",
+      "animals": 16,
+      "windows": 13227,
+      "median_fix_interval_min": 60.3,
+      "species_in_other_populations": true,
+      "group_in_other_populations": true,
+      "self_first": {
+        "windows": 13227,
+        "unusual_or_above_rate": 0.05,
+        "unusual_or_above_ci95": [
+          0.0465,
+          0.0539
+        ],
+        "anomalous_rate": 0.0101,
+        "anomalous_ci95": [
+          0.0085,
+          0.0119
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.9022,
+        "synthetic_pr_auc": 0.6171,
+        "synthetic_recall_at_unusual": 0.5216,
+        "synthetic_precision_at_unusual": 0.656,
+        "synthetic_recall_at_anomalous": 0.1539,
+        "per_kind_roc_auc": {
+          "erratic": 0.8663,
+          "flight_moderate": 0.9179,
+          "flight_strong": 0.9635,
+          "night_movement": 0.8506
+        }
+      },
+      "trained_first": {
+        "windows": 13227,
+        "unusual_or_above_rate": 0.0231,
+        "unusual_or_above_ci95": [
+          0.0206,
+          0.0258
+        ],
+        "anomalous_rate": 0.0002,
+        "anomalous_ci95": [
+          0.0,
+          0.0006
+        ],
+        "reference_used": [
+          "trained"
+        ],
+        "synthetic_roc_auc": 0.8347,
+        "synthetic_pr_auc": 0.4298,
+        "synthetic_recall_at_unusual": 0.2964,
+        "synthetic_precision_at_unusual": 0.5155,
+        "synthetic_recall_at_anomalous": 0.0674,
+        "per_kind_roc_auc": {
+          "erratic": 0.7551,
+          "flight_moderate": 0.8869,
+          "flight_strong": 0.9557,
+          "night_movement": 0.7176
+        }
+      },
+      "quantile_self_first": {
+        "windows": 13227,
+        "unusual_or_above_rate": 0.0373,
+        "unusual_or_above_ci95": [
+          0.0342,
+          0.0407
+        ],
+        "anomalous_rate": 0.005,
+        "anomalous_ci95": [
+          0.0039,
+          0.0063
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.8465,
+        "synthetic_pr_auc": 0.4405,
+        "synthetic_recall_at_unusual": 0.341,
+        "synthetic_precision_at_unusual": 0.5328,
+        "synthetic_recall_at_anomalous": 0.126,
+        "per_kind_roc_auc": {
+          "erratic": 0.8012,
+          "flight_moderate": 0.867,
+          "flight_strong": 0.9395,
+          "night_movement": 0.7627
+        }
+      },
+      "baseline_1_0_0": {
+        "windows": 13227,
+        "unusual_or_above_rate": 0.0176,
+        "unusual_or_above_ci95": [
+          0.0155,
+          0.02
+        ],
+        "anomalous_rate": 0.0013,
+        "anomalous_ci95": [
+          0.0008,
+          0.0021
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.8995,
+        "synthetic_pr_auc": 0.5966,
+        "synthetic_recall_at_unusual": 0.3766,
+        "synthetic_precision_at_unusual": 0.7708,
+        "synthetic_recall_at_anomalous": 0.1031,
+        "per_kind_roc_auc": {
+          "erratic": 0.82,
+          "flight_moderate": 0.9127,
+          "flight_strong": 0.9619,
+          "night_movement": 0.894
+        }
+      },
+      "seconds": 170.7
+    },
+    "wildebeest_kenya": {
+      "species": "Connochaetes taurinus",
+      "group": "Bovidae",
+      "animals": 36,
+      "windows": 320660,
+      "median_fix_interval_min": 60.0,
+      "species_in_other_populations": false,
+      "group_in_other_populations": true,
+      "self_first": {
+        "windows": 320660,
+        "unusual_or_above_rate": 0.05,
+        "unusual_or_above_ci95": [
+          0.0493,
+          0.0508
+        ],
+        "anomalous_rate": 0.01,
+        "anomalous_ci95": [
+          0.0097,
+          0.0104
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.941,
+        "synthetic_pr_auc": 0.0465,
+        "synthetic_recall_at_unusual": 0.672,
+        "synthetic_precision_at_unusual": 0.0342,
+        "synthetic_recall_at_anomalous": 0.2626,
+        "per_kind_roc_auc": {
+          "erratic": 0.927,
+          "flight_moderate": 0.9395,
+          "flight_strong": 0.9597
+        }
+      },
+      "trained_first": {
+        "windows": 320660,
+        "unusual_or_above_rate": 0.05,
+        "unusual_or_above_ci95": [
+          0.0493,
+          0.0508
+        ],
+        "anomalous_rate": 0.01,
+        "anomalous_ci95": [
+          0.0097,
+          0.0104
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.941,
+        "synthetic_pr_auc": 0.0465,
+        "synthetic_recall_at_unusual": 0.672,
+        "synthetic_precision_at_unusual": 0.0342,
+        "synthetic_recall_at_anomalous": 0.2626,
+        "per_kind_roc_auc": {
+          "erratic": 0.927,
+          "flight_moderate": 0.9395,
+          "flight_strong": 0.9597
+        }
+      },
+      "quantile_self_first": {
+        "windows": 320660,
+        "unusual_or_above_rate": 0.0602,
+        "unusual_or_above_ci95": [
+          0.0594,
+          0.061
+        ],
+        "anomalous_rate": 0.0155,
+        "anomalous_ci95": [
+          0.0151,
+          0.016
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.8908,
+        "synthetic_pr_auc": 0.0288,
+        "synthetic_recall_at_unusual": 0.4883,
+        "synthetic_precision_at_unusual": 0.0206,
+        "synthetic_recall_at_anomalous": 0.217,
+        "per_kind_roc_auc": {
+          "erratic": 0.8584,
+          "flight_moderate": 0.8852,
+          "flight_strong": 0.9369
+        }
+      },
+      "baseline_1_0_0": {
+        "windows": 320660,
+        "unusual_or_above_rate": 0.0797,
+        "unusual_or_above_ci95": [
+          0.0787,
+          0.0806
+        ],
+        "anomalous_rate": 0.0188,
+        "anomalous_ci95": [
+          0.0183,
+          0.0193
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.9264,
+        "synthetic_pr_auc": 0.0332,
+        "synthetic_recall_at_unusual": 0.688,
+        "synthetic_precision_at_unusual": 0.0218,
+        "synthetic_recall_at_anomalous": 0.365,
+        "per_kind_roc_auc": {
+          "erratic": 0.9072,
+          "flight_moderate": 0.9238,
+          "flight_strong": 0.9527
+        }
+      },
+      "seconds": 258.4
+    },
+    "wolves_alberta_bc": {
+      "species": "Canis lupus",
+      "group": "Canidae",
+      "animals": 68,
+      "windows": 122463,
+      "median_fix_interval_min": 61.0,
+      "species_in_other_populations": true,
+      "group_in_other_populations": true,
+      "self_first": {
+        "windows": 122463,
+        "unusual_or_above_rate": 0.05,
+        "unusual_or_above_ci95": [
+          0.0488,
+          0.0512
+        ],
+        "anomalous_rate": 0.01,
+        "anomalous_ci95": [
+          0.0095,
+          0.0106
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.7674,
+        "synthetic_pr_auc": 0.2464,
+        "synthetic_recall_at_unusual": 0.2727,
+        "synthetic_precision_at_unusual": 0.282,
+        "synthetic_recall_at_anomalous": 0.1068,
+        "per_kind_roc_auc": {
+          "erratic": 0.7129,
+          "flight_moderate": 0.7663,
+          "flight_strong": 0.8751,
+          "night_movement": 0.705
+        }
+      },
+      "trained_first": {
+        "windows": 122463,
+        "unusual_or_above_rate": 0.0536,
+        "unusual_or_above_ci95": [
+          0.0523,
+          0.0549
+        ],
+        "anomalous_rate": 0.0106,
+        "anomalous_ci95": [
+          0.01,
+          0.0112
+        ],
+        "reference_used": [
+          "trained"
+        ],
+        "synthetic_roc_auc": 0.8617,
+        "synthetic_pr_auc": 0.4037,
+        "synthetic_recall_at_unusual": 0.4959,
+        "synthetic_precision_at_unusual": 0.3624,
+        "synthetic_recall_at_anomalous": 0.2539,
+        "per_kind_roc_auc": {
+          "erratic": 0.8152,
+          "flight_moderate": 0.8705,
+          "flight_strong": 0.9404,
+          "night_movement": 0.8113
+        }
+      },
+      "quantile_self_first": {
+        "windows": 122463,
+        "unusual_or_above_rate": 0.0479,
+        "unusual_or_above_ci95": [
+          0.0467,
+          0.0491
+        ],
+        "anomalous_rate": 0.0074,
+        "anomalous_ci95": [
+          0.0069,
+          0.0079
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.8256,
+        "synthetic_pr_auc": 0.3415,
+        "synthetic_recall_at_unusual": 0.3462,
+        "synthetic_precision_at_unusual": 0.3742,
+        "synthetic_recall_at_anomalous": 0.1176,
+        "per_kind_roc_auc": {
+          "erratic": 0.7495,
+          "flight_moderate": 0.8358,
+          "flight_strong": 0.9289,
+          "night_movement": 0.777
+        }
+      },
+      "baseline_1_0_0": {
+        "windows": 122463,
+        "unusual_or_above_rate": 0.0045,
+        "unusual_or_above_ci95": [
+          0.0042,
+          0.0049
+        ],
+        "anomalous_rate": 0.0,
+        "anomalous_ci95": [
+          0.0,
+          0.0
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.8218,
+        "synthetic_pr_auc": 0.3478,
+        "synthetic_recall_at_unusual": 0.0986,
+        "synthetic_precision_at_unusual": 0.7513,
+        "synthetic_recall_at_anomalous": 0.0,
+        "per_kind_roc_auc": {
+          "erratic": 0.6923,
+          "flight_moderate": 0.8377,
+          "flight_strong": 0.9145,
+          "night_movement": 0.8337
+        }
+      },
+      "seconds": 167.9
+    },
+    "wolves_yellowstone": {
+      "species": "Canis lupus",
+      "group": "Canidae",
+      "animals": 18,
+      "windows": 32894,
+      "median_fix_interval_min": 60.0,
+      "species_in_other_populations": true,
+      "group_in_other_populations": true,
+      "self_first": {
+        "windows": 32894,
+        "unusual_or_above_rate": 0.05,
+        "unusual_or_above_ci95": [
+          0.0477,
+          0.0524
+        ],
+        "anomalous_rate": 0.01,
+        "anomalous_ci95": [
+          0.009,
+          0.0111
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.775,
+        "synthetic_pr_auc": 0.3129,
+        "synthetic_recall_at_unusual": 0.2703,
+        "synthetic_precision_at_unusual": 0.4,
+        "synthetic_recall_at_anomalous": 0.0919,
+        "per_kind_roc_auc": {
+          "erratic": 0.7934,
+          "flight_moderate": 0.7419,
+          "flight_strong": 0.8936,
+          "night_movement": 0.6449
+        }
+      },
+      "trained_first": {
+        "windows": 32894,
+        "unusual_or_above_rate": 0.0601,
+        "unusual_or_above_ci95": [
+          0.0576,
+          0.0627
+        ],
+        "anomalous_rate": 0.0129,
+        "anomalous_ci95": [
+          0.0117,
+          0.0142
+        ],
+        "reference_used": [
+          "trained"
+        ],
+        "synthetic_roc_auc": 0.7895,
+        "synthetic_pr_auc": 0.3477,
+        "synthetic_recall_at_unusual": 0.3626,
+        "synthetic_precision_at_unusual": 0.3799,
+        "synthetic_recall_at_anomalous": 0.1754,
+        "per_kind_roc_auc": {
+          "erratic": 0.8068,
+          "flight_moderate": 0.7539,
+          "flight_strong": 0.9057,
+          "night_movement": 0.6675
+        }
+      },
+      "quantile_self_first": {
+        "windows": 32894,
+        "unusual_or_above_rate": 0.0396,
+        "unusual_or_above_ci95": [
+          0.0376,
+          0.0418
+        ],
+        "anomalous_rate": 0.0066,
+        "anomalous_ci95": [
+          0.0058,
+          0.0076
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.8315,
+        "synthetic_pr_auc": 0.4139,
+        "synthetic_recall_at_unusual": 0.2703,
+        "synthetic_precision_at_unusual": 0.5364,
+        "synthetic_recall_at_anomalous": 0.0777,
+        "per_kind_roc_auc": {
+          "erratic": 0.806,
+          "flight_moderate": 0.8137,
+          "flight_strong": 0.9381,
+          "night_movement": 0.7389
+        }
+      },
+      "baseline_1_0_0": {
+        "windows": 32894,
+        "unusual_or_above_rate": 0.0119,
+        "unusual_or_above_ci95": [
+          0.0108,
+          0.0131
+        ],
+        "anomalous_rate": 0.0001,
+        "anomalous_ci95": [
+          0.0,
+          0.0003
+        ],
+        "reference_used": [
+          "self"
+        ],
+        "synthetic_roc_auc": 0.8442,
+        "synthetic_pr_auc": 0.4269,
+        "synthetic_recall_at_unusual": 0.1073,
+        "synthetic_precision_at_unusual": 0.769,
+        "synthetic_recall_at_anomalous": 0.0,
+        "per_kind_roc_auc": {
+          "erratic": 0.7951,
+          "flight_moderate": 0.8327,
+          "flight_strong": 0.9312,
+          "night_movement": 0.7934
+        }
+      },
+      "seconds": 126.4
+    }
+  },
+  "coarse_data_stress_test": {
+    "cougars_utah:Puma concolor": {
+      "median_fix_interval_min": 120.0,
+      "clean_fixes": 47774,
+      "animals": 40,
+      "windows": 154935,
+      "unusual_or_above_rate": 0.05,
+      "unusual_or_above_ci95": [
+        0.0489,
+        0.0511
+      ],
+      "anomalous_rate": 0.01,
+      "anomalous_ci95": [
+        0.0095,
+        0.0105
+      ],
+      "reference_used": [
+        "self"
+      ],
+      "synthetic_roc_auc": 0.9219,
+      "synthetic_pr_auc": 0.0754,
+      "synthetic_recall_at_unusual": 0.5888,
+      "synthetic_precision_at_unusual": 0.0424,
+      "synthetic_recall_at_anomalous": 0.308,
+      "per_kind_roc_auc": {
+        "erratic": 0.9414,
+        "flight_moderate": 0.8857,
+        "flight_strong": 0.9559
+      }
+    },
+    "feral_horses_wyoming": {
+      "median_fix_interval_min": 240.0,
+      "windows": 0,
+      "note": "no scorable windows: fixes are more than 2 h apart, beyond what the features can use"
+    },
+    "moose_wyoming:Alces alces": {
+      "median_fix_interval_min": 120.0,
+      "clean_fixes": 52648,
+      "animals": 21,
+      "windows": 124362,
+      "unusual_or_above_rate": 0.05,
+      "unusual_or_above_ci95": [
+        0.0488,
+        0.0512
+      ],
+      "anomalous_rate": 0.01,
+      "anomalous_ci95": [
+        0.0095,
+        0.0106
+      ],
+      "reference_used": [
+        "self"
+      ],
+      "synthetic_roc_auc": 0.9149,
+      "synthetic_pr_auc": 0.031,
+      "synthetic_recall_at_unusual": 0.5781,
+      "synthetic_precision_at_unusual": 0.0281,
+      "synthetic_recall_at_anomalous": 0.206,
+      "per_kind_roc_auc": {
+        "erratic": 0.8833,
+        "flight_moderate": 0.9002,
+        "flight_strong": 0.9364
+      }
+    },
+    "mule_deer_wyoming:Odocoileus hemionus": {
+      "median_fix_interval_min": 120.0,
+      "clean_fixes": 948632,
+      "animals": 135,
+      "windows": 3503026,
+      "unusual_or_above_rate": 0.05,
+      "unusual_or_above_ci95": [
+        0.0498,
+        0.0502
+      ],
+      "anomalous_rate": 0.01,
+      "anomalous_ci95": [
+        0.0099,
+        0.0101
+      ],
+      "reference_used": [
+        "self"
+      ],
+      "synthetic_roc_auc": 0.9319,
+      "synthetic_pr_auc": 0.0097,
+      "synthetic_recall_at_unusual": 0.5789,
+      "synthetic_precision_at_unusual": 0.0102,
+      "synthetic_recall_at_anomalous": 0.1388,
+      "per_kind_roc_auc": {
+        "erratic": 0.9588,
+        "flight_moderate": 0.9118,
+        "flight_strong": 0.9558
+      }
+    },
+    "pronghorn_wyoming": {
+      "median_fix_interval_min": 240.0,
+      "windows": 0,
+      "note": "no scorable windows: fixes are more than 2 h apart, beyond what the features can use"
+    },
+    "reindeer_iceland": {
+      "median_fix_interval_min": 180.0,
+      "windows": 0,
+      "note": "no scorable windows: fixes are more than 2 h apart, beyond what the features can use"
+    },
+    "wolves_alberta_latham:Canis lupus": {
+      "median_fix_interval_min": 120.0,
+      "clean_fixes": 15159,
+      "animals": 12,
+      "windows": 4906,
+      "unusual_or_above_rate": 0.0501,
+      "unusual_or_above_ci95": [
+        0.0444,
+        0.0566
+      ],
+      "anomalous_rate": 0.0102,
+      "anomalous_ci95": [
+        0.0077,
+        0.0134
+      ],
+      "reference_used": [
+        "self"
+      ],
+      "synthetic_roc_auc": 0.7904,
+      "synthetic_pr_auc": 0.248,
+      "synthetic_recall_at_unusual": 0.2685,
+      "synthetic_precision_at_unusual": 0.2987,
+      "synthetic_recall_at_anomalous": 0.0934,
+      "per_kind_roc_auc": {
+        "erratic": 0.7279,
+        "flight_moderate": 0.7224,
+        "flight_strong": 0.9144,
+        "night_movement": 0.7944
+      }
+    }
+  },
+  "timing_seconds": 1169.7
+}

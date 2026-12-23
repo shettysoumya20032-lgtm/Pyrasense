@@ -1,0 +1,3 @@
+# Every file is stored byte for byte. Git must not change line endings: the data packs, the training data and the
+# models are checked by their SHA-256 fingerprints.
+* -text

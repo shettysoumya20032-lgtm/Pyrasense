@@ -1,0 +1,9 @@
+/* Everything the command centre and the animals page wear. src/dress.ts puts it on while one of them is on screen. */
+@import "./base.css";
+@import "../i18n/lang.css";
+
+/* Letters of the Indian scripts come from the fonts of the system (see lang.css); all others from Plex. */
+:root {
+  --font-sans: "IBM Plex Sans", "PS Indic", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "IBM Plex Sans", "PS Indic", system-ui, sans-serif;
+}

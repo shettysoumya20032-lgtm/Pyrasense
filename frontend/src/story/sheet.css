@@ -1,0 +1,4 @@
+/* Everything the launch page wears. src/dress.ts puts it on while the launch page is on screen and takes it off again. */
+@import "./base.css";
+@import "../i18n/lang.css";
+@import "./day.css";
